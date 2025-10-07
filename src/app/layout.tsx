@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import {Toaster} from "react-hot-toast"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,11 +35,26 @@ export default function RootLayout({
         <link rel="stylesheet" href="/css/plugins.css" />
         <link rel="stylesheet" href="/css/style.css" />
         <link rel="stylesheet" href="/css/responsive.css" />
+        <link rel="stylesheet" href="/css/custom.css" />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <Header />
+        <main>{children}</main> {/* Use lowercase main and wrap children */}
+        <Footer />
         <Script src="/js/plugins.js" strategy="afterInteractive" />
         <Script src="/js/main.js" strategy="afterInteractive" />
+        <Toaster
+          position="bottom-right"
+          reverseOrder={false}
+          toastOptions={{
+            duration: 5000,
+            style: {
+              background: "#333",
+              color: "#fff",
+              fontSize: "14px",
+            },
+          }}
+        />
       </body>
     </html>
   );

@@ -1,9 +1,22 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { useIsAuthenticated, useLogout } from "@/hooks/useAuth";
 
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const { isAuthenticated, user } = useIsAuthenticated();
+  const logoutMutation = useLogout();
+
+  const handleLogoutClick = () => {
+    setShowLogoutModal(true);
+  };
+
+  const handleLogoutConfirm = () => {
+    setShowLogoutModal(false);
+    logoutMutation.mutate();
+  };
 
   return (
     <header className="ltn__header-area ltn__header-5 ltn__header-transparent--- gradient-color-4---">
@@ -127,18 +140,44 @@ const Header = () => {
                       <i className="icon-user"></i>
                     </a>
                     <ul>
-                      <li>
-                        <Link href="/login">Sign in</Link>
-                      </li>
-                      <li>
-                        <Link href="/register">Register</Link>
-                      </li>
-                      <li>
-                        <Link href="/account">My Account</Link>
-                      </li>
-                      <li>
-                        <Link href="/wishlist">Wishlist</Link>
-                      </li>
+                      {isAuthenticated ? (
+                        <>
+                          <li>
+                            <Link href="/account">My Account</Link>
+                          </li>
+                          <li>
+                            <Link href="/wishlist">Wishlist</Link>
+                          </li>
+                          <li>
+                            <Link href="/AddListing">Add Listing</Link>
+                          </li>
+                          <li>
+                            <button
+                              onClick={handleLogoutClick}
+                              className="dropdown-item"
+                              style={{
+                                background: "none",
+                                border: "none",
+                                width: "100%",
+                                textAlign: "left",
+                                cursor: "pointer",
+                                padding: "10px 20px",
+                              }}
+                            >
+                              Logout
+                            </button>
+                          </li>
+                        </>
+                      ) : (
+                        <>
+                          <li>
+                            <Link href="/auth/login">Sign in</Link>
+                          </li>
+                          <li>
+                            <Link href="/auth/register">Register</Link>
+                          </li>
+                        </>
+                      )}
                     </ul>
                   </li>
                 </ul>
@@ -179,6 +218,70 @@ const Header = () => {
           </div>
         </div>
       </div>
+
+      {/* LOGOUT CONFIRMATION MODAL */}
+      {showLogoutModal && (
+        <div
+          className="ltn__modal-area ltn__add-to-cart-modal-area"
+          style={{ display: "block" }}
+        >
+          <div className="modal fade show" style={{ display: "block" }}>
+            <div className="modal-dialog modal-md" role="document">
+              <div className="modal-content">
+                <div className="modal-header">
+                  <button
+                    type="button"
+                    className="close"
+                    onClick={() => setShowLogoutModal(false)}
+                    aria-label="Close"
+                  >
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+                </div>
+                <div className="modal-body">
+                  <div className="ltn__quick-view-modal-inner">
+                    <div className="modal-product-item">
+                      <div className="row">
+                        <div className="col-12">
+                          <div className="modal-product-info text-center">
+                            <h4>CONFIRM LOGOUT</h4>
+                            <p className="added-cart">
+                              Are you sure you want to logout?
+                            </p>
+                            <div className="btn-wrapper mt-4">
+                              <button
+                                className="theme-btn-1 btn btn-effect-1 me-2"
+                                type="button"
+                                onClick={handleLogoutConfirm}
+                                disabled={logoutMutation.isPending}
+                              >
+                                {logoutMutation.isPending
+                                  ? "Logging out..."
+                                  : "Yes, Logout"}
+                              </button>
+                              <button
+                                className="theme-btn-2 btn btn-effect-2"
+                                type="button"
+                                onClick={() => setShowLogoutModal(false)}
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            className="modal-backdrop fade show"
+            onClick={() => setShowLogoutModal(false)}
+          ></div>
+        </div>
+      )}
     </header>
   );
 };

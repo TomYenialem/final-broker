@@ -42,7 +42,7 @@ export interface CommonListingData {
   videoUrl?: string;
 
   // Relationships
-  userId: string;
+  // userId: string;
 
   // Timestamps
   createdAt?: Date;

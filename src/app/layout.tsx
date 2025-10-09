@@ -1,11 +1,15 @@
+
+// app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import {Toaster} from "react-hot-toast"
+import { Toaster } from "react-hot-toast";
+import ReactQueryProvider from "./providers/ReactQueryProvider"; // <-- import provider
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,9 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
@@ -39,21 +41,21 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Header />
-        <main>{children}</main> {/* Use lowercase main and wrap children */}
+        
+        {/* Wrap the main content with ReactQueryProvider */}
+        <ReactQueryProvider>
+          <main>{children}</main>
+        </ReactQueryProvider>
+
         <Footer />
+
         <Script src="/js/plugins.js" strategy="afterInteractive" />
         <Script src="/js/main.js" strategy="afterInteractive" />
+
         <Toaster
           position="bottom-right"
-          reverseOrder={false}
-          toastOptions={{
-            duration: 5000,
-            style: {
-              background: "#333",
-              color: "#fff",
-              fontSize: "14px",
-            },
-          }}
+          reverseOrder={false
+          }
         />
       </body>
     </html>

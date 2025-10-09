@@ -1,4 +1,3 @@
-// hooks/useCar.ts
 import { useMutation } from "@tanstack/react-query";
 import api from "@/lib/apiClient";
 import { CommonListingData } from "@/types/listings/common";
@@ -9,10 +8,10 @@ interface CarPayload {
   carFormData: CarFormData;
 }
 
+
 export const useAddCar = () => {
-  return useMutation({
-    // ✅ use `mutationFn` key
-    mutationFn: async (data: CarPayload) => {
+  const mutation = useMutation({
+    mutationFn: async (data: CarPayload): Promise<CarPayload> => {
       const formData = new FormData();
 
       // Append common data
@@ -38,12 +37,20 @@ export const useAddCar = () => {
       return res.data;
     },
 
-    // ✅ optional callbacks
-    onSuccess: () => {
-      console.log("Car added successfully!");
+    onSuccess: (data) => {
+      console.log("Car added successfully!", data);
+      // You might want to invalidate queries here
+      // queryClient.invalidateQueries({ queryKey: ['cars'] });
     },
-    onError: (error) => {
+
+    onError: (error: any) => {
       console.error("Error adding car:", error);
+      // Consider integrating with a toast notification system
     },
   });
+
+  return {
+    ...mutation,
+    isLoading: mutation.isPending,
+  };
 };

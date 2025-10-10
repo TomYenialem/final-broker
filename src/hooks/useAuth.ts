@@ -97,6 +97,6 @@ export const useResetPassword = () => {
 
 // Hook to check if user is authenticated
 export const useIsAuthenticated = () => {
-  const { isAuthenticated, user } = useAuthStore();
-  return { isAuthenticated, user };
+  const { isAuthenticated, user, _hasHydrated } = useAuthStore();
+  return { isAuthenticated, user, hasHydrated: _hasHydrated };
 };

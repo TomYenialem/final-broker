@@ -143,6 +143,9 @@ const Header = () => {
                       {isAuthenticated ? (
                         <>
                           <li>
+                            <Link href="/dashboard">Dashboard</Link>
+                          </li>
+                          <li>
                             <Link href="/account">My Account</Link>
                           </li>
                           <li>

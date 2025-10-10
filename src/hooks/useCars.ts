@@ -1,36 +1,69 @@
 import { useMutation } from "@tanstack/react-query";
-import api from "@/lib/apiClient";
-import { CommonListingData } from "@/types/listings/common";
+import authApiClient from "@/lib/authApiClient";
+import { CommonListingFormData } from "@/types/listings/common";
 import { CarFormData } from "@/types/listings/car";
 
 interface CarPayload {
-  commonFormData: CommonListingData;
+  commonFormData: CommonListingFormData;
   carFormData: CarFormData;
 }
 
 
 export const useAddCar = () => {
   const mutation = useMutation({
-    mutationFn: async (data: CarPayload): Promise<CarPayload> => {
+    mutationFn: async (data: CarPayload): Promise<any> => {
       const formData = new FormData();
 
-      // Append common data
-      Object.entries(data.commonFormData).forEach(([key, value]) => {
-        if (key === "images") {
-          (value as File[]).forEach((file) => formData.append("images", file));
-        } else if (value !== undefined && value !== null) {
-          formData.append(key, String(value));
-        }
-      });
+      // Append root-level fields from common data
+      formData.append("title", data.commonFormData.title);
+      formData.append("description", data.commonFormData.description);
+      formData.append("price", String(data.commonFormData.price));
+      formData.append("currency", data.commonFormData.currency);
+      
+      if (data.commonFormData.province) {
+        formData.append("province", data.commonFormData.province);
+      }
+      if (data.commonFormData.municipality) {
+        formData.append("municipality", data.commonFormData.municipality);
+      }
+      if (data.commonFormData.neighborhood) {
+        formData.append("neighborhood", data.commonFormData.neighborhood);
+      }
+      if (data.commonFormData.videoUrl) {
+        formData.append("videoUrl", data.commonFormData.videoUrl);
+      }
 
-      // Append car data
-      Object.entries(data.carFormData).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          formData.append(key, String(value));
-        }
-      });
+      // Append files with key 'files' (backend expects this key)
+      if (data.commonFormData.imageFiles && data.commonFormData.imageFiles.length > 0) {
+        data.commonFormData.imageFiles.forEach((file) => {
+          formData.append("files", file);
+        });
+      }
 
-      const res = await api.post("/car-listings", formData, {
+      // Prepare carDetails object
+      const carDetails = {
+        make: data.carFormData.make,
+        model: data.carFormData.model,
+        fuelType: data.carFormData.fuelType,
+        transmission: data.carFormData.transmission,
+        condition: data.carFormData.condition,
+        customsStatus: data.carFormData.customsStatus,
+        features: data.carFormData.features,
+        ...(data.carFormData.trimLevel && { trimLevel: data.carFormData.trimLevel }),
+        ...(data.carFormData.manufactureYear && { manufactureYear: parseInt(data.carFormData.manufactureYear) }),
+        ...(data.carFormData.registrationYear && { registrationYear: parseInt(data.carFormData.registrationYear) }),
+        ...(data.carFormData.mileage && { mileage: parseInt(data.carFormData.mileage) }),
+        ...(data.carFormData.color && { color: data.carFormData.color }),
+        ...(data.carFormData.interiorType && { interiorType: data.carFormData.interiorType }),
+        ...(data.carFormData.vehicleOrigin && { vehicleOrigin: data.carFormData.vehicleOrigin }),
+        ...(data.carFormData.serviceHistory !== undefined && { serviceHistory: data.carFormData.serviceHistory }),
+        ...(data.carFormData.reasonForSelling && { reasonForSelling: data.carFormData.reasonForSelling }),
+      };
+
+      // Append carDetails as JSON string (backend parses this)
+      formData.append("carDetails", JSON.stringify(carDetails));
+
+      const res = await authApiClient.post("/car-listings", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 

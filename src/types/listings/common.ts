@@ -59,7 +59,8 @@ export interface CommonListingFormData {
   municipality: string;
   neighborhood: string;
   videoUrl?: string;
-  images: string[]; // add images here
+  images: string[]; // preview URLs for display
+  imageFiles: File[]; // actual File objects for upload
   category: ListingCategory;
 }
 

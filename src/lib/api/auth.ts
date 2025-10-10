@@ -1,18 +1,15 @@
-import apiClient from "../apiClient";
-import authApiClient from "../authApiClient";
+import { apiClient, authApiClient } from "@/lib/authApiClient";
 import {
-  AuthResponse,
   RegisterDto,
   LoginDto,
   ForgotPasswordDto,
   ResetPasswordDto,
-  VerifyResetTokenDto,
-  RefreshTokenDto,
+  AuthResponse,
   User,
 } from "@/types/auth";
 
 export const authApi = {
-  // Register new user
+  // Register a new user
   register: async (data: RegisterDto): Promise<AuthResponse> => {
     const response = await apiClient.post<AuthResponse>("/auth/register", data);
     return response.data;
@@ -24,13 +21,19 @@ export const authApi = {
     return response.data;
   },
 
-  // Refresh access token
-  refreshToken: async (data: RefreshTokenDto): Promise<AuthResponse> => {
-    const response = await apiClient.post<AuthResponse>("/auth/refresh", data);
+  // Logout user (client-side only)
+  logout: async (): Promise<void> => {
+    // Logout is handled client-side by clearing tokens
+    return Promise.resolve();
+  },
+
+  // Get current user
+  getMe: async (): Promise<User> => {
+    const response = await authApiClient.get<User>("/auth/me");
     return response.data;
   },
 
-  // Forgot password - request reset
+  // Forgot password
   forgotPassword: async (
     data: ForgotPasswordDto
   ): Promise<{ message: string }> => {
@@ -41,18 +44,7 @@ export const authApi = {
     return response.data;
   },
 
-  // Verify reset token
-  verifyResetToken: async (
-    data: VerifyResetTokenDto
-  ): Promise<{ valid: boolean; message: string }> => {
-    const response = await apiClient.post<{ valid: boolean; message: string }>(
-      "/auth/verify-reset-token",
-      data
-    );
-    return response.data;
-  },
-
-  // Reset password with token
+  // Reset password
   resetPassword: async (
     data: ResetPasswordDto
   ): Promise<{ message: string }> => {
@@ -63,15 +55,17 @@ export const authApi = {
     return response.data;
   },
 
-  // Get current user profile (requires authentication)
-  getMe: async (): Promise<User> => {
-    const response = await authApiClient.get<User>("/auth/me");
+  // Refresh token
+  refreshToken: async (
+    refreshToken: string
+  ): Promise<{ accessToken: string; refreshToken: string }> => {
+    const response = await apiClient.post<{
+      accessToken: string;
+      refreshToken: string;
+    }>("/auth/refresh", {
+      refreshToken,
+    });
     return response.data;
   },
-
-  // Logout (clear tokens)
-  logout: async (): Promise<void> => {
-    // No backend endpoint needed, just clear local storage
-    return Promise.resolve();
-  },
 };
+

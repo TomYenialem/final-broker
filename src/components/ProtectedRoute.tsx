@@ -10,15 +10,17 @@ interface ProtectedRouteProps {
 
 export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const router = useRouter();
-  const { isAuthenticated } = useIsAuthenticated();
+  const { isAuthenticated, hasHydrated } = useIsAuthenticated();
 
   useEffect(() => {
-    if (!isAuthenticated) {
+    // Only redirect after hydration is complete
+    if (hasHydrated && !isAuthenticated) {
       router.push("/auth/login");
     }
-  }, [isAuthenticated, router]);
+  }, [isAuthenticated, hasHydrated, router]);
 
-  if (!isAuthenticated) {
+  // Show loading while hydrating or checking authentication
+  if (!hasHydrated || !isAuthenticated) {
     return (
       <div className="container">
         <div className="row">
@@ -26,7 +28,9 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
             <div className="spinner-border text-primary" role="status">
               <span className="sr-only">Loading...</span>
             </div>
-            <p className="mt-3">Checking authentication...</p>
+            <p className="mt-3">
+              {!hasHydrated ? "Loading..." : "Checking authentication..."}
+            </p>
           </div>
         </div>
       </div>
@@ -35,3 +39,20 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   return <>{children}</>;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

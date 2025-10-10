@@ -9,6 +9,7 @@ const authApiClient = axios.create({
 });
 
 // Request interceptor to add access token
+
 authApiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const accessToken = useAuthStore.getState().accessToken;

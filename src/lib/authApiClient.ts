@@ -2,7 +2,7 @@ import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
 import { useAuthStore } from "@/store/authStore";
 
 const authApiClient = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001",
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api",
   headers: {
     "Content-Type": "application/json",
   },
@@ -46,7 +46,7 @@ authApiClient.interceptors.response.use(
         // Try to refresh the token
         const response = await axios.post(
           `${
-            process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
+            process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
           }/auth/refresh`,
           { refreshToken }
         );
@@ -80,4 +80,13 @@ authApiClient.interceptors.response.use(
   }
 );
 
+// Public API client without authentication
+export const apiClient = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api",
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
+
+export { authApiClient };
 export default authApiClient;

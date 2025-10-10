@@ -1,0 +1,240 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Listing } from "@/hooks/usePublicListings";
+
+interface ListingCardProps {
+  listing: Listing;
+}
+
+const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
+  const backendBaseUrl = (
+    process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
+  ).replace("/api", "");
+
+  const getImageUrl = (images: string[]) => {
+    if (images && images.length > 0) {
+      const imageUrl = images[0];
+      if (imageUrl.startsWith("http")) {
+        return imageUrl;
+      }
+      return `${backendBaseUrl}${imageUrl}`;
+    }
+    return "/img/product-3/1.jpg"; // Default fallback image
+  };
+
+  const getCategoryIcon = (category: string) => {
+    switch (category) {
+      case "CAR":
+        return "fas fa-car";
+      case "HOUSE":
+        return "fas fa-home";
+      case "LAND":
+        return "fas fa-tree";
+      case "MACHINE":
+        return "fas fa-cogs";
+      default:
+        return "fas fa-home";
+    }
+  };
+
+  const getCategoryBadge = (category: string) => {
+    switch (category) {
+      case "CAR":
+        return "Vehicle";
+      case "HOUSE":
+        return "Property";
+      case "LAND":
+        return "Land";
+      case "MACHINE":
+        return "Equipment";
+      default:
+        return "Property";
+    }
+  };
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case "ACTIVE":
+        return "For Sale";
+      case "SOLD":
+        return "Sold";
+      case "PENDING":
+        return "Pending";
+      case "EXPIRED":
+        return "Expired";
+      default:
+        return "Available";
+    }
+  };
+
+  const getStatusClass = (status: string) => {
+    switch (status) {
+      case "ACTIVE":
+        return "sale-badg";
+      case "SOLD":
+        return "sold-badg";
+      case "PENDING":
+        return "pending-badg";
+      case "EXPIRED":
+        return "expired-badg";
+      default:
+        return "sale-badg";
+    }
+  };
+
+  const formatPrice = (price: number, currency: string) => {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: currency === "AOA" ? "USD" : currency, // Fallback to USD for AOA
+    }).format(price);
+  };
+
+  const getListingDetails = () => {
+    const details = [];
+
+    if (listing.category === "CAR" && listing.carDetails) {
+      details.push(
+        { label: "Year", value: listing.carDetails.manufactureYear },
+        { label: "Mileage", value: `${listing.carDetails.mileage || 0} km` },
+        { label: "Fuel", value: listing.carDetails.fuelType }
+      );
+    } else if (listing.category === "HOUSE" && listing.houseDetails) {
+      details.push(
+        { label: "Bedrooms", value: listing.houseDetails.bedrooms },
+        { label: "Bathrooms", value: listing.houseDetails.bathrooms },
+        { label: "Area", value: `${listing.houseDetails.livingArea || 0} m²` }
+      );
+    } else if (listing.category === "LAND" && listing.landDetails) {
+      details.push(
+        {
+          label: "Area",
+          value: `${listing.landDetails.totalArea || 0} ${
+            listing.landDetails.areaUnit || "m²"
+          }`,
+        },
+        { label: "Purpose", value: listing.landDetails.landPurpose },
+        { label: "Topography", value: listing.landDetails.topography }
+      );
+    } else if (listing.category === "MACHINE" && listing.machineDetails) {
+      details.push(
+        { label: "Type", value: listing.machineDetails.machineType },
+        { label: "Model", value: listing.machineDetails.model },
+        { label: "Condition", value: listing.machineDetails.condition }
+      );
+    }
+
+    return details;
+  };
+
+  const details = getListingDetails();
+
+  return (
+    <div className="col-xl-6 col-sm-6 col-12">
+      <div className="ltn__product-item ltn__product-item-4 ltn__product-item-5 text-center---">
+        <div className="product-img">
+          <Link href={`/listings/${listing.id}`}>
+            <Image
+              src={getImageUrl(listing.images)}
+              alt={listing.title}
+              width={300}
+              height={200}
+              style={{ objectFit: "cover" }}
+            />
+          </Link>
+          <div className="real-estate-agent">
+            <div className="agent-img">
+              <Link href={`/listings/${listing.id}`}>
+                <Image
+                  src="/img/blog/author.jpg"
+                  alt="Agent"
+                  width={40}
+                  height={40}
+                />
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className="product-info">
+          <div className="product-badge">
+            <ul>
+              <li className={getStatusClass(listing.status)}>
+                {getStatusBadge(listing.status)}
+              </li>
+              <li className="category-badg">
+                <i className={getCategoryIcon(listing.category)}></i>
+                {getCategoryBadge(listing.category)}
+              </li>
+            </ul>
+          </div>
+          <h2 className="product-title">
+            <Link href={`/listings/${listing.id}`}>{listing.title}</Link>
+          </h2>
+          <div className="product-img-location">
+            <ul>
+              <li>
+                <Link href={`/listings/${listing.id}`}>
+                  <i className="flaticon-pin"></i>
+                  {listing.municipality ? `${listing.municipality}, ` : ""}
+                  {listing.province}
+                </Link>
+              </li>
+            </ul>
+          </div>
+          {details.length > 0 && (
+            <ul className="ltn__list-item-2--- ltn__list-item-2-before--- ltn__plot-brief">
+              {details.slice(0, 3).map((detail, index) => (
+                <li key={index}>
+                  <span>{detail.value || "N/A"}</span>
+                  {detail.label}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="product-hover-action">
+            <ul>
+              <li>
+                <a
+                  href="#"
+                  title="Quick View"
+                  data-bs-toggle="modal"
+                  data-bs-target="#quick_view_modal"
+                >
+                  <i className="flaticon-expand"></i>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  title="Wishlist"
+                  data-bs-toggle="modal"
+                  data-bs-target="#liton_wishlist_modal"
+                >
+                  <i className="flaticon-heart-1"></i>
+                </a>
+              </li>
+              <li>
+                <Link href={`/listings/${listing.id}`} title="Product Details">
+                  <i className="flaticon-add"></i>
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="product-info-bottom">
+          <div className="product-price">
+            <span>
+              {formatPrice(listing.price, listing.currency)}
+              {listing.status === "ACTIVE" && <label>/Total</label>}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ListingCard;
+

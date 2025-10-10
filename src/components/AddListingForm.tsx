@@ -4,9 +4,7 @@
 import { useState } from "react";
 import Head from "next/head";
 import { useRouter } from "next/navigation";
-import {
-  ListingCategory,
-} from "../types/listings/common";
+import { ListingCategory } from "../types/listings/common";
 import { useListingsStore } from "@/store/listingsStore";
 
 export default function AddListingPage() {
@@ -45,7 +43,7 @@ export default function AddListingPage() {
       if (!commonFormData.title.trim()) errors.title = "Title is required.";
       if (!commonFormData.description.trim())
         errors.description = "Description is required.";
-      if (!commonFormData.price|| isNaN(Number(commonFormData.price)))
+      if (!commonFormData.price || isNaN(Number(commonFormData.price)))
         errors.price = "Price is required and must be a number.";
     }
 
@@ -71,7 +69,10 @@ export default function AddListingPage() {
 
     const newImages = files.map((file) => URL.createObjectURL(file));
 
-    setCommonFormData({ images: [...commonFormData.images, ...newImages] });
+    setCommonFormData({
+      images: [...commonFormData.images, ...newImages],
+      imageFiles: [...commonFormData.imageFiles, ...files],
+    });
 
     setFieldErrors((prev) => {
       const copy = { ...prev };
@@ -85,6 +86,7 @@ export default function AddListingPage() {
   const handleRemoveImage = (index: number) => {
     setCommonFormData({
       images: commonFormData.images.filter((_, i) => i !== index),
+      imageFiles: commonFormData.imageFiles.filter((_, i) => i !== index),
     });
   };
 
@@ -100,13 +102,13 @@ export default function AddListingPage() {
         router.push("/AddListing/car");
         break;
       case "LAND":
-        console.log("Redirecting to land form with data:", commonFormData);
+        router.push("/AddListing/land");
         break;
       case "HOUSE":
-        console.log("Redirecting to house form with data:", commonFormData);
+        router.push("/AddListing/house");
         break;
       case "MACHINE":
-        console.log("Redirecting to machine form with data:", commonFormData);
+        router.push("/AddListing/machine");
         break;
     }
   };

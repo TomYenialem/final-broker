@@ -116,7 +116,7 @@ export default function CarListingForm() {
                       <li>
                         <Link href="/">
                           <span className="ltn__secondary-color">
-                            <i className="fas fa-home"></i>
+                            <i className="flaticon-home-2"></i>
                           </span>{" "}
                           Home
                         </Link>

@@ -543,3 +543,1088 @@ export default function AddListingPage() {
     </>
   );
 }
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="AOA">AOA</option>
+
+                                <option value="USD">USD</option>
+
+                                <option value="EUR">EUR</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <h6>Select Category</h6>
+
+                        <div className="row">
+
+                          <div className="col-lg-6 col-md-6">
+
+                            <div className="input-item">
+
+                              <select
+
+                                value={selectedCategory}
+
+                                onChange={(e) =>
+
+                                  setSelectedCategory(
+
+                                    e.target.value as ListingCategory
+
+                                  )
+
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="CAR">Car</option>
+
+                                <option value="LAND">Land</option>
+
+                                <option value="HOUSE">House</option>
+
+                                <option value="MACHINE">Machine</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-lg-6 col-md-6">
+
+                            <div className="input-item">
+
+                              <select
+
+                                value={commonFormData.status}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("status", e.target.value)
+
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="ACTIVE">Active</option>
+
+                                <option value="INACTIVE">Inactive</option>
+
+                                <option value="SOLD">Sold</option>
+
+                                <option value="PENDING">Pending</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              if (validateStep("liton_tab_3_1")) {
+
+                                setActiveTab("liton_tab_3_2");
+
+                              }
+
+                            }}
+
+                          >
+
+                            Next Step
+
+                          </a>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+
+                    {/* ---------------- TAB 2: MEDIA ---------------- */}
+
+                    <div
+
+                      className={`tab-pane fade ${
+
+                        activeTab === "liton_tab_3_2" ? "show active" : ""
+
+                      }`}
+
+                    >
+
+                      <div className="ltn__product-tab-content-inner">
+
+                        <h6>Listing Media</h6>
+
+
+
+                        {/* Image upload */}
+
+                        <input
+
+                          type="file"
+
+                          className="btn theme-btn-3 mb-10"
+
+                          multiple
+
+                          accept="image/*"
+
+                          onChange={handleImageUpload}
+
+                          disabled={commonFormData.images.length >= 5}
+
+                        />
+
+                        {fieldErrors.images && (
+
+                          <small className="text-danger d-block">
+
+                            {fieldErrors.images}
+
+                          </small>
+
+                        )}
+
+                        {commonFormData.images.length >= 5 && (
+
+                          <p className="text-danger">
+
+                            You can upload a maximum of 5 images.
+
+                          </p>
+
+                        )}
+
+
+
+                        {/* Previews */}
+
+                        <div className="row mt-3">
+
+                          {commonFormData.images.map((img, index) => (
+
+                            <div
+
+                              key={index}
+
+                              className="col-4 mb-3 position-relative"
+
+                            >
+
+                              <img
+
+                                src={img}
+
+                                alt={`Preview ${index + 1}`}
+
+                                style={{
+
+                                  width: "90%",
+
+                                  height: "170px",
+
+                                  objectFit: "cover",
+
+                                  borderRadius: "6px",
+
+                                }}
+
+                              />
+
+                              <button
+
+                                type="button"
+
+                                onClick={() => handleRemoveImage(index)}
+
+                                style={{
+
+                                  position: "absolute",
+
+                                  top: "5px",
+
+                                  right: "5px",
+
+                                  background: "rgba(0,0,0,0.6)",
+
+                                  color: "white",
+
+                                  border: "none",
+
+                                  borderRadius: "50%",
+
+                                  width: "28px",
+
+                                  height: "28px",
+
+                                  cursor: "pointer",
+
+                                }}
+
+                              >
+
+                                ✕
+
+                              </button>
+
+                            </div>
+
+                          ))}
+
+                        </div>
+
+
+
+                        <h6>Video Option</h6>
+
+                        <div className="row">
+
+                          <div className="col-md-12">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Video URL (YouTube, Vimeo, etc.)"
+
+                                value={commonFormData.videoUrl}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("videoUrl", e.target.value)
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              setActiveTab("liton_tab_3_1");
+
+                            }}
+
+                          >
+
+                            Prev Step
+
+                          </a>
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              if (validateStep("liton_tab_3_2")) {
+
+                                setActiveTab("liton_tab_3_3");
+
+                              }
+
+                            }}
+
+                          >
+
+                            Next Step
+
+                          </a>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+
+                    {/* ---------------- TAB 3: LOCATION ---------------- */}
+
+                    <div
+
+                      className={`tab-pane fade ${
+
+                        activeTab === "liton_tab_3_3" ? "show active" : ""
+
+                      }`}
+
+                    >
+
+                      <div className="ltn__product-tab-content-inner">
+
+                        <h6>Listing Location</h6>
+
+                        <div className="row">
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Province (optional)"
+
+                                value={commonFormData.province}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("province", e.target.value)
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Municipality (optional)"
+
+                                value={commonFormData.municipality}
+
+                                onChange={(e) =>
+
+                                  handleInputChange(
+
+                                    "municipality",
+
+                                    e.target.value
+
+                                  )
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Neighborhood (optional)"
+
+                                value={commonFormData.neighborhood}
+
+                                onChange={(e) =>
+
+                                  handleInputChange(
+
+                                    "neighborhood",
+
+                                    e.target.value
+
+                                  )
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="mt-4 p-3 bg-light rounded">
+
+                          <h6>Ready to Continue?</h6>
+
+                          <p>
+
+                            You've completed the common information. Click
+
+                            "Continue to {selectedCategory.toLowerCase()}{" "}
+
+                            Details" to add specific details for your{" "}
+
+                            {selectedCategory.toLowerCase()} listing.
+
+                          </p>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              setActiveTab("liton_tab_3_2");
+
+                            }}
+
+                          >
+
+                            Prev Step
+
+                          </a>
+
+                          <button
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            type="submit"
+
+                          >
+
+                            Continue to {selectedCategory.toLowerCase()} Details
+
+                          </button>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </form>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* APPOINTMENT AREA END */}
+
+      </div>
+
+    </>
+
+  );
+
+}
+
+
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="AOA">AOA</option>
+
+                                <option value="USD">USD</option>
+
+                                <option value="EUR">EUR</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <h6>Select Category</h6>
+
+                        <div className="row">
+
+                          <div className="col-lg-6 col-md-6">
+
+                            <div className="input-item">
+
+                              <select
+
+                                value={selectedCategory}
+
+                                onChange={(e) =>
+
+                                  setSelectedCategory(
+
+                                    e.target.value as ListingCategory
+
+                                  )
+
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="CAR">Car</option>
+
+                                <option value="LAND">Land</option>
+
+                                <option value="HOUSE">House</option>
+
+                                <option value="MACHINE">Machine</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-lg-6 col-md-6">
+
+                            <div className="input-item">
+
+                              <select
+
+                                value={commonFormData.status}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("status", e.target.value)
+
+                                }
+
+                                className="nice-select"
+
+                              >
+
+                                <option value="ACTIVE">Active</option>
+
+                                <option value="INACTIVE">Inactive</option>
+
+                                <option value="SOLD">Sold</option>
+
+                                <option value="PENDING">Pending</option>
+
+                              </select>
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              if (validateStep("liton_tab_3_1")) {
+
+                                setActiveTab("liton_tab_3_2");
+
+                              }
+
+                            }}
+
+                          >
+
+                            Next Step
+
+                          </a>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+
+                    {/* ---------------- TAB 2: MEDIA ---------------- */}
+
+                    <div
+
+                      className={`tab-pane fade ${
+
+                        activeTab === "liton_tab_3_2" ? "show active" : ""
+
+                      }`}
+
+                    >
+
+                      <div className="ltn__product-tab-content-inner">
+
+                        <h6>Listing Media</h6>
+
+
+
+                        {/* Image upload */}
+
+                        <input
+
+                          type="file"
+
+                          className="btn theme-btn-3 mb-10"
+
+                          multiple
+
+                          accept="image/*"
+
+                          onChange={handleImageUpload}
+
+                          disabled={commonFormData.images.length >= 5}
+
+                        />
+
+                        {fieldErrors.images && (
+
+                          <small className="text-danger d-block">
+
+                            {fieldErrors.images}
+
+                          </small>
+
+                        )}
+
+                        {commonFormData.images.length >= 5 && (
+
+                          <p className="text-danger">
+
+                            You can upload a maximum of 5 images.
+
+                          </p>
+
+                        )}
+
+
+
+                        {/* Previews */}
+
+                        <div className="row mt-3">
+
+                          {commonFormData.images.map((img, index) => (
+
+                            <div
+
+                              key={index}
+
+                              className="col-4 mb-3 position-relative"
+
+                            >
+
+                              <img
+
+                                src={img}
+
+                                alt={`Preview ${index + 1}`}
+
+                                style={{
+
+                                  width: "90%",
+
+                                  height: "170px",
+
+                                  objectFit: "cover",
+
+                                  borderRadius: "6px",
+
+                                }}
+
+                              />
+
+                              <button
+
+                                type="button"
+
+                                onClick={() => handleRemoveImage(index)}
+
+                                style={{
+
+                                  position: "absolute",
+
+                                  top: "5px",
+
+                                  right: "5px",
+
+                                  background: "rgba(0,0,0,0.6)",
+
+                                  color: "white",
+
+                                  border: "none",
+
+                                  borderRadius: "50%",
+
+                                  width: "28px",
+
+                                  height: "28px",
+
+                                  cursor: "pointer",
+
+                                }}
+
+                              >
+
+                                ✕
+
+                              </button>
+
+                            </div>
+
+                          ))}
+
+                        </div>
+
+
+
+                        <h6>Video Option</h6>
+
+                        <div className="row">
+
+                          <div className="col-md-12">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Video URL (YouTube, Vimeo, etc.)"
+
+                                value={commonFormData.videoUrl}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("videoUrl", e.target.value)
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              setActiveTab("liton_tab_3_1");
+
+                            }}
+
+                          >
+
+                            Prev Step
+
+                          </a>
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              if (validateStep("liton_tab_3_2")) {
+
+                                setActiveTab("liton_tab_3_3");
+
+                              }
+
+                            }}
+
+                          >
+
+                            Next Step
+
+                          </a>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+
+
+                    {/* ---------------- TAB 3: LOCATION ---------------- */}
+
+                    <div
+
+                      className={`tab-pane fade ${
+
+                        activeTab === "liton_tab_3_3" ? "show active" : ""
+
+                      }`}
+
+                    >
+
+                      <div className="ltn__product-tab-content-inner">
+
+                        <h6>Listing Location</h6>
+
+                        <div className="row">
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Province (optional)"
+
+                                value={commonFormData.province}
+
+                                onChange={(e) =>
+
+                                  handleInputChange("province", e.target.value)
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Municipality (optional)"
+
+                                value={commonFormData.municipality}
+
+                                onChange={(e) =>
+
+                                  handleInputChange(
+
+                                    "municipality",
+
+                                    e.target.value
+
+                                  )
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                          <div className="col-md-6">
+
+                            <div className="input-item input-item-textarea ltn__custom-icon">
+
+                              <input
+
+                                type="text"
+
+                                placeholder="Neighborhood (optional)"
+
+                                value={commonFormData.neighborhood}
+
+                                onChange={(e) =>
+
+                                  handleInputChange(
+
+                                    "neighborhood",
+
+                                    e.target.value
+
+                                  )
+
+                                }
+
+                              />
+
+                            </div>
+
+                          </div>
+
+                        </div>
+
+
+
+                        <div className="mt-4 p-3 bg-light rounded">
+
+                          <h6>Ready to Continue?</h6>
+
+                          <p>
+
+                            You've completed the common information. Click
+
+                            "Continue to {selectedCategory.toLowerCase()}{" "}
+
+                            Details" to add specific details for your{" "}
+
+                            {selectedCategory.toLowerCase()} listing.
+
+                          </p>
+
+                        </div>
+
+
+
+                        <div className="btn-wrapper text-center--- mt-0">
+
+                          <a
+
+                            href="#"
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            onClick={(e) => {
+
+                              e.preventDefault();
+
+                              setActiveTab("liton_tab_3_2");
+
+                            }}
+
+                          >
+
+                            Prev Step
+
+                          </a>
+
+                          <button
+
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase"
+
+                            type="submit"
+
+                          >
+
+                            Continue to {selectedCategory.toLowerCase()} Details
+
+                          </button>
+
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                </form>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* APPOINTMENT AREA END */}
+
+      </div>
+
+    </>
+
+  );
+
+}
+

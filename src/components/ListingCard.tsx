@@ -238,3 +238,4 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
 
 export default ListingCard;
 
+

@@ -152,7 +152,7 @@ const Header = () => {
                             <Link href="/wishlist">Wishlist</Link>
                           </li>
                           <li>
-                            <Link href="/AddListing">Add Listing</Link>
+                            <Link href="/addlisting">Add Listing</Link>
                           </li>
                           <li>
                             <button

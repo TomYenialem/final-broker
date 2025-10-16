@@ -1,34 +1,31 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { useListing } from "@/hooks/useListing";
-import { FaSpinner } from "react-icons/fa";
+import { FaSpinner, FaHome, FaPlay } from "react-icons/fa";
+import { FlagTriangleLeft } from "lucide-react";
+ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 export default function ListingDetailPage() {
+  // Convert customFeatures JSON to array safely
+ 
   const params = useParams();
   const id = params.id as string;
-
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [activeTab, setActiveTab] = useState("description");
-
   const { data: listing, isLoading, error } = useListing(id);
 
   useEffect(() => {
-    // Load external scripts after component mounts
-    const loadScript = (src: string) => {
-      return new Promise((resolve, reject) => {
+    const loadScript = (src: string) =>
+      new Promise((resolve, reject) => {
         const script = document.createElement("script");
         script.src = src;
         script.onload = resolve;
         script.onerror = reject;
         document.head.appendChild(script);
       });
-    };
 
-    // Load jQuery and other dependencies
     const loadScripts = async () => {
       try {
         await loadScript("/js/plugins.js");
@@ -37,7 +34,6 @@ export default function ListingDetailPage() {
         console.error("Error loading scripts:", error);
       }
     };
-
     loadScripts();
   }, []);
 
@@ -45,747 +41,284 @@ export default function ListingDetailPage() {
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
   ).replace("/api", "");
 
-  const getImageUrl = (imageUrl: string) => {
-    if (imageUrl.startsWith("http")) {
-      return imageUrl;
-    }
-    return `${backendBaseUrl}${imageUrl}`;
+  const getImageUrl = (url: string) => {
+    if (!url) return "/img/others/16.jpg";
+    return url.startsWith("http") ? url : `${backendBaseUrl}${url}`;
   };
 
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "CAR":
-        return "fas fa-car";
-      case "HOUSE":
-        return "fas fa-home";
-      case "LAND":
-        return "fas fa-tree";
-      case "MACHINE":
-        return "fas fa-cogs";
-      default:
-        return "fas fa-home";
-    }
-  };
-
-  const getStatusBadge = (status: string) => {
-    switch (status) {
-      case "ACTIVE":
-        return "For Sale";
-      case "SOLD":
-        return "Sold";
-      case "PENDING":
-        return "Pending";
-      case "EXPIRED":
-        return "Expired";
-      default:
-        return "Available";
-    }
-  };
-
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case "ACTIVE":
-        return "sale-badg";
-      case "SOLD":
-        return "sold-badg";
-      case "PENDING":
-        return "pending-badg";
-      case "EXPIRED":
-        return "expired-badg";
-      default:
-        return "sale-badg";
-    }
-  };
-
-  const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat("en-US", {
+  const formatPrice = (price: number, currency: string) =>
+    new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: currency === "AOA" ? "USD" : currency,
-    }).format(price);
-  };
+      currency: currency === "AOA" ? "USD" : currency || "USD",
+    }).format(price || 0);
 
-  const getListingDetails = () => {
-    if (!listing) return [];
-
-    const details = [];
-
-    if (listing.category === "CAR" && listing.carDetails) {
-      details.push(
-        { label: "Make", value: listing.carDetails.make },
-        { label: "Model", value: listing.carDetails.model },
-        { label: "Trim Level", value: listing.carDetails.trimLevel },
-        { label: "Year", value: listing.carDetails.manufactureYear },
-        {
-          label: "Registration Year",
-          value: listing.carDetails.registrationYear,
-        },
-        { label: "Mileage", value: `${listing.carDetails.mileage || 0} km` },
-        { label: "Fuel Type", value: listing.carDetails.fuelType },
-        { label: "Transmission", value: listing.carDetails.transmission },
-        { label: "Condition", value: listing.carDetails.condition },
-        { label: "Color", value: listing.carDetails.color },
-        { label: "Interior Type", value: listing.carDetails.interiorType },
-        { label: "Vehicle Origin", value: listing.carDetails.vehicleOrigin },
-        { label: "Customs Status", value: listing.carDetails.customsStatus },
-        {
-          label: "Service History",
-          value: listing.carDetails.serviceHistory ? "Yes" : "No",
-        },
-        {
-          label: "Reason for Selling",
-          value: listing.carDetails.reasonForSelling,
-        }
-      );
-    } else if (listing.category === "HOUSE" && listing.houseDetails) {
-      details.push(
-        { label: "House Type", value: listing.houseDetails.houseType },
-        {
-          label: "Plot Size",
-          value: `${listing.houseDetails.plotSize || 0} m²`,
-        },
-        {
-          label: "Living Area",
-          value: `${listing.houseDetails.livingArea || 0} m²`,
-        },
-        { label: "Bedrooms", value: listing.houseDetails.bedrooms },
-        { label: "Bathrooms", value: listing.houseDetails.bathrooms },
-        {
-          label: "Construction Quality",
-          value: listing.houseDetails.constructionQuality,
-        },
-        { label: "Water Source", value: listing.houseDetails.waterSource },
-        {
-          label: "Has Water Tank",
-          value: listing.houseDetails.hasWaterTank ? "Yes" : "No",
-        },
-        {
-          label: "Has Generator",
-          value: listing.houseDetails.hasGenerator ? "Yes" : "No",
-        },
-        {
-          label: "Has Inverter",
-          value: listing.houseDetails.hasInverter ? "Yes" : "No",
-        }
-      );
-    } else if (listing.category === "LAND" && listing.landDetails) {
-      details.push(
-        {
-          label: "Total Area",
-          value: `${listing.landDetails.totalArea || 0} ${
-            listing.landDetails.areaUnit || "m²"
-          }`,
-        },
-        { label: "Topography", value: listing.landDetails.topography },
-        { label: "Land Purpose", value: listing.landDetails.landPurpose },
-        {
-          label: "Water Access",
-          value: listing.landDetails.hasWaterAccess ? "Yes" : "No",
-        },
-        {
-          label: "Electricity Access",
-          value: listing.landDetails.hasElectricityAccess ? "Yes" : "No",
-        },
-        {
-          label: "Road Access",
-          value: listing.landDetails.hasRoadAccess ? "Yes" : "No",
-        },
-        { label: "Soil Type", value: listing.landDetails.soilType },
-        { label: "Vegetation", value: listing.landDetails.vegetation }
-      );
-    } else if (listing.category === "MACHINE" && listing.machineDetails) {
-      details.push(
-        { label: "Machine Type", value: listing.machineDetails.machineType },
-        { label: "Model Number", value: listing.machineDetails.modelNumber },
-        { label: "Condition", value: listing.machineDetails.condition },
-        {
-          label: "Year of Manufacture",
-          value: listing.machineDetails.manufactureYear,
-        },
-        { label: "Hours of Use", value: listing.machineDetails.hoursOfUse },
-        {
-          label: "Working Capacity",
-          value: listing.machineDetails.workingCapacity,
-        },
-        {
-          label: "Specifications",
-          value: listing.machineDetails.specifications,
-        },
-        {
-          label: "Service History",
-          value: listing.machineDetails.serviceHistory ? "Yes" : "No",
-        },
-        {
-          label: "Reason for Sale",
-          value: listing.machineDetails.reasonForSale,
-        },
-        {
-          label: "Spare Parts Availability",
-          value: listing.machineDetails.sparePartsAvailability,
-        },
-        {
-          label: "Current Location",
-          value: listing.machineDetails.currentLocation,
-        }
-      );
-    }
-
-    return details;
-  };
-
-  if (isLoading) {
+  if (isLoading)
     return (
-      <div className="body-wrapper">
-        <div className="container py-5 text-center">
-          <FaSpinner className="spinner" size={40} />
-          <p className="mt-3">Loading listing details...</p>
-        </div>
+      <div className="body-wrapper text-center py-5">
+        <FaSpinner className="spinner" size={40} />
+        <p className="mt-3">Loading listing details...</p>
       </div>
     );
-  }
 
-  if (error || !listing) {
+  if (error || !listing)
     return (
-      <div className="body-wrapper">
-        <div className="container py-5 text-center">
-          <h2>Listing Not Found</h2>
-          <p className="text-danger">
-            {error?.message || "The listing you're looking for doesn't exist."}
-          </p>
-          <Link href="/" className="btn theme-btn-1 btn-effect-1">
-            Back to Home
-          </Link>
-        </div>
+      <div className="body-wrapper text-center py-5">
+        <h2>Listing Not Found</h2>
+        <p className="text-danger">
+          {error?.message || "The listing you're looking for doesn't exist."}
+        </p>
+        <Link href="/" className="btn theme-btn-1 btn-effect-1">
+          Back to Home
+        </Link>
       </div>
     );
-  }
 
-  const details = getListingDetails();
+  const car = listing.carDetails || {};
   const images = listing.images || [];
+   const customFeaturesArray: string[] = Array.isArray(car.customFeatures)
+     ? car.customFeatures
+     : car.customFeatures
+     ? Object.values(car.customFeatures)
+     : [];
+
+   // Combine both arrays
+   const allFeatures = [...(car.features || []), ...customFeaturesArray];
+
 
   return (
-    <div className="body-wrapper">
-      {/* BREADCRUMB AREA START */}
+    <div>
+      <div className="ltn__utilize-overlay"></div>
+
+      {/* Breadcrumb */}
       <div
-        className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
-        data-bs-bg="/img/bg/14.jpg"
+        className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image mb-0"
+        style={{ backgroundImage: `url('/img/bg/14.jpg')` }}
       >
         <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <div className="ltn__breadcrumb-inner">
-                <h1 className="page-title">{listing.title}</h1>
-                <div className="ltn__breadcrumb-list">
-                  <ul>
-                    <li>
-                      <Link href="/">
-                        <span className="ltn__secondary-color">
-                          <i className="fas fa-home"></i>
-                        </span>{" "}
-                        Home
-                      </Link>
-                    </li>
-                    <li>
-                      <Link href="/">Listings</Link>
-                    </li>
-                    <li>{listing.title}</li>
-                  </ul>
-                </div>
-              </div>
+          <div className="ltn__breadcrumb-inner">
+            <h1 className="page-title">
+              {listing?.title || "Property details"}
+            </h1>
+            <div className="ltn__breadcrumb-list">
+              <ul>
+                <li>
+                  <Link href="/">
+                    <span className="ltn__secondary-color">
+                      <FaHome />
+                    </span>{" "}
+                    Home
+                  </Link>
+                </li>
+                <li>{listing?.title}</li>
+              </ul>
             </div>
           </div>
         </div>
       </div>
-      {/* BREADCRUMB AREA END */}
 
-      {/* PRODUCT DETAILS AREA START */}
-      <div className="ltn__product-details-area mb-100">
+      {/* Image Slider (slick style) */}
+      <div className="ltn__img-slider-area mb-90 position-relative">
+        <div className="container-fluid">
+          <div className="row ltn__image-slider-5-active slick-arrow-1 slick-arrow-1-inner ltn__no-gutter-all">
+            {images.map((url, i) => (
+              <div className="col-lg-12" key={i}>
+                <div
+                  className="ltn__img-slide-item-4"
+                  style={{
+                    width: "100%",
+                    height: "500px",
+                    overflow: "hidden",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                  }}
+                >
+                  <a href={getImageUrl(url)} data-rel="lightcase:myCollection">
+                    <Image
+                      src={getImageUrl(url)}
+                      alt={`Image ${i}`}
+                      width={1200}
+                      height={800}
+                      style={{
+                        objectFit: "cover",
+                        width: "100%",
+                        height: "100%",
+                      }}
+                    />
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Details */}
+      <div className="ltn__shop-details-area pb-10">
         <div className="container">
           <div className="row">
-            <div className="col-lg-8">
-              <div className="ltn__product-details-inner">
-                <div className="row">
-                  <div className="col-md-6">
-                    {/* Main Image Gallery */}
-                    <div className="ltn__product-details-gallery">
-                      <div className="ltn__product-details-large-img">
-                        <div className="single-large-img">
+            {/* Left content */}
+            <div className="col-lg-8 col-md-12">
+              <div className="ltn__shop-details-inner ltn__page-details-inner mb-60">
+                <h1>{listing?.title}</h1>
+                <label>
+                  <span className="ltn__secondary-color">
+                    <FaHome />
+                  </span>{" "}
+                  {listing?.province || "N/A"}
+                </label>
+
+                <h4 className="title-2 mt-20">Description</h4>
+                <p>{listing?.description || "No description available."}</p>
+
+                <h4 className="title-2">Price</h4>
+                <p>
+                  <strong>
+                    {formatPrice(listing?.price, listing?.currency)}
+                  </strong>
+                </p>
+
+                {/* Car Details */}
+                {listing.category === "CAR" && (
+                  <>
+                    <h4 className="title-2">Car Details</h4>
+                    <div className="property-detail-info-list section-bg-1 clearfix mb-60">
+                      <ul>
+                        <li>
+                          <label>Make:</label> <span>{car.make}</span>
+                        </li>
+                        <li>
+                          <label>Model:</label> <span>{car.model}</span>
+                        </li>
+                        <li>
+                          <label>Trim:</label> <span>{car.trimLevel}</span>
+                        </li>
+                        <li>
+                          <label>Year:</label>{" "}
+                          <span>{car.manufactureYear}</span>
+                        </li>
+                        <li>
+                          <label>Transmission:</label>{" "}
+                          <span>{car.transmission}</span>
+                        </li>
+                      </ul>
+                      <ul>
+                        <li>
+                          <label>Mileage:</label> <span>{car.mileage} km</span>
+                        </li>
+                        <li>
+                          <label>Condition:</label> <span>{car.condition}</span>
+                        </li>
+                        <li>
+                          <label>Fuel Type:</label> <span>{car.fuelType}</span>
+                        </li>
+                        <li>
+                          <label>Color:</label> <span>{car.color}</span>
+                        </li>
+                        <li>
+                          <label>Origin:</label>{" "}
+                          <span>{car.vehicleOrigin}</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </>
+                )}
+
+                {/* Features */}
+                {allFeatures.length > 0 && (
+                  <>
+                    <h4 className="title-2">Features</h4>
+                    <div className="row mb-45">
+                      {allFeatures.map((f: string, i: number) => (
+                        <div className="col-lg-4 col-md-6" key={i}>
+                          <label className="checkbox-item">
+                            {f}
+                            <input type="checkbox" checked readOnly />
+                            <span className="checkmark"></span>
+                          </label>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                )}
+
+                {/* Additional Info */}
+                {car.additionalInformation && (
+                  <>
+                    <h4 className="title-2">Additional Information</h4>
+                    <p>{car.additionalInformation}</p>
+                  </>
+                )}
+
+                {/* From Our Gallery (dynamic) */}
+                <h4 className="title-2">From Our Gallery</h4>
+                <div className="ltn__property-details-gallery mb-30">
+                  <div className="row">
+                    {images.slice(0, 2).map((url, i) => (
+                      <div className="col-md-6" key={i}>
+                        <a
+                          href={getImageUrl(url)}
+                          data-rel="lightcase:myCollection"
+                        >
                           <Image
-                            src={getImageUrl(
-                              images[currentImageIndex] ||
-                                "/img/product-3/1.jpg"
-                            )}
-                            alt={listing.title}
-                            width={500}
+                            className="mb-30"
+                            src={getImageUrl(url)}
+                            alt={`Gallery Image ${i}`}
+                            width={600}
                             height={400}
-                            style={{
-                              objectFit: "cover",
-                              width: "100%",
-                              height: "400px",
-                            }}
+                            style={{ width: "100%", height: "auto" }}
                           />
-                        </div>
+                        </a>
                       </div>
-
-                      {/* Thumbnail Images */}
-                      {images.length > 1 && (
-                        <div className="ltn__product-details-small-img">
-                          <div className="row">
-                            {images
-                              .slice(0, 4)
-                              .map((image: string, index: number) => (
-                                <div key={index} className="col-3">
-                                  <div
-                                    className="single-small-img"
-                                    onClick={() => setCurrentImageIndex(index)}
-                                    style={{ cursor: "pointer" }}
-                                  >
-                                    <Image
-                                      src={getImageUrl(image)}
-                                      alt={`${listing.title} ${index + 1}`}
-                                      width={100}
-                                      height={80}
-                                      style={{
-                                        objectFit: "cover",
-                                        width: "100%",
-                                        height: "80px",
-                                        border:
-                                          currentImageIndex === index
-                                            ? "2px solid #007bff"
-                                            : "1px solid #ddd",
-                                      }}
-                                    />
-                                  </div>
-                                </div>
-                              ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="col-md-6">
-                    <div className="ltn__product-details-info">
-                      <div className="product-badge">
-                        <ul>
-                          <li className={getStatusClass(listing.status)}>
-                            {getStatusBadge(listing.status)}
-                          </li>
-                          <li className="category-badg">
-                            <i
-                              className={getCategoryIcon(listing.category)}
-                            ></i>
-                            {listing.category}
-                          </li>
-                          {listing.isFeatured && (
-                            <li className="featured-badg">Featured</li>
-                          )}
-                        </ul>
-                      </div>
-
-                      <h1 className="product-title">{listing.title}</h1>
-
-                      <div className="product-img-location">
-                        <ul>
-                          <li>
-                            <i className="flaticon-pin"></i>
-                            {listing.municipality
-                              ? `${listing.municipality}, `
-                              : ""}
-                            {listing.province}
-                            {listing.neighborhood &&
-                              `, ${listing.neighborhood}`}
-                          </li>
-                        </ul>
-                      </div>
-
-                      <div className="product-price">
-                        <span>
-                          {formatPrice(listing.price, listing.currency)}
-                        </span>
-                      </div>
-
-                      <div className="product-details-description">
-                        <p>{listing.description}</p>
-                      </div>
-
-                      <div className="product-details-action">
-                        <ul>
-                          <li>
-                            <a
-                              href="#"
-                              title="Wishlist"
-                              data-bs-toggle="modal"
-                              data-bs-target="#liton_wishlist_modal"
-                            >
-                              <i className="flaticon-heart-1"></i>
-                            </a>
-                          </li>
-                          <li>
-                            <a
-                              href="#"
-                              title="Share"
-                              data-bs-toggle="modal"
-                              data-bs-target="#liton_share_modal"
-                            >
-                              <i className="flaticon-share"></i>
-                            </a>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
+                    ))}
                   </div>
                 </div>
 
-                {/* Product Details Tabs */}
-                <div className="ltn__product-details-tab-area">
-                  <div className="ltn__product-details-tab-menu">
-                    <div className="nav">
+                {/* Video */}
+                {listing.videos?.length > 0 && (
+                  <>
+                    <h4 className="title-2">Property Video</h4>
+                    <div
+                      className="ltn__video-bg-img ltn__video-popup-height-500 bg-overlay-black-50 bg-image mb-60"
+                      style={{
+                        backgroundImage: `url(${getImageUrl(images[0])})`,
+                      }}
+                    >
                       <a
-                        className={
-                          activeTab === "description" ? "active show" : ""
-                        }
-                        onClick={() => setActiveTab("description")}
-                        style={{ cursor: "pointer" }}
+                        className="ltn__video-icon-2"
+                        href={listing.videos[0]}
+                        data-rel="lightcase:myCollection"
                       >
-                        Description
-                      </a>
-                      <a
-                        className={activeTab === "details" ? "active show" : ""}
-                        onClick={() => setActiveTab("details")}
-                        style={{ cursor: "pointer" }}
-                      >
-                        Details
-                      </a>
-                      <a
-                        className={activeTab === "contact" ? "active show" : ""}
-                        onClick={() => setActiveTab("contact")}
-                        style={{ cursor: "pointer" }}
-                      >
-                        Contact
+                        <FaPlay />
                       </a>
                     </div>
-                  </div>
-                  <div className="tab-content">
-                    <div
-                      className={`tab-pane fade ${
-                        activeTab === "description" ? "active show" : ""
-                      }`}
-                    >
-                      <div className="ltn__product-details-tab-content-inner">
-                        <h4>About This {listing.category}</h4>
-                        <p>{listing.description}</p>
-
-                        {listing.category === "HOUSE" &&
-                          listing.houseDetails && (
-                            <div className="mt-4">
-                              <h5>Property Features</h5>
-                              <div className="row">
-                                {listing.houseDetails.securityFeatures && (
-                                  <div className="col-md-6">
-                                    <h6>Security Features</h6>
-                                    <ul>
-                                      {listing.houseDetails.securityFeatures.map(
-                                        (feature: string, index: number) => (
-                                          <li key={index}>{feature}</li>
-                                        )
-                                      )}
-                                    </ul>
-                                  </div>
-                                )}
-                                {listing.houseDetails.interiorFeatures && (
-                                  <div className="col-md-6">
-                                    <h6>Interior Features</h6>
-                                    <ul>
-                                      {listing.houseDetails.interiorFeatures.map(
-                                        (feature: string, index: number) => (
-                                          <li key={index}>{feature}</li>
-                                        )
-                                      )}
-                                    </ul>
-                                  </div>
-                                )}
-                                {listing.houseDetails.exteriorFeatures && (
-                                  <div className="col-md-6">
-                                    <h6>Exterior Features</h6>
-                                    <ul>
-                                      {listing.houseDetails.exteriorFeatures.map(
-                                        (feature: string, index: number) => (
-                                          <li key={index}>{feature}</li>
-                                        )
-                                      )}
-                                    </ul>
-                                  </div>
-                                )}
-                              </div>
-                            </div>
-                          )}
-
-                        {listing.category === "CAR" &&
-                          listing.carDetails &&
-                          listing.carDetails.features && (
-                            <div className="mt-4">
-                              <h5>Vehicle Features</h5>
-                              <ul>
-                                {listing.carDetails.features.map(
-                                  (feature: string, index: number) => (
-                                    <li key={index}>{feature}</li>
-                                  )
-                                )}
-                              </ul>
-                            </div>
-                          )}
-                      </div>
-                    </div>
-                    <div
-                      className={`tab-pane fade ${
-                        activeTab === "details" ? "active show" : ""
-                      }`}
-                    >
-                      <div className="ltn__product-details-tab-content-inner">
-                        <div className="row">
-                          <div className="col-lg-6">
-                            <h4>{listing.category} Details</h4>
-                            <ul className="ltn__list-item-2">
-                              {details.map((detail, index) => (
-                                <li key={index}>
-                                  <strong>{detail.label}:</strong>{" "}
-                                  {detail.value || "N/A"}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div className="col-lg-6">
-                            <h4>General Information</h4>
-                            <ul className="ltn__list-item-2">
-                              <li>
-                                <strong>Category:</strong> {listing.category}
-                              </li>
-                              <li>
-                                <strong>Status:</strong> {listing.status}
-                              </li>
-                              <li>
-                                <strong>Province:</strong> {listing.province}
-                              </li>
-                              {listing.municipality && (
-                                <li>
-                                  <strong>Municipality:</strong>{" "}
-                                  {listing.municipality}
-                                </li>
-                              )}
-                              {listing.neighborhood && (
-                                <li>
-                                  <strong>Neighborhood:</strong>{" "}
-                                  {listing.neighborhood}
-                                </li>
-                              )}
-                              <li>
-                                <strong>Listed:</strong>{" "}
-                                {new Date(
-                                  listing.createdAt
-                                ).toLocaleDateString()}
-                              </li>
-                              <li>
-                                <strong>Last Updated:</strong>{" "}
-                                {new Date(
-                                  listing.updatedAt
-                                ).toLocaleDateString()}
-                              </li>
-                              <li>
-                                <strong>Featured:</strong>{" "}
-                                {listing.isFeatured ? "Yes" : "No"}
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div
-                      className={`tab-pane fade ${
-                        activeTab === "contact" ? "active show" : ""
-                      }`}
-                    >
-                      <div className="ltn__product-details-tab-content-inner">
-                        <div className="row">
-                          <div className="col-lg-6">
-                            <h4>Contact Information</h4>
-                            {listing.user ? (
-                              <ul className="ltn__list-item-2">
-                                <li>
-                                  <strong>Name:</strong>{" "}
-                                  {listing.user.firstName}{" "}
-                                  {listing.user.lastName}
-                                </li>
-                                <li>
-                                  <strong>Email:</strong> {listing.user.email}
-                                </li>
-                                {listing.user.phone && (
-                                  <li>
-                                    <strong>Phone:</strong> {listing.user.phone}
-                                  </li>
-                                )}
-                              </ul>
-                            ) : (
-                              <p>Contact information not available.</p>
-                            )}
-                          </div>
-                          <div className="col-lg-6">
-                            <h4>Send Message</h4>
-                            <form>
-                              <div className="input-item">
-                                <input type="text" placeholder="Your Name" />
-                              </div>
-                              <div className="input-item">
-                                <input type="email" placeholder="Your Email" />
-                              </div>
-                              <div className="input-item">
-                                <input type="tel" placeholder="Your Phone" />
-                              </div>
-                              <div className="input-item">
-                                <textarea
-                                  placeholder="Your Message"
-                                  rows={4}
-                                ></textarea>
-                              </div>
-                              <button
-                                type="submit"
-                                className="btn theme-btn-1 btn-effect-1"
-                              >
-                                Send Message
-                              </button>
-                            </form>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
             </div>
 
-            {/* Sidebar */}
+            {/* Right sidebar */}
             <div className="col-lg-4">
               <aside className="sidebar ltn__shop-sidebar">
-                <div className="widget ltn__menu-widget">
-                  <h4 className="ltn__widget-title">Quick Actions</h4>
-                  <ul>
-                    <li>
-                      <a href="#" className="btn theme-btn-1 btn-effect-1">
-                        <i className="fas fa-phone"></i> Call Now
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="btn theme-btn-2 btn-effect-2">
-                        <i className="fas fa-envelope"></i> Send Email
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="btn theme-btn-3 btn-effect-3">
-                        <i className="fas fa-heart"></i> Add to Wishlist
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="widget ltn__menu-widget">
-                  <h4 className="ltn__widget-title">Property Summary</h4>
-                  <div className="ltn__product-details-info">
-                    <div className="product-price">
-                      <span>
-                        {formatPrice(listing.price, listing.currency)}
-                      </span>
-                    </div>
-                    <div className="product-img-location">
-                      <ul>
-                        <li>
-                          <i className="flaticon-pin"></i>
-                          {listing.municipality
-                            ? `${listing.municipality}, `
-                            : ""}
-                          {listing.province}
-                        </li>
-                      </ul>
-                    </div>
-                    <div className="product-meta">
-                      <ul>
-                        <li>
-                          <strong>Category:</strong> {listing.category}
-                        </li>
-                        <li>
-                          <strong>Status:</strong> {listing.status}
-                        </li>
-                        <li>
-                          <strong>Listed:</strong>{" "}
-                          {new Date(listing.createdAt).toLocaleDateString()}
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="widget ltn__menu-widget">
-                  <h4 className="ltn__widget-title">Share This Listing</h4>
-                  <div className="ltn__social-media">
-                    <ul>
-                      <li>
-                        <a href="#" title="Facebook">
-                          <i className="fab fa-facebook-f"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="Twitter">
-                          <i className="fab fa-twitter"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="LinkedIn">
-                          <i className="fab fa-linkedin"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="WhatsApp">
-                          <i className="fab fa-whatsapp"></i>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
+                {/* Message Form */}
+                <div className="widget ltn__form-widget">
+                  <h4 className="ltn__widget-title ltn__widget-title-border-2">
+                    Drop Message For Booking
+                  </h4>
+                  <form>
+                    <input type="text" placeholder="Your Name*" />
+                    <input type="email" placeholder="Your Email*" />
+                    <textarea placeholder="Write Message..."></textarea>
+                    <button type="submit" className="btn theme-btn-1">
+                      Send Message
+                    </button>
+                  </form>
                 </div>
               </aside>
             </div>
           </div>
         </div>
       </div>
-      {/* PRODUCT DETAILS AREA END */}
-
-      <style jsx>{`
-        .spinner {
-          animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        .featured-badg {
-          background-color: #ffc107;
-          color: #000;
-          padding: 4px 8px;
-          border-radius: 4px;
-          font-size: 12px;
-          font-weight: bold;
-        }
-        .product-meta ul {
-          list-style: none;
-          padding: 0;
-        }
-        .product-meta li {
-          margin-bottom: 8px;
-        }
-      `}</style>
     </div>
   );
 }
-
-

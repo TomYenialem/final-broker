@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import authApiClient from "@/lib/authApiClient";
 import { CommonListingFormData } from "@/types/listings/common";
 import { CarFormData } from "@/types/listings/car";
+import toast from "react-hot-toast";
 
 interface CarPayload {
   commonFormData: CommonListingFormData;
@@ -72,6 +73,7 @@ export const useAddCar = () => {
 
     onSuccess: (data) => {
       console.log("Car added successfully!", data);
+      toast.success("Car added successfully!")
       // You might want to invalidate queries here
       // queryClient.invalidateQueries({ queryKey: ['cars'] });
     },

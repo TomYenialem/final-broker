@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { usePublicListings, ListingFilters } from "@/hooks/usePublicListings";
 import ListingCard from "@/components/ListingCard";
 import { FaSpinner } from "react-icons/fa";
+import MainFeatures from "@/components/pages/mainFeatures/mainfeatures";
+import MainServices from "@/components/pages/MainServices/MainService";
 
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
@@ -119,6 +121,8 @@ export default function Home() {
   ];
 
   return (
+<div>
+     <MainFeatures/>
     <div className="wrapper">
       {/* BREADCRUMB AREA START */}
       <div
@@ -272,7 +276,7 @@ export default function Home() {
                       {!isLoading && !error && data?.data && (
                         <>
                           {data.data.map((listing) => (
-                            <ListingCard key={listing.id} listing={listing} />
+                            <ListingCard key={listing.id} listing={listing} layout="two"  />
                           ))}
                         </>
                       )}
@@ -497,5 +501,7 @@ export default function Home() {
         }
       `}</style>
     </div>
+    <MainServices/>
+</div>
   );
 }

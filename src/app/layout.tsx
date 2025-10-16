@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+// import "./globals.css";
+// 
 import Script from "next/script";
-import "@fortawesome/fontawesome-free/css/all.min.css";
-
+// import '@fortawesome/fontawesome-free/css/all.min.css'; // Import FontAwesome CSS
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
@@ -36,12 +36,14 @@ export default function RootLayout({
         <link rel="stylesheet" href="/css/style.css" />
         <link rel="stylesheet" href="/css/responsive.css" />
         <link rel="stylesheet" href="/css/custom.css" />
+        <link rel="stylesheet" href="/font" />
+
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <ReactQueryProvider>
           <Header />
           <main>{children}</main> {/* Use lowercase main and wrap children */}
-          <Footer />
+          {/* <Footer /> */}
           <Script src="/js/plugins.js" strategy="afterInteractive" />
           <Script src="/js/main.js" strategy="afterInteractive" />
           <Toaster

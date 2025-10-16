@@ -7,9 +7,13 @@ import { Listing } from "@/hooks/usePublicListings";
 
 interface ListingCardProps {
   listing: Listing;
+  layout?: "three" |"two"| "single";
 }
 
-const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
+const ListingCard: React.FC<ListingCardProps> = ({
+  listing,
+  layout = "two",
+}) => {
   const backendBaseUrl = (
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
   ).replace("/api", "");
@@ -22,7 +26,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
       }
       return `${backendBaseUrl}${imageUrl}`;
     }
-    return "/img/product-3/1.jpg"; // Default fallback image
+    return "/img/product-3/1.jpg";
   };
 
   const getCategoryIcon = (category: string) => {
@@ -88,13 +92,12 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
   const formatPrice = (price: number, currency: string) => {
     return new Intl.NumberFormat("en-US", {
       style: "currency",
-      currency: currency === "AOA" ? "USD" : currency, // Fallback to USD for AOA
+      currency: currency === "AOA" ? "USD" : currency,
     }).format(price);
   };
 
   const getListingDetails = () => {
     const details = [];
-
     if (listing.category === "CAR" && listing.carDetails) {
       details.push(
         { label: "Year", value: listing.carDetails.manufactureYear },
@@ -131,32 +134,41 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
 
   const details = getListingDetails();
 
+  // 👇 Layout logic
+  // 👇 Dynamic layout mapping
+const columnClass =
+  layout === "single"
+    ? "col-12"
+    : layout === "two"
+    ? "col-lg-6 col-sm-6 col-12"
+    : layout === "three"
+    ? "col-lg-4 col-sm-6 col-12"
+    : "col-lg-6 col-sm-6 col-12"; // ✅ default fallback (2 per row)
+
+
   return (
-    <div className="col-xl-6 col-sm-6 col-12">
+    <div className={columnClass}>
       <div className="ltn__product-item ltn__product-item-4 ltn__product-item-5 text-center---">
-        <div className="product-img">
+        {/* ✅ Uniform Aspect Ratio */}
+        <div
+          className="product-img"
+          style={{ aspectRatio: "4 / 3", overflow: "hidden" }}
+        >
           <Link href={`/listings/${listing.id}`}>
             <Image
               src={getImageUrl(listing.images)}
               alt={listing.title}
-              width={300}
-              height={200}
-              style={{ objectFit: "cover" }}
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              style={{
+                objectFit: "cover",
+                width: "100%",
+                height: "100%",
+              }}
             />
           </Link>
-          <div className="real-estate-agent">
-            <div className="agent-img">
-              <Link href={`/listings/${listing.id}`}>
-                <Image
-                  src="/img/blog/author.jpg"
-                  alt="Agent"
-                  width={40}
-                  height={40}
-                />
-              </Link>
-            </div>
-          </div>
         </div>
+
         <div className="product-info">
           <div className="product-badge">
             <ul>
@@ -169,9 +181,11 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
               </li>
             </ul>
           </div>
+
           <h2 className="product-title">
             <Link href={`/listings/${listing.id}`}>{listing.title}</Link>
           </h2>
+
           <div className="product-img-location">
             <ul>
               <li>
@@ -183,6 +197,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
               </li>
             </ul>
           </div>
+
           {details.length > 0 && (
             <ul className="ltn__list-item-2--- ltn__list-item-2-before--- ltn__plot-brief">
               {details.slice(0, 3).map((detail, index) => (
@@ -193,6 +208,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
               ))}
             </ul>
           )}
+
           <div className="product-hover-action">
             <ul>
               <li>
@@ -223,6 +239,7 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
             </ul>
           </div>
         </div>
+
         <div className="product-info-bottom">
           <div className="product-price">
             <span>
@@ -237,4 +254,3 @@ const ListingCard: React.FC<ListingCardProps> = ({ listing }) => {
 };
 
 export default ListingCard;
-

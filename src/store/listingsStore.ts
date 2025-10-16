@@ -65,7 +65,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     videoUrl: "",
     images: [],
     imageFiles: [],
-    category: ListingCategory.CAR, // default
+    category: ListingCategory.CAR,
+
   },
   carFormData: {
     make: "",

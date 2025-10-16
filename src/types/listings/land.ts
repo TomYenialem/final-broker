@@ -70,6 +70,7 @@ export interface LandDetails {
   waterAccess?: UtilityAccess;
   sanitationAccess?: UtilityAccess;
   securityInfo?: string;
+  features?: string[];
 }
 
 export interface LandFormData {
@@ -96,4 +97,5 @@ export interface LandFormData {
   waterAccess: UtilityAccess | "";
   sanitationAccess: UtilityAccess | "";
   securityInfo: string;
+  features: string[]
 }

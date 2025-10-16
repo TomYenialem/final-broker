@@ -33,7 +33,7 @@ interface Listing {
 interface ListingsResponse {
   data: Listing[];
   meta: {
-    total: number;
+    total: number; 
     page: number;
     limit: number;
     totalPages: number;

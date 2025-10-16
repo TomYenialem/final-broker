@@ -1,15 +1,15 @@
 "use client";
 
-import CarListingForm from "@/components/CatagoryForms/CarListingFom";
+import HouseListingForm from "@/components/CatagoryForms/HouseListingForm";
 import { useListingsStore } from "@/store/listingsStore";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
-export default function Car() {
+export default function House() {
   const commonFormData = useListingsStore((state) => state.commonFormData);
 
   return (
     <ProtectedRoute>
-      <CarListingForm commonFormData={commonFormData} />
+      <HouseListingForm />
     </ProtectedRoute>
   );
 }

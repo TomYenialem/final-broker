@@ -62,7 +62,7 @@ export default function AddListingPage() {
 
     const files = Array.from(e.target.files);
 
-    if (commonFormData.images.length + files.length > 5) {
+    if (commonFormData.images.length + files.length > 6) {
       alert("You can upload up to 5 images only.");
       return;
     }
@@ -94,26 +94,25 @@ export default function AddListingPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // final validation before submit
     if (!validateStep("liton_tab_3_3")) return;
 
     switch (selectedCategory) {
       case "CAR":
-        router.push("/AddListing/car");
+        router.push("/dashboard/addlisting/car");
         break;
       case "LAND":
-        router.push("/AddListing/land");
+        router.push("/dashboard/addlisting/land");
         break;
       case "HOUSE":
-        router.push("/AddListing/house");
+        router.push("/dashboard/addlisting/house");
         break;
       case "MACHINE":
-        router.push("/AddListing/machine");
+        router.push("/dashboard/addlisting/machine");
         break;
     }
   };
 
-  // ---------------- RENDER ----------------
+  
   return (
     <>
       <Head>
@@ -354,14 +353,14 @@ export default function AddListingPage() {
                           multiple
                           accept="image/*"
                           onChange={handleImageUpload}
-                          disabled={commonFormData.images.length >= 5}
+                          disabled={commonFormData.images.length >= 6}
                         />
                         {fieldErrors.images && (
                           <small className="text-danger d-block">
                             {fieldErrors.images}
                           </small>
                         )}
-                        {commonFormData.images.length >= 5 && (
+                        {commonFormData.images.length >= 6 && (
                           <p className="text-danger">
                             You can upload a maximum of 5 images.
                           </p>

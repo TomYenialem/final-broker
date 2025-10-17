@@ -1,82 +1,168 @@
-  "use client"
-  import Image from "next/image";
-  import Link from "next/link";
-  export default function Footer() {
+"use client";
 
+import Link from "next/link";
+import {
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaYoutube,
+  FaPhoneAlt,
+  FaEnvelope,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
+import Copyright from "./pages/Copyright";
+
+export default function CallToActionAndFooter() {
   return (
-    <div>
+    <>
+      {/* ✅ CALL TO ACTION SECTION */}
+      <div
+        className="ltn__call-to-action-area call-to-action-6 before-bg-bottom"
+        data-bs-bg="img/1.jpg"
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-lg-12">
+              <div className="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center">
+                <div className="coll-to-info text-color-white">
+                  <h1>Ready to buy or sell with confidence?</h1>
+                  <p>
+                    Discover trusted listings for cars, houses, land, and heavy
+                    machineries across Angola and Africa.
+                  </p>
+                </div>
+                <div className="btn-wrapper">
+                  <Link href="/listings" className="btn btn-effect-3 btn-white">
+                    Explore Listings →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ✅ FOOTER AREA */}
       <footer className="ltn__footer-area">
         <div className="footer-top-area section-bg-2 plr--5">
           <div className="container-fluid">
             <div className="row">
+              {/* Company Info */}
               <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                 <div className="footer-widget footer-about-widget">
                   <div className="footer-logo">
                     <div className="site-logo">
-                      <Image
-                        src="/img/logo-2.png"
-                        alt="Logo"
-                        width={120}
-                        height={40}
-                      />
+                      <img src="/img/logo-2.png" alt="Logo" />
                     </div>
                   </div>
                   <p>
-                    Lorem Ipsum is simply dummy text of the and typesetting
-                    industry. Lorem Ipsum is dummy text of the printing.
+                    Your trusted marketplace for verified cars, houses, land,
+                    and industrial machines — connecting buyers and sellers
+                    across Angola and Africa.
                   </p>
                   <div className="footer-address">
                     <ul>
                       <li>
                         <div className="footer-address-icon">
-                          <i className="icon-placeholder"></i>
+                          <FaMapMarkerAlt />
                         </div>
                         <div className="footer-address-info">
-                          <p>Brooklyn, New York, United States</p>
+                          <p>Luanda, Angola, Africa</p>
                         </div>
                       </li>
                       <li>
                         <div className="footer-address-icon">
-                          <i className="icon-call"></i>
+                          <FaPhoneAlt />
                         </div>
                         <div className="footer-address-info">
                           <p>
-                            <a href="tel:+0123-456789">+0123-456789</a>
+                            <a href="tel:+244927383429">+244 927 383 429</a>
+                          </p>
+                          <p>
+                            <a href="tel:+244943892257">+244 943 892 257</a>
                           </p>
                         </div>
                       </li>
                       <li>
                         <div className="footer-address-icon">
-                          <i className="icon-mail"></i>
+                          <FaEnvelope />
                         </div>
                         <div className="footer-address-info">
                           <p>
-                            <a href="mailto:example@example.com">
-                              example@example.com
+                            <a href="mailto:tsegayeweb@gmail.com">
+                              tsegayeweb@gmail.com
                             </a>
                           </p>
                         </div>
                       </li>
                     </ul>
                   </div>
+
+                  {/* ✅ Social Media Icons */}
+                  <div className="ltn__social-media mt-20">
+                    <ul className="flex space-x-3">
+                      <li>
+                        <a
+                          href="https://facebook.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Facebook"
+                        >
+                          <FaFacebookF size={18} />
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://twitter.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="Twitter"
+                        >
+                          <FaTwitter size={18} />
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://linkedin.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="LinkedIn"
+                        >
+                          <FaLinkedinIn size={18} />
+                        </a>
+                      </li>
+                      <li>
+                        <a
+                          href="https://youtube.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="YouTube"
+                        >
+                          <FaYoutube size={18} />
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
                 </div>
               </div>
-              <div className="col-xl-2 col-md-6 col-sm-6 col-12">
+
+              {/* Company Links */}
+              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Company</h4>
                   <div className="footer-menu">
                     <ul>
                       <li>
-                        <Link href="/about">About</Link>
+                        <Link href="/about">About Us</Link>
                       </li>
                       <li>
                         <Link href="/blog">Blog</Link>
                       </li>
                       <li>
-                        <Link href="/all-properties">All Properties</Link>
+                        <Link href="/listings">All Listings</Link>
                       </li>
                       <li>
-                        <Link href="/locations">Locations</Link>
+                        <Link href="/contact">Contact</Link>
                       </li>
                       <li>
                         <Link href="/faq">FAQ</Link>
@@ -85,22 +171,24 @@
                   </div>
                 </div>
               </div>
-              <div className="col-xl-2 col-md-6 col-sm-6 col-12">
+
+              {/* Services */}
+              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
-                  <h4 className="footer-title">Services</h4>
+                  <h4 className="footer-title">Our Services</h4>
                   <div className="footer-menu">
                     <ul>
                       <li>
-                        <Link href="/order-tracking">Order tracking</Link>
+                        <Link href="/sell">List Your Property</Link>
                       </li>
                       <li>
-                        <Link href="/wishlist">Wishlist</Link>
+                        <Link href="/valuation">Market Valuation</Link>
                       </li>
                       <li>
-                        <Link href="/login">Login</Link>
+                        <Link href="/agents">Find Agents</Link>
                       </li>
                       <li>
-                        <Link href="/account">My account</Link>
+                        <Link href="/support">Support</Link>
                       </li>
                       <li>
                         <Link href="/terms">Terms & Conditions</Link>
@@ -109,7 +197,9 @@
                   </div>
                 </div>
               </div>
-              <div className="col-xl-2 col-md-6 col-sm-6 col-12">
+
+              {/* Customer Care */}
+              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Customer Care</h4>
                   <div className="footer-menu">
@@ -118,55 +208,16 @@
                         <Link href="/login">Login</Link>
                       </li>
                       <li>
-                        <Link href="/account">My account</Link>
+                        <Link href="/account">My Account</Link>
                       </li>
                       <li>
-                        <Link href="/wishlist">Wishlist</Link>
+                        <Link href="/wishlist">Wish List</Link>
                       </li>
                       <li>
-                        <Link href="/order-tracking">Order tracking</Link>
+                        <Link href="/support">Help & Support</Link>
                       </li>
                       <li>
-                        <Link href="/faq">FAQ</Link>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-              <div className="col-xl-3 col-md-6 col-sm-12 col-12">
-                <div className="footer-widget footer-newsletter-widget">
-                  <h4 className="footer-title">Newsletter</h4>
-                  <p>
-                    Subscribe to our weekly Newsletter and receive updates via
-                    email.
-                  </p>
-                  <div className="footer-newsletter">
-                    <form action="#">
-                      <input type="email" name="email" placeholder="Email*" />
-                      <button type="submit">Subscribe</button>
-                    </form>
-                  </div>
-                  <div className="ltn__social-media mt-20">
-                    <ul>
-                      <li>
-                        <a href="#" title="Facebook">
-                          <i className="fab fa-facebook-f"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="Twitter">
-                          <i className="fab fa-twitter"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="Linkedin">
-                          <i className="fab fa-linkedin"></i>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#" title="Instagram">
-                          <i className="fab fa-instagram"></i>
-                        </a>
+                        <Link href="/contact">Contact Us</Link>
                       </li>
                     </ul>
                   </div>
@@ -175,31 +226,29 @@
             </div>
           </div>
         </div>
-        <div className="ltn__copyright-area ltn__copyright-2 section-bg-7--- plr--5">
+
+        {/* Copyright */}
+        <div className="ltn__copyright-area ltn__copyright-2 section-bg-7 plr--5">
           <div className="container-fluid ltn__border-top-2">
             <div className="row">
-              <div className="col-xl-6 ltn__copyright-2-left">
-                <div className="ltn__copyright-design">
+              <div className="col-md-6 col-12">
+                <div className="ltn__copyright-design clearfix">
                   <p>
-                    All Rights Reserved @{" "}
-                    <a href="#" rel="nofollow">
-                      Company
-                    </a>{" "}
-                    2024.
+                    © <Copyright /> Angola — All Rights Reserved
                   </p>
                 </div>
               </div>
-              <div className="col-xl-6 ltn__copyright-2-right">
+              <div className="col-md-6 col-12 align-self-center">
                 <div className="ltn__copyright-menu text-end">
                   <ul>
                     <li>
-                      <Link href="/faq">Privacy</Link>
+                      <Link href="/terms">Terms & Conditions</Link>
                     </li>
                     <li>
-                      <Link href="/faq">Terms</Link>
+                      <Link href="/privacy">Privacy Policy</Link>
                     </li>
                     <li>
-                      <Link href="/contact">Support</Link>
+                      <Link href="/contact">Contact</Link>
                     </li>
                   </ul>
                 </div>
@@ -208,6 +257,6 @@
           </div>
         </div>
       </footer>
-    </div>
+    </>
   );
 }

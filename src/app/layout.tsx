@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-// import "./globals.css";
-// 
 import Script from "next/script";
-// import '@fortawesome/fontawesome-free/css/all.min.css'; // Import FontAwesome CSS
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
@@ -20,8 +17,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quarter - Real Estate HTML Template",
-  description: "Real Estate HTML Template",
+  title: "BrokerApp Angola | Cars, Houses, Land & Machinery",
+  description:
+    "BrokerApp Angola is your trusted marketplace for verified cars, houses, land, and industrial machinery across Angola and Africa.",
+  keywords:
+    "Angola real estate, Angola property, cars for sale Angola, land for sale Angola, industrial machines Angola, buy house Angola",
+  authors: [{ name: "BrokerApp Angola", url: "https://brokerapp.ao" }],
+  viewport: "width=device-width, initial-scale=1",
+  robots: "index, follow",
+  openGraph: {
+    title: "BrokerApp Angola | Cars, Houses, Land & Machinery",
+    description:
+      "Discover verified listings for cars, houses, land, and heavy machinery across Angola and Africa.",
+    url: "https://brokerapp.ao",
+    siteName: "BrokerApp Angola",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -37,13 +48,13 @@ export default function RootLayout({
         <link rel="stylesheet" href="/css/responsive.css" />
         <link rel="stylesheet" href="/css/custom.css" />
         <link rel="stylesheet" href="/font" />
-
+       
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <ReactQueryProvider>
           <Header />
-          <main>{children}</main> {/* Use lowercase main and wrap children */}
-          {/* <Footer /> */}
+          <main>{children}</main>
+          <Footer />
           <Script src="/js/plugins.js" strategy="afterInteractive" />
           <Script src="/js/main.js" strategy="afterInteractive" />
           <Toaster

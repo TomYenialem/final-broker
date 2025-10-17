@@ -4,8 +4,10 @@ import React, { useState, useEffect } from "react";
 import { usePublicListings, ListingFilters } from "@/hooks/usePublicListings";
 import ListingCard from "@/components/ListingCard";
 import { FaSpinner } from "react-icons/fa";
-import MainFeatures from "@/components/pages/mainFeatures/mainfeatures";
 import MainServices from "@/components/pages/MainServices/MainService";
+import CoreFeatures from "@/components/pages/Features/Features";
+import FeaturedListings from "@/components/pages/TopLisitngs/TopListing";
+import MainFeatures from "@/components/pages/mainFeatures/Mainfeatures";
 
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
@@ -502,6 +504,8 @@ export default function Home() {
       `}</style>
     </div>
     <MainServices/>
+    <FeaturedListings/>
+    <CoreFeatures/>
 </div>
   );
 }

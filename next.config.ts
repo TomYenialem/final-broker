@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  // Optimize performance
+  compress: true,
+  poweredByHeader: false,
+  // Generate ETags for better caching
+  generateEtags: true,
+  // Enable SWC minification for faster builds
+  swcMinify: true,
 };
 
 export default nextConfig;

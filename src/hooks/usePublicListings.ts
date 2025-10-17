@@ -78,15 +78,33 @@ export const usePublicListings = (filters: ListingFilters) => {
         if (filters.sort) params.append("sort", filters.sort);
 
         const url = `/listings/public?${params.toString()}`;
-        console.log("Fetching public listings from:", url);
+        
+        // Enhanced logging to track API calls
+        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        console.log("📡 API REQUEST INITIATED");
+        console.log("URL:", url);
+        console.log("Filters:", filters);
+        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 
         const response = await apiClient.get<ListingsResponse>(url);
-        console.log("Public listings response:", response.data);
+        
+        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        console.log("✅ API RESPONSE RECEIVED");
+        console.log("Total listings:", response.data.meta.total);
+        console.log("Current page:", response.data.meta.page);
+        console.log("Items per page:", response.data.meta.limit);
+        console.log("Total pages:", response.data.meta.totalPages);
+        console.log("Listings count:", response.data.data.length);
+        console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        
         return response.data;
       } catch (error: any) {
-        console.error("Error fetching public listings:", error);
-        console.error("Error response:", error.response?.data);
-        console.error("Error status:", error.response?.status);
+        console.error("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+        console.error("❌ API ERROR");
+        console.error("Error:", error.message);
+        console.error("Response data:", error.response?.data);
+        console.error("Status:", error.response?.status);
+        console.error("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         throw error;
       }
     },

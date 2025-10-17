@@ -7,7 +7,7 @@ import { Listing } from "@/hooks/usePublicListings";
 
 interface ListingCardProps {
   listing: Listing;
-  layout?: "three" |"two"| "single";
+  layout?: "three" | "two" | "single";
 }
 
 const ListingCard: React.FC<ListingCardProps> = ({
@@ -136,15 +136,14 @@ const ListingCard: React.FC<ListingCardProps> = ({
 
   // 👇 Layout logic
   // 👇 Dynamic layout mapping
-const columnClass =
-  layout === "single"
-    ? "col-12"
-    : layout === "two"
-    ? "col-lg-6 col-sm-6 col-12"
-    : layout === "three"
-    ? "col-lg-4 col-sm-6 col-12"
-    : "col-lg-6 col-sm-6 col-12"; // ✅ default fallback (2 per row)
-
+  const columnClass =
+    layout === "single"
+      ? "col-12"
+      : layout === "two"
+      ? "col-lg-6 col-sm-6 col-12"
+      : layout === "three"
+      ? "col-lg-4 col-sm-6 col-12"
+      : "col-lg-6 col-sm-6 col-12"; // ✅ default fallback (2 per row)
 
   return (
     <div className={columnClass}>

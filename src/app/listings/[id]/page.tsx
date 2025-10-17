@@ -7,35 +7,58 @@ import Image from "next/image";
 import { useListing } from "@/hooks/useListing";
 import { FaSpinner, FaHome, FaPlay } from "react-icons/fa";
 import { FlagTriangleLeft } from "lucide-react";
- import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
+import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
 export default function ListingDetailPage() {
-  // Convert customFeatures JSON to array safely
- 
   const params = useParams();
   const id = params.id as string;
   const { data: listing, isLoading, error } = useListing(id);
 
+  // Initialize carousel when images are loaded
   useEffect(() => {
-    const loadScript = (src: string) =>
-      new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = src;
-        script.onload = resolve;
-        script.onerror = reject;
-        document.head.appendChild(script);
-      });
+    if (listing && listing.images && listing.images.length > 0) {
+      // Wait for next tick to ensure DOM is ready
+      const timer = setTimeout(() => {
+        // Check if jQuery and slick are available
+        if (typeof window !== "undefined" && (window as any).$) {
+          const $ = (window as any).$;
+          // Initialize the slick carousel
+          const $slider = $(".ltn__image-slider-5-active");
+          if ($slider.length && typeof $slider.slick === "function") {
+            // Destroy existing instance if any
+            if ($slider.hasClass("slick-initialized")) {
+              $slider.slick("unslick");
+            }
+            // Initialize slick
+            $slider.slick({
+              dots: false,
+              arrows: true,
+              infinite: true,
+              speed: 300,
+              slidesToShow: 1,
+              slidesToScroll: 1,
+              prevArrow:
+                '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
+              nextArrow:
+                '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
+            });
+          }
+        }
+      }, 100);
 
-    const loadScripts = async () => {
-      try {
-        await loadScript("/js/plugins.js");
-        await loadScript("/js/main.js");
-      } catch (error) {
-        console.error("Error loading scripts:", error);
-      }
-    };
-    loadScripts();
-  }, []);
+      return () => {
+        clearTimeout(timer);
+        // Cleanup slick on unmount
+        if (typeof window !== "undefined" && (window as any).$) {
+          const $ = (window as any).$;
+          const $slider = $(".ltn__image-slider-5-active");
+          if ($slider.length && $slider.hasClass("slick-initialized")) {
+            $slider.slick("unslick");
+          }
+        }
+      };
+    }
+  }, [listing]);
 
   const backendBaseUrl = (
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
@@ -75,15 +98,14 @@ export default function ListingDetailPage() {
 
   const car = listing.carDetails || {};
   const images = listing.images || [];
-   const customFeaturesArray: string[] = Array.isArray(car.customFeatures)
-     ? car.customFeatures
-     : car.customFeatures
-     ? Object.values(car.customFeatures)
-     : [];
+  const customFeaturesArray: string[] = Array.isArray(car.customFeatures)
+    ? car.customFeatures
+    : car.customFeatures
+    ? Object.values(car.customFeatures)
+    : [];
 
-   // Combine both arrays
-   const allFeatures = [...(car.features || []), ...customFeaturesArray];
-
+  // Combine both arrays
+  const allFeatures = [...(car.features || []), ...customFeaturesArray];
 
   return (
     <div>

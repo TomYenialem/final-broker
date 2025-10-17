@@ -5,70 +5,74 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Head from "next/head";
 import ProtectedRoute from "@/components/ProtectedRoute";
-import { useAllListings, useDeleteListing } from "@/hooks/useListings";
+import {
+  useCarListings,
+  useDeleteCarListing,
+  CarListing,
+} from "@/hooks/useCarListings";
 import toast from "react-hot-toast";
 import { FaEdit, FaSpinner, FaTrash } from "react-icons/fa";
 import { FaAngleDoubleLeft, FaAngleDoubleRight } from "react-icons/fa";
 
-export default function DashboardPage() {
+export default function CarListingsPage() {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState("my-properties");
   const [page, setPage] = useState(1);
-  const [categoryFilter, setCategoryFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [listingToDelete, setListingToDelete] = useState<{
     id: string;
-    category: string;
     title: string;
   } | null>(null);
 
   const limit = 10;
 
-  // Fetch listings
-  const { data, isLoading, error, refetch } = useAllListings({
+  // Fetch car listings
+  const { data, isLoading, error, refetch } = useCarListings({
     page,
     limit,
-    category: categoryFilter || undefined,
     status: statusFilter || undefined,
     search: searchQuery || undefined,
   });
 
-  const deleteMutation = useDeleteListing();
+  // Debug logging
+  console.log("🔍 Car Listings Page - Debug Info:", {
+    isLoading,
+    hasError: !!error,
+    hasData: !!data,
+    dataKeys: data ? Object.keys(data) : [],
+    dataDataLength: data?.data?.length,
+    fullData: data,
+  });
 
-  const handleDeleteClick = (id: string, category: string, title: string) => {
-    setListingToDelete({ id, category, title });
+  const deleteMutation = useDeleteCarListing();
+
+  const handleDeleteClick = (id: string, title: string) => {
+    setListingToDelete({ id, title });
     setShowDeleteModal(true);
   };
 
   const handleDeleteConfirm = () => {
     if (!listingToDelete) return;
 
-    deleteMutation.mutate(
-      {
-        id: listingToDelete.id,
-        category: listingToDelete.category,
+    deleteMutation.mutate(listingToDelete.id, {
+      onSuccess: () => {
+        toast.success("Car listing deleted successfully!");
+        setShowDeleteModal(false);
+        setListingToDelete(null);
+        refetch();
       },
-      {
-        onSuccess: () => {
-          toast.success("Listing deleted successfully!");
-          setShowDeleteModal(false);
-          setListingToDelete(null);
-          refetch();
-        },
-        onError: (error: any) => {
-          toast.error(
-            error?.response?.data?.message || "Failed to delete listing"
-          );
-        },
-      }
-    );
+      onError: (error: any) => {
+        toast.error(
+          error?.response?.data?.message || "Failed to delete car listing"
+        );
+      },
+    });
   };
 
   const handleEditClick = (listing: any) => {
-    const category = listing.category.toLowerCase();
-    router.push(`/dashboard/edit/${category}/${listing.id}`);
+    router.push(`/dashboard/edit/car/${listing.id}`);
   };
 
   const formatDate = (dateString: string) => {
@@ -96,7 +100,7 @@ export default function DashboardPage() {
       ).replace("/api", "");
       return `${backendBaseUrl}${imageUrl}`;
     }
-    return "/img/product-3/1.jpg"; 
+    return "/img/product-3/1.jpg";
   };
 
   const getCategoryBadgeColor = (category: string) => {
@@ -140,7 +144,7 @@ export default function DashboardPage() {
               <div className="row">
                 <div className="col-lg-12">
                   <div className="ltn__breadcrumb-inner">
-                    <h1 className="page-title">Admin Dashboard</h1>
+                    <h1 className="page-title">Car Listings</h1>
                     <div className="ltn__breadcrumb-list">
                       <ul>
                         <li>
@@ -152,13 +156,9 @@ export default function DashboardPage() {
                           </Link>
                         </li>
                         <li>
-                          
-                        <span>
-                          {categoryFilter
-                            ? `${categoryFilter.charAt(0).toUpperCase() + categoryFilter.slice(1).toLowerCase()} Details`
-                            : "Listings"}
-                        </span>
+                          <Link href="/dashboard">Dashboard</Link>
                         </li>
+                        <li>Car Listings</li>
                       </ul>
                     </div>
                   </div>
@@ -178,36 +178,13 @@ export default function DashboardPage() {
                       <div className="row">
                         <div className="col-lg-12">
                           <div className="tab-content">
-                           
                             {/* My Properties Tab */}
                             {activeTab === "my-properties" && (
                               <div className="tab-pane fade active show">
                                 <div className="ltn__myaccount-tab-content-inner">
                                   {/* Filters */}
                                   <div className="row mb-4">
-                                    <div className="col-md-3">
-                                      <div className="input-item">
-                                        <select
-                                          className="nice-select"
-                                          value={categoryFilter}
-                                          onChange={(e) => {
-                                            setCategoryFilter(e.target.value);
-                                            setPage(1);
-                                          }}
-                                        >
-                                          <option value="">
-                                            All Categories
-                                          </option>
-                                          <option value="CAR">Cars</option>
-                                          <option value="HOUSE">Houses</option>
-                                          <option value="LAND">Land</option>
-                                          <option value="MACHINE">
-                                            Machines
-                                          </option>
-                                        </select>
-                                      </div>
-                                    </div>
-                                    <div className="col-md-3">
+                                    <div className="col-md-6">
                                       <div className="input-item">
                                         <select
                                           className="nice-select"
@@ -233,7 +210,7 @@ export default function DashboardPage() {
                                       <div className="input-item input-item-textarea ltn__custom-icon">
                                         <input
                                           type="text"
-                                          placeholder="Search listings..."
+                                          placeholder="Search car listings..."
                                           value={searchQuery}
                                           onChange={(e) =>
                                             setSearchQuery(e.target.value)
@@ -251,11 +228,11 @@ export default function DashboardPage() {
                                   {/* Add New Button */}
                                   <div className="mb-3 text-end">
                                     <Link
-                                      href="/AddListing"
+                                      href="/dashboard/addlisting/car"
                                       className="btn theme-btn-1 btn-effect-1 text-uppercase"
                                     >
                                       <i className="fas fa-plus"></i> Add New
-                                      Listing
+                                      Car
                                     </Link>
                                   </div>
 
@@ -282,7 +259,7 @@ export default function DashboardPage() {
                                         Check browser console for more details.
                                       </small>
                                     </div>
-                                  ) : data && data.data.length > 0 ? (
+                                  ) : data?.data?.length > 0 ? (
                                     <>
                                       <div className="ltn__my-properties-table table-responsive">
                                         <table className="table table-striped table-hover table-sm align-middle">
@@ -292,114 +269,125 @@ export default function DashboardPage() {
                                               <th scope="col">
                                                 Property Details
                                               </th>
-                                              <th scope="col">Category</th>
+                                              <th
+                                                scope="col"
+                                                className="d-none d-md-table-cell"
+                                              >
+                                                Category
+                                              </th>
                                               <th scope="col">Price</th>
                                               <th scope="col">Status</th>
-                                              <th scope="col">Date Added</th>
+                                              <th
+                                                scope="col"
+                                                className="d-none d-lg-table-cell"
+                                              >
+                                                Date Added
+                                              </th>
                                               <th scope="col">Edit</th>
                                               <th scope="col">Delete</th>
                                             </tr>
                                           </thead>
                                           <tbody>
-                                            {data.data.map((listing) => (
-                                              <tr key={listing.id}>
-                                                <td className="ltn__my-properties-img">
-                                                  <img
-                                                    src={getImageUrl(
-                                                      listing.images
-                                                    )}
-                                                    alt={listing.title}
-                                                    className="img-thumbnail"
-                                                    style={{
-                                                      width: "70px",
-                                                      height: "70px",
-                                                      objectFit: "cover",
-                                                      borderRadius: "6px",
-                                                    }}
-                                                  />
-                                                </td>
-                                                <td>
-                                                  <div className="ltn__my-properties-info">
-                                                    <h6 className="mb-10">
-                                                   
+                                            {data!.data.map(
+                                              (listing: CarListing) => (
+                                                <tr key={listing.id}>
+                                                  <td className="ltn__my-properties-img">
+                                                    <img
+                                                      src={getImageUrl(
+                                                        listing.images
+                                                      )}
+                                                      alt={listing.title}
+                                                      className="img-thumbnail"
+                                                      style={{
+                                                        width: "70px",
+                                                        height: "70px",
+                                                        objectFit: "cover",
+                                                        borderRadius: "6px",
+                                                      }}
+                                                    />
+                                                  </td>
+                                                  <td>
+                                                    <div className="ltn__my-properties-info">
+                                                      <h6 className="mb-10">
                                                         {listing.title}
-                                                     
-                                                    </h6>
-                                                    <small>
-                                                      <i className="icon-placeholder loc" ></i>{" "}
-                                                      {listing.province}
-                                                      {listing.municipality &&
-                                                        `, ${listing.municipality}`}
-                                                    </small>
-                                                  </div>
-                                                </td>
-                                                <td>
-                                                  <span
-                                                    className={`badge ${getCategoryBadgeColor(
-                                                      listing.category
-                                                    )}`}
-                                                  >
-                                                    {listing.category}
-                                                  </span>
-                                                </td>
-                                                <td>
-                                                  {formatPrice(
-                                                    listing.price,
-                                                    listing.currency
-                                                  )}
-                                                </td>
-                                                <td>
-                                                  <span
-                                                    className={`badge ${getStatusBadgeColor(
-                                                      listing.status
-                                                    )}`}
-                                                  >
-                                                    {listing.status}
-                                                  </span>
-                                                </td>
-                                                <td>
-                                                  {formatDate(
-                                                    listing.createdAt
-                                                  )}
-                                                </td>
-                                                <td>
-                                                  <a
-                                                    href="#"
-                                                    onClick={(e) => {
-                                                      e.preventDefault();
-                                                      handleEditClick(listing);
-                                                    }}
-                                                  >
-                                                    <FaEdit
-                                                      style={{
-                                                        color: "#007bff",
-                                                        cursor: "pointer",
+                                                      </h6>
+                                                      <small>
+                                                        <i className="icon-placeholder loc"></i>{" "}
+                                                        {listing.province}
+                                                        {listing.municipality &&
+                                                          `, ${listing.municipality}`}
+                                                      </small>
+                                                    </div>
+                                                  </td>
+                                                  <td className="d-none d-md-table-cell">
+                                                    <span
+                                                      className={`badge ${getCategoryBadgeColor(
+                                                        listing.category
+                                                      )}`}
+                                                    >
+                                                      {listing.category}
+                                                    </span>
+                                                  </td>
+                                                  <td>
+                                                    {formatPrice(
+                                                      listing.price,
+                                                      listing.currency
+                                                    )}
+                                                  </td>
+                                                  <td>
+                                                    <span
+                                                      className={`badge ${getStatusBadgeColor(
+                                                        listing.status
+                                                      )}`}
+                                                    >
+                                                      {listing.status}
+                                                    </span>
+                                                  </td>
+                                                  <td className="d-none d-lg-table-cell">
+                                                    {formatDate(
+                                                      listing.createdAt
+                                                    )}
+                                                  </td>
+                                                  <td>
+                                                    <a
+                                                      href="#"
+                                                      onClick={(e) => {
+                                                        e.preventDefault();
+                                                        handleEditClick(
+                                                          listing
+                                                        );
                                                       }}
-                                                    />
-                                                  </a>
-                                                </td>
-                                                <td>
-                                                  <a
-                                                    href="#"
-                                                    onClick={(e) => {
-                                                      e.preventDefault();
-                                                      handleDeleteClick(
-                                                        listing.id,
-                                                        listing.category,
-                                                        listing.title
-                                                      );
-                                                    }}
-                                                  >
-                                                    <FaTrash
-                                                      style={{
-                                                        color: "#dc3545",
-                                                        cursor: "pointer",
+                                                    >
+                                                      <FaEdit
+                                                        style={{
+                                                          color: "#007bff",
+                                                          cursor: "pointer",
+                                                        }}
+                                                      />
+                                                    </a>
+                                                  </td>
+                                                  <td>
+                                                    <a
+                                                      href="#"
+                                                      onClick={(e) => {
+                                                        e.preventDefault();
+                                                        handleDeleteClick(
+                                                          listing.id,
+                                                          listing.title
+                                                        );
                                                       }}
-                                                    />
-                                                  </a>
-                                                </td>
-                                              </tr>
-                                            ))}
+                                                    >
+                                                      <FaTrash
+                                                        style={{
+                                                          color: "#dc3545",
+                                                          cursor: "pointer",
+                                                        }}
+                                                      />
+                                                    </a>
+                                                  </td>
+                                                </tr>
+                                              )
+                                            )}
                                           </tbody>
                                         </table>
                                       </div>
@@ -420,11 +408,14 @@ export default function DashboardPage() {
                                                   page === 1 ? "disabled" : ""
                                                 }
                                               >
-                                               <FaAngleDoubleLeft/>   
+                                                <FaAngleDoubleLeft />
                                               </a>
                                             </li>
                                             {Array.from(
-                                              { length: data.meta.totalPages },
+                                              {
+                                                length:
+                                                  data?.meta?.totalPages ?? 0,
+                                              },
                                               (_, i) => i + 1
                                             ).map((pageNum) => (
                                               <li key={pageNum}>
@@ -450,17 +441,20 @@ export default function DashboardPage() {
                                                 onClick={(e) => {
                                                   e.preventDefault();
                                                   if (
-                                                    page < data.meta.totalPages
+                                                    page <
+                                                    (data?.meta?.totalPages ??
+                                                      1)
                                                   )
                                                     setPage(page + 1);
                                                 }}
                                                 className={
-                                                  page === data.meta.totalPages
+                                                  page ===
+                                                  (data?.meta?.totalPages ?? 1)
                                                     ? "disabled"
                                                     : ""
                                                 }
                                               >
-                                                <FaAngleDoubleRight/>
+                                                <FaAngleDoubleRight />
                                               </a>
                                             </li>
                                           </ul>

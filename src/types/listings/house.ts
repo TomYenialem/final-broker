@@ -45,6 +45,8 @@ export interface HouseDetails {
   distanceToSchools?: number;
   distanceToHospitals?: number;
   distanceToSupermarkets?: number;
+  reasonForSelling: string;
+  features: string[];
 }
 
 export interface HouseFormData {
@@ -71,4 +73,7 @@ export interface HouseFormData {
   distanceToSchools: string; // string for form input
   distanceToHospitals: string; // string for form input
   distanceToSupermarkets: string; // string for form input
+
+  reasonForSelling: string;
+  features: string[];
 }

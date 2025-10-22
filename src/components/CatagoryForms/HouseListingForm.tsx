@@ -15,6 +15,9 @@ import { useAddHouse } from "@/hooks/useHouses";
 import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
 
+
+
+
 const SECURITY_FEATURES = [
   "Gated Community",
   "Security Guards",
@@ -68,6 +71,7 @@ const EXTERIOR_FEATURES = [
 ];
 
 export default function HouseListingForm() {
+  const [currentFeature, setCurrentFeature] = useState("");
   const router = useRouter();
 
   const houseFormData = useListingsStore((state) => state.houseFormData);
@@ -79,20 +83,28 @@ export default function HouseListingForm() {
     setHouseFormData({ [field]: value });
   };
 
+  // Generic toggle for any feature category
   const handleFeatureToggle = (
-    category: "securityFeatures" | "interiorFeatures" | "exteriorFeatures",
+    category:
+      | "securityFeatures"
+      | "interiorFeatures"
+      | "exteriorFeatures"
+      | "features",
     feature: string
   ) => {
-    const currentFeatures = houseFormData[category];
-    if (currentFeatures.includes(feature)) {
-      setHouseFormData({
-        [category]: currentFeatures.filter((f: string) => f !== feature),
-      });
+    const features = houseFormData[category] || [];
+    if (features.includes(feature)) {
+      setHouseFormData({ [category]: features.filter((f) => f !== feature) });
     } else {
-      setHouseFormData({
-        [category]: [...currentFeatures, feature],
-      });
+      setHouseFormData({ [category]: [...features, feature] });
     }
+  };
+
+  // Add a custom feature
+  const handleAddCustomFeature = () => {
+    if (!currentFeature.trim()) return;
+    handleFeatureToggle("features", currentFeature.trim());
+    setCurrentFeature("");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -119,7 +131,7 @@ export default function HouseListingForm() {
   return (
     <>
       <Head>
-        <title>Add House Details - Quarter</title>
+        <title>Add House Details </title>
         <meta
           name="description"
           content="Add specific details for your house listing"
@@ -127,6 +139,7 @@ export default function HouseListingForm() {
       </Head>
 
       <div className="body-wrapper">
+     
         {/* BREADCRUMB AREA START */}
         <div
           className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
@@ -464,7 +477,7 @@ export default function HouseListingForm() {
                     </div>
 
                     {/* Exterior Features */}
-                    <div className="ltn__apartments-tab-content-inner mt-40">
+                    <div className="ltn__apartments-tab-content-inner mt-40 mb-5">
                       <h6>Exterior Features</h6>
                       <div className="row">
                         {EXTERIOR_FEATURES.map((feature) => (
@@ -487,6 +500,61 @@ export default function HouseListingForm() {
                             </label>
                           </div>
                         ))}
+                      </div>
+                    </div>
+
+                   <div className="mt-3">
+    <h6>Custom Features</h6>
+    <div className="row">
+      <div className="col-md-8">
+        <input
+          type="text"
+          value={currentFeature}
+          onChange={(e) => setCurrentFeature(e.target.value)}
+          onKeyPress={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddCustomFeature(); } }}
+          placeholder="Add custom feature"
+          className="input-item"
+        />
+      </div>
+      <div className="col-md-4">
+        <button type="button" className="btn theme-btn-1 w-100" onClick={handleAddCustomFeature}>
+          Add
+        </button>
+      </div>
+    </div>
+
+    <div className="mt-2 d-flex flex-wrap gap-2">
+      {houseFormData.features?.map((feature, i) => (
+        <span key={i} className="badge bg-primary d-flex align-items-center">
+          {feature}
+          <button
+            type="button"
+            onClick={() => handleFeatureToggle("features", feature)}
+            style={{ background: "none", border: "none", color: "white", cursor: "pointer", marginLeft: "4px" }}
+          >
+            ×
+          </button>
+        </span>
+      ))}
+    </div>
+  </div>
+
+
+                    {/* Additional Information */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Additional Information</h6>
+                      <div className="input-item input-item-textarea ltn__custom-icon">
+                        <textarea
+                          placeholder="Reason for Selling"
+                          rows={3}
+                          value={houseFormData.reasonForSelling || ""}
+                          onChange={(e) =>
+                            handleInputChange(
+                              "reasonForSelling",
+                              e.target.value
+                            )
+                          }
+                        />
                       </div>
                     </div>
 
@@ -521,27 +589,13 @@ export default function HouseListingForm() {
                 </div>
               </div>
             </div>
+            </div>
           </div>
-        </div>
+
+  
+
         {/* APPOINTMENT AREA END */}
       </div>
-
-      <style jsx>{`
-        .spinner {
-          animation: spin 1s linear infinite;
-        }
-        @keyframes spin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
-        }
-        .mt-40 {
-          margin-top: 40px;
-        }
-      `}</style>
     </>
   );
 }

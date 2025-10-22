@@ -15,7 +15,7 @@ import Copyright from "./pages/Copyright";
 export default function CallToActionAndFooter() {
   return (
     <>
-      {/* ✅ CALL TO ACTION SECTION */}
+    
       <div
         className="ltn__call-to-action-area call-to-action-6 before-bg-bottom"
         data-bs-bg="img/1.jpg"

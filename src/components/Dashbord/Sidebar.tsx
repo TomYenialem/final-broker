@@ -15,6 +15,7 @@ import {
   Menu,
   X,
 } from "lucide-react";
+import { FaHome } from "react-icons/fa";
 
 interface AdminMenuProps {
   isOpen: boolean;
@@ -49,8 +50,14 @@ export default function AdminMenu({ isOpen, onToggle }: AdminMenuProps) {
 
       {/* Sidebar */}
       <div
+      
         className={`admin-sidebar bg-dark text-light ${isOpen ? "open" : ""}`}
       >
+       <Link href={'/'}>
+       <span className="text-primary p-3">
+        <FaHome/>
+       </span>
+       </Link>
         {/* Close button for mobile */}
         <button
           onClick={onToggle}
@@ -60,8 +67,8 @@ export default function AdminMenu({ isOpen, onToggle }: AdminMenuProps) {
           <X size={24} />
         </button>
 
-        <div className="sidebar-content p-3">
-          <h4 className="text-center text-light mt-3 mb-4 fw-bold">
+        <div className="sidebar-content  ">
+          <h4 className="text-center text-light fw-bold">
             Admin Panel
           </h4>
 
@@ -151,7 +158,7 @@ export default function AdminMenu({ isOpen, onToggle }: AdminMenuProps) {
             transform: ${isOpen ? "translateX(0)" : "translateX(-100%)"};
             transition: transform 0.3s ease-in-out;
             z-index: 1050;
-            overflow-y: auto;
+            
             box-shadow: ${isOpen ? "2px 0 8px rgba(0,0,0,0.2)" : "none"};
             scrollbar-width: thin;
             scrollbar-color: #6c757d #343a40;

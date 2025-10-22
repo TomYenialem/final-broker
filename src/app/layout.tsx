@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -20,22 +21,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BrokerApp Angola | Cars, Houses, Land & Machinery",
-  description:
-    "BrokerApp Angola is your trusted marketplace for verified cars, houses, land, and industrial machinery across Angola and Africa.",
-  keywords:
-    "Angola real estate, Angola property, cars for sale Angola, land for sale Angola, industrial machines Angola, buy house Angola",
-  authors: [{ name: "BrokerApp Angola", url: "https://brokerapp.ao" }],
-  viewport: "width=device-width, initial-scale=1",
-  robots: "index, follow",
-  openGraph: {
-    title: "BrokerApp Angola | Cars, Houses, Land & Machinery",
-    description:
-      "Discover verified listings for cars, houses, land, and heavy machinery across Angola and Africa.",
-    url: "https://brokerapp.ao",
-    siteName: "BrokerApp Angola",
-    type: "website",
-  },
+  title: "Quarter - Real Estate HTML Template",
+  description: "Real Estate HTML Template",
 };
 
 export default function RootLayout({
@@ -121,9 +108,14 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      {/* <body className={`${geistSans.variable} ${geistMono.variable}`}> */}
+      <body>
         {/* Load jQuery and plugins before React hydration */}
-        <Script src="/js/plugins.js" strategy="beforeInteractive" />
+        {/* <Script src="/js/plugins.js" strategy="beforeInteractive" /> */}
+        <Script src="/js/jquery.   js" strategy="beforeInteractive" />
+        <Script src="/js/popper.min.js" strategy="beforeInteractive" />
+        <Script src="/js/bootstrap.min.js" strategy="beforeInteractive" />
+        <Script src="/js/main.js" strategy="beforeInteractive" />
 
         <ReactQueryProvider>
           <ConditionalHeader />

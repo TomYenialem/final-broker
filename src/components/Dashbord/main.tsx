@@ -53,10 +53,10 @@ export default function AdminPage() {
       icon: <Users size={36} className="text-danger" />,
     },
     {
-      title: "ADD CUSTOMER",
+      title: "Add Listings",
       count: 0,
       active: 0,
-      href: "/admin/add_cushrefmers",
+      href: "/dashboard/addlisting",
       icon: <UserPlus size={36} className="text-secondary" />,
     },
   ];

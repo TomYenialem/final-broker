@@ -29,10 +29,7 @@ export const useAddHouse = () => {
       if (data.commonFormData.neighborhood) {
         formData.append("neighborhood", data.commonFormData.neighborhood);
       }
-      if (data.commonFormData.videoUrl) {
-        formData.append("videoUrl", data.commonFormData.videoUrl);
-      }
-
+     
       // ✅ Append uploaded images (backend expects "files")
       if (
         data.commonFormData.imageFiles &&
@@ -41,6 +38,11 @@ export const useAddHouse = () => {
         data.commonFormData.imageFiles.forEach((file) => {
           formData.append("files", file);
         });
+      }
+      if(data.commonFormData.videoFiles && data.commonFormData.videoFiles.length>0){
+        data.commonFormData.videoFiles.forEach((files)=>{
+          formData.append("files",files)
+        })
       }
 
       // ✅ Build the houseDetails object
@@ -103,7 +105,7 @@ export const useAddHouse = () => {
     // ✅ Handle success
     onSuccess: (data) => {
       console.log("House added successfully!", data);
-      toast.success("House added successfully!");
+      // toast.success("House added successfully!");
       // Optional: queryClient.invalidateQueries({ queryKey: ["houses"] });
     },
 

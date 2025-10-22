@@ -10,29 +10,26 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
 
-  // Initialize sidebar state based on screen size
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 992) {
-        setIsSidebarOpen(true);
-      } else {
-        setIsSidebarOpen(false);
-      }
+      const desktop = window.innerWidth >= 992;
+      setIsDesktop(desktop);
+      setIsSidebarOpen(desktop); // default open on desktop
     };
 
-    // Set initial state
     handleResize();
-
-    // Add event listener
     window.addEventListener("resize", handleResize);
-
-    // Cleanup
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+
+  // Dynamic width based on sidebar state
+  const getMainContentWidth = () => {
+    if (!isDesktop) return "100%"; // mobile: full width
+    return isSidebarOpen ? "calc(100% - 280px)" : "100%"; // desktop: adjust if sidebar open
   };
 
   return (
@@ -40,20 +37,17 @@ export default function DashboardLayout({
       {/* Sidebar */}
       <Sidebar isOpen={isSidebarOpen} onToggle={toggleSidebar} />
 
-      {/* Main Content Area */}
+      {/* Main Content */}
       <div
         className="dashboard-main-content"
         style={{
-          marginLeft:
-            typeof window !== "undefined" && window.innerWidth >= 992 && isSidebarOpen
-              ? "280px"
-              : "0",
-          transition: "margin-left 0.3s ease-in-out",
+          marginLeft: isDesktop && isSidebarOpen ? "280px" : "0",
+          width: getMainContentWidth(),
+          transition: "all 0.3s ease-in-out",
           minHeight: "100vh",
-          width: "100%",
         }}
       >
-        {/* Header with Toggle Button */}
+        {/* Header */}
         <div
           className="dashboard-header bg-white shadow-sm"
           style={{
@@ -68,7 +62,6 @@ export default function DashboardLayout({
             <button
               onClick={toggleSidebar}
               className="btn btn-link text-dark p-0 me-3"
-              style={{ border: "none" }}
               aria-label="Toggle sidebar"
             >
               <Menu size={24} />
@@ -81,41 +74,20 @@ export default function DashboardLayout({
         <div className="dashboard-content p-4">{children}</div>
       </div>
 
-      {/* Global Styles */}
       <style jsx global>{`
         .admin-dashboard-container {
           min-height: 100vh;
           background-color: #f8f9fa;
         }
-
-        .dashboard-main-content {
-          position: relative;
-        }
-
         .dashboard-header {
           background: linear-gradient(to right, #ffffff, #f8f9fa);
         }
-
         .dashboard-content {
           padding-top: 2rem !important;
         }
-
-        /* Smooth transitions */
-        .dashboard-main-content {
-          transition: margin-left 0.3s ease-in-out;
-        }
-
-        /* Prevent body scroll when sidebar is open on mobile */
         @media (max-width: 991px) {
           body.sidebar-open {
             overflow: hidden;
-          }
-        }
-
-        /* Desktop: Always show sidebar above content when open */
-        @media (min-width: 992px) {
-          .dashboard-main-content {
-            margin-left: ${isSidebarOpen ? "280px" : "0"} !important;
           }
         }
       `}</style>

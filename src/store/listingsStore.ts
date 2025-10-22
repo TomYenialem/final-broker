@@ -62,11 +62,11 @@ export const useListingsStore = create<ListingsState>((set) => ({
     province: "",
     municipality: "",
     neighborhood: "",
-    videoUrl: "",
+    videos: [],
+    videoFiles: [],
     images: [],
     imageFiles: [],
     category: ListingCategory.CAR,
-
   },
   carFormData: {
     make: "",
@@ -104,6 +104,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     distanceToSchools: "",
     distanceToHospitals: "",
     distanceToSupermarkets: "",
+    reasonForSelling: "",
+    features: [],
   },
   landFormData: {
     totalArea: "",
@@ -125,6 +127,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
     waterAccess: "",
     sanitationAccess: "",
     securityInfo: "",
+    features: [],
   },
   machineFormData: {
     machineType: "",
@@ -164,9 +167,10 @@ export const useListingsStore = create<ListingsState>((set) => ({
         province: "",
         municipality: "",
         neighborhood: "",
-        videoUrl: "",
+        videos: [],
         images: [],
         imageFiles: [],
+        videoFiles: [],
         category: ListingCategory.CAR,
       },
       carFormData: {
@@ -205,6 +209,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
         distanceToSchools: "",
         distanceToHospitals: "",
         distanceToSupermarkets: "",
+        reasonForSelling: "",
+        features: [],
       },
       landFormData: {
         totalArea: "",
@@ -226,6 +232,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
         waterAccess: "",
         sanitationAccess: "",
         securityInfo: "",
+        features: [],
       },
       machineFormData: {
         machineType: "",

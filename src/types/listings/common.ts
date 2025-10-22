@@ -39,7 +39,7 @@ export interface CommonListingData {
 
   // Media
   images: string[]; // JSON array as string[]
-  videoUrl?: string;
+  videos?: string[];
 
   // Relationships
   // userId: string;
@@ -58,9 +58,11 @@ export interface CommonListingFormData {
   province: string;
   municipality: string;
   neighborhood: string;
-  videoUrl?: string;
+  videoFiles?: File[];
+  videos?: string[];
   images: string[]; // preview URLs for display
   imageFiles: File[]; // actual File objects for upload
+
   category: ListingCategory;
 }
 

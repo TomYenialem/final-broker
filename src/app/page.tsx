@@ -5,13 +5,13 @@ import { usePublicListings, ListingFilters } from "@/hooks/usePublicListings";
 import ListingCard from "@/components/ListingCard";
 import { FaSpinner } from "react-icons/fa";
 import MainServices from "@/components/pages/MainServices/MainService";
-<<<<<<< HEAD
+
 import CoreFeatures from "@/components/pages/Features/Features";
 import FeaturedListings from "@/components/pages/TopLisitngs/TopListing";
 import MainFeatures from "@/components/pages/mainFeatures/Mainfeatures";
-=======
+
 import { apiClient } from "@/lib/authApiClient";
->>>>>>> 03723a5e2891c16aeb4917c46e72cca063b9a3e9
+
 
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
@@ -719,13 +719,10 @@ export default function Home() {
         `}</style>
       </div>
       <MainServices />
+      {/* <FeaturedListings/> */}
+      <CoreFeatures/>
     </div>
-<<<<<<< HEAD
-    <MainServices/>
-    <FeaturedListings/>
-    <CoreFeatures/>
-</div>
-=======
->>>>>>> 03723a5e2891c16aeb4917c46e72cca063b9a3e9
+
+
   );
 }

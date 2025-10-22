@@ -49,7 +49,7 @@ const ListingCard: React.FC<ListingCardProps> = ({
       case "CAR":
         return "Vehicle";
       case "HOUSE":
-        return "Property";
+        return "House";
       case "LAND":
         return "Land";
       case "MACHINE":
@@ -77,7 +77,7 @@ const ListingCard: React.FC<ListingCardProps> = ({
   const getStatusClass = (status: string) => {
     switch (status) {
       case "ACTIVE":
-        return "sale-badg";
+        return "";
       case "SOLD":
         return "sold-badg";
       case "PENDING":
@@ -168,15 +168,24 @@ const ListingCard: React.FC<ListingCardProps> = ({
           </Link>
         </div>
 
-        <div className="product-info">
+        <div className="product-info p-2">
           <div className="product-badge">
             <ul>
-              <li className={getStatusClass(listing.status)}>
-                {getStatusBadge(listing.status)}
+              {/* Status Badge */}
+              <li
+                className={`ltn__blog-category m-2 mb-5 ${getStatusClass(
+                  listing.status
+                )}`}
+              >
+                <a href="#" className="bg-orange">
+                  {getStatusBadge(listing.status)}
+                </a>
               </li>
-              <li className="category-badg">
-                <i className={getCategoryIcon(listing.category)}></i>
-                {getCategoryBadge(listing.category)}
+              <li className={`ltn__blog-category category-badg`}>
+                <a href="#">
+                  <i className={getCategoryIcon(listing.category)}></i>
+                  {getCategoryBadge(listing.category)}
+                </a>
               </li>
             </ul>
           </div>

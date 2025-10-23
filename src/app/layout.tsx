@@ -108,10 +108,10 @@ export default function RootLayout({
           }}
         />
       </head>
-      {/* <body className={`${geistSans.variable} ${geistMono.variable}`}> */}
-      <body>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+      {/* <body> */}
         {/* Load jQuery and plugins before React hydration */}
-        {/* <Script src="/js/plugins.js" strategy="beforeInteractive" /> */}
+        <Script src="/js/plugins.js" strategy="beforeInteractive" />
         <Script src="/js/jquery.   js" strategy="beforeInteractive" />
         <Script src="/js/popper.min.js" strategy="beforeInteractive" />
         <Script src="/js/bootstrap.min.js" strategy="beforeInteractive" />
@@ -120,7 +120,7 @@ export default function RootLayout({
         <ReactQueryProvider>
           <ConditionalHeader />
           <main>{children}</main>
-          {/* <Footer /> */}
+          <Footer />
 
           {/* Load main.js after interactive to initialize components */}
           <Script src="/js/main.js" strategy="afterInteractive" />

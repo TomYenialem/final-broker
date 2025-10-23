@@ -10,7 +10,10 @@ import CoreFeatures from "@/components/pages/Features/Features";
 import FeaturedListings from "@/components/pages/TopLisitngs/TopListing";
 import MainFeatures from "@/components/pages/mainFeatures/Mainfeatures";
 
+
 import { apiClient } from "@/lib/authApiClient";
+import CarouselWithGallery from "@/components/Carsoul";
+import Slider from "@/components/Bg";
 
 
 export default function Home() {
@@ -261,6 +264,8 @@ export default function Home() {
 
   return (
     <div>
+      {/* <CarouselWithGallery/> */}
+    <Slider/>
       <MainFeatures />
       <div className="wrapper">
         {/* BREADCRUMB AREA START */}
@@ -721,6 +726,7 @@ export default function Home() {
       <MainServices />
       {/* <FeaturedListings/> */}
       <CoreFeatures/>
+      
     </div>
 
 

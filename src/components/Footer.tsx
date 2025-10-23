@@ -26,10 +26,10 @@ export default function CallToActionAndFooter() {
               <div className="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center">
                 <div className="coll-to-info text-color-white">
                   <h1>Ready to buy or sell with confidence?</h1>
-                  <p>
+                  <small style={{fontSize:"15px"}}>
                     Discover trusted listings for cars, houses, land, and heavy
-                    machineries across Angola and Africa.
-                  </p>
+                    machineries across Angola.
+                  </small>
                 </div>
                 <div className="btn-wrapper">
                   <Link href="/listings" className="btn btn-effect-3 btn-white">
@@ -147,7 +147,7 @@ export default function CallToActionAndFooter() {
               </div>
 
               {/* Company Links */}
-              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
+              <div className="col-xl-3 col-md-3 col-sm-6 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Company</h4>
                   <div className="footer-menu">
@@ -172,34 +172,9 @@ export default function CallToActionAndFooter() {
                 </div>
               </div>
 
-              {/* Services */}
-              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
-                <div className="footer-widget footer-menu-widget clearfix">
-                  <h4 className="footer-title">Our Services</h4>
-                  <div className="footer-menu">
-                    <ul>
-                      <li>
-                        <Link href="/sell">List Your Property</Link>
-                      </li>
-                      <li>
-                        <Link href="/valuation">Market Valuation</Link>
-                      </li>
-                      <li>
-                        <Link href="/agents">Find Agents</Link>
-                      </li>
-                      <li>
-                        <Link href="/support">Support</Link>
-                      </li>
-                      <li>
-                        <Link href="/terms">Terms & Conditions</Link>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
 
               {/* Customer Care */}
-              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
+              <div className="col-xl-3 col-md-3 col-sm-6 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Customer Care</h4>
                   <div className="footer-menu">

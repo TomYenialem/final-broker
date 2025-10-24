@@ -10,7 +10,7 @@
 
 /* Override default Next.js styles */
 * {
-  box-sizing: border-box;
+  box-sizing: border-box !important;
   padding:0;
   margin:0;
 }

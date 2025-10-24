@@ -5,16 +5,14 @@ import { usePublicListings, ListingFilters } from "@/hooks/usePublicListings";
 import ListingCard from "@/components/ListingCard";
 import { FaSpinner } from "react-icons/fa";
 import MainServices from "@/components/pages/MainServices/MainService";
-
 import CoreFeatures from "@/components/pages/Features/Features";
 import FeaturedListings from "@/components/pages/TopLisitngs/TopListing";
 import MainFeatures from "@/components/pages/mainFeatures/Mainfeatures";
-
-
 import { apiClient } from "@/lib/authApiClient";
 import CarouselWithGallery from "@/components/Carsoul";
 import Slider from "@/components/Bg";
-
+import AboutUs from "@/components/pages/About/About";
+import Service from "@/components/pages/MainServices/MainService";
 
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
@@ -29,11 +27,37 @@ export default function Home() {
   const [priceRange, setPriceRange] = useState({ min: "", max: "" });
   const [sortBy, setSortBy] = useState("newest");
 
+  // Dynamic filters based on category
+  const [carFilters, setCarFilters] = useState({
+    carType: "",
+    transmission: "",
+    fuelType: "",
+    condition: "",
+  });
+
+  const [houseFilters, setHouseFilters] = useState({
+    houseType: "",
+    bedrooms: "",
+    bathrooms: "",
+    furnished: "",
+  });
+
+  const [landFilters, setLandFilters] = useState({
+    landType: "",
+    area: "",
+    zoning: "",
+  });
+
+  const [machineFilters, setMachineFilters] = useState({
+    machineType: "",
+    condition: "",
+    power: "",
+  });
+
   const { data, isLoading, error } = usePublicListings(filters);
 
   // Debounced search - automatically sends request after user stops typing
   useEffect(() => {
-    // Set up debounce timer (500ms delay after user stops typing)
     const debounceTimer = setTimeout(() => {
       if (searchQuery !== filters.search) {
         console.log("🔍 Auto-search triggered:", searchQuery);
@@ -43,18 +67,16 @@ export default function Home() {
           page: 1,
         }));
       }
-    }, 500); // 500ms delay
+    }, 500);
 
-    // Cleanup function - cancels timer if user keeps typing
     return () => {
       clearTimeout(debounceTimer);
     };
-  }, [searchQuery]); // Runs every time searchQuery changes
+  }, [searchQuery]);
 
   // Handler functions
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    // Manual search (when user presses Enter or clicks button)
     console.log("🔍 Manual search submitted:", searchQuery);
     setFilters((prev) => ({
       ...prev,
@@ -64,7 +86,6 @@ export default function Home() {
   };
 
   const handleCategoryFilter = (category: string) => {
-    console.log("Category filter changed:", category);
     setSelectedCategory(category);
     setFilters((prev) => ({
       ...prev,
@@ -120,25 +141,57 @@ export default function Home() {
     }));
   };
 
+  // Dynamic filter handlers
+  const handleCarFilter = (filterType: string, value: string) => {
+    setCarFilters((prev) => ({ ...prev, [filterType]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [`car_${filterType}`]: value || undefined,
+      page: 1,
+    }));
+  };
+
+  const handleHouseFilter = (filterType: string, value: string) => {
+    setHouseFilters((prev) => ({ ...prev, [filterType]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [`house_${filterType}`]: value || undefined,
+      page: 1,
+    }));
+  };
+
+  const handleLandFilter = (filterType: string, value: string) => {
+    setLandFilters((prev) => ({ ...prev, [filterType]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [`land_${filterType}`]: value || undefined,
+      page: 1,
+    }));
+  };
+
+  const handleMachineFilter = (filterType: string, value: string) => {
+    setMachineFilters((prev) => ({ ...prev, [filterType]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [`machine_${filterType}`]: value || undefined,
+      page: 1,
+    }));
+  };
+
   // Initialize nice-select dropdowns and attach event listeners
   useEffect(() => {
     if (typeof window !== "undefined" && (window as any).$) {
       const $ = (window as any).$;
 
-      // Small delay to ensure DOM is ready
       const timer = setTimeout(() => {
-        // Destroy existing nice-select instances to avoid duplicates
         $("select.nice-select").each(function () {
           if ($(this).next(".nice-select").length) {
             $(this).niceSelect("destroy");
           }
         });
 
-        // Re-initialize nice-select on all select elements with nice-select class
         $("select.nice-select").niceSelect();
 
-        // Manually attach change handlers to nice-select options
-        // This ensures React state updates when user clicks an option
         $("select[name='sortBy']")
           .off("change")
           .on("change", function () {
@@ -153,7 +206,6 @@ export default function Home() {
             handleLimitChange(value);
           });
 
-        // Update nice-select display when React state changes
         $("select.nice-select").each(function () {
           $(this).niceSelect("update");
         });
@@ -161,12 +213,11 @@ export default function Home() {
 
       return () => {
         clearTimeout(timer);
-        // Remove event listeners on cleanup
         $("select[name='sortBy']").off("change");
         $("select[name='limit']").off("change");
       };
     }
-  }, [data]); // Re-initialize when data changes
+  }, [data]);
 
   // Log when filters change to verify API calls are triggered
   useEffect(() => {
@@ -175,7 +226,6 @@ export default function Home() {
   }, [filters]);
 
   // Calculate category counts from all listings (not just current page)
-  // We need to fetch counts separately for accurate numbers
   const [categoryCounts, setCategoryCounts] = React.useState({
     CAR: 0,
     HOUSE: 0,
@@ -190,7 +240,6 @@ export default function Home() {
       try {
         const counts = { CAR: 0, HOUSE: 0, LAND: 0, MACHINE: 0, total: 0 };
 
-        // Fetch count for each category in parallel
         const categories = ["CAR", "HOUSE", "LAND", "MACHINE"];
         const promises = categories.map(async (cat) => {
           const response = await apiClient.get(
@@ -213,7 +262,7 @@ export default function Home() {
     };
 
     fetchCategoryCounts();
-  }, []); // Only fetch once on mount
+  }, []);
 
   // Initialize Bootstrap 4 tabs and other interactive components
   useEffect(() => {
@@ -221,14 +270,12 @@ export default function Home() {
       const $ = (window as any).$;
 
       const timer = setTimeout(() => {
-        // Initialize Bootstrap 4 tabs
         const tabElements = $('[data-toggle="tab"]');
         if (tabElements.length > 0) {
           tabElements.tab();
           console.log("✅ Bootstrap 4 tabs initialized");
         }
 
-        // Add click handlers for tab elements to ensure they work
         $('[data-toggle="tab"]').on("shown.bs.tab", function (e: any) {
           console.log("Tab changed to:", e.target.getAttribute("href"));
         });
@@ -239,7 +286,7 @@ export default function Home() {
         $('[data-toggle="tab"]').off("shown.bs.tab");
       };
     }
-  }, []); // Only run once on mount
+  }, []);
 
   const categories = [
     { value: "", label: "All Categories", count: categoryCounts.total },
@@ -262,42 +309,445 @@ export default function Home() {
     "Kuito",
   ];
 
-  return (
-    <div>
-      {/* <CarouselWithGallery/> */}
-    <Slider/>
-      <MainFeatures />
-      <div className="wrapper">
-        {/* BREADCRUMB AREA START */}
-        <div
-          className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
-          data-bs-bg="/img/bg/14.jpg"
-        >
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-12">
-                <div className="ltn__breadcrumb-inner">
-                  <h1 className="page-title">Property Listings</h1>
-                  <div className="ltn__breadcrumb-list">
-                    <ul>
-                      <li>
-                        <a href="/">
-                          <span className="ltn__secondary-color">
-                            <i className="fas fa-home"></i>
-                          </span>{" "}
-                          Home
-                        </a>
-                      </li>
-                      <li>Property Listings</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
+  // Filter options data
+  const carTypes = [
+    "Sedan",
+    "SUV",
+    "Hatchback",
+    "Coupe",
+    "Convertible",
+    "Truck",
+    "Van",
+  ];
+  const transmissions = ["Manual", "Automatic"];
+  const fuelTypes = ["Gasoline", "Diesel", "Electric", "Hybrid"];
+  const conditions = ["New", "Used", "Certified Pre-owned"];
+
+  const houseTypes = ["Apartment", "Villa", "Townhouse", "Studio", "Duplex"];
+  const bedrooms = ["1", "2", "3", "4", "5+"];
+  const bathrooms = ["1", "2", "3", "4+"];
+  const furnishedOptions = ["Furnished", "Unfurnished", "Partially Furnished"];
+
+  const landTypes = ["Residential", "Commercial", "Agricultural", "Industrial"];
+  const landAreas = ["< 500 m²", "500-1000 m²", "1000-5000 m²", "> 5000 m²"];
+  const zoningTypes = [
+    "Residential",
+    "Commercial",
+    "Mixed Use",
+    "Agricultural",
+  ];
+
+  const machineTypes = [
+    "Construction",
+    "Agricultural",
+    "Industrial",
+    "Transportation",
+  ];
+  const machineConditions = ["New", "Used", "Refurbished"];
+  const powerOptions = ["< 50 HP", "50-100 HP", "100-200 HP", "> 200 HP"];
+
+  // Render dynamic filters based on selected category
+  const renderDynamicFilters = () => {
+    switch (selectedCategory) {
+      case "CAR":
+        return (
+          <div className="dynamic-filters">
+            <h4 className="ltn__widget-title">Car Specifications</h4>
+
+            {/* Car Type */}
+            <div className="filter-group">
+              <h5>Car Type</h5>
+              <ul>
+                {carTypes.map((type) => (
+                  <li key={type}>
+                    <label className="checkbox-item">
+                      {type}
+                      <input
+                        type="checkbox"
+                        checked={carFilters.carType === type}
+                        onChange={() =>
+                          handleCarFilter(
+                            "carType",
+                            carFilters.carType === type ? "" : type
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Transmission */}
+            <div className="filter-group">
+              <h5>Transmission</h5>
+              <ul>
+                {transmissions.map((trans) => (
+                  <li key={trans}>
+                    <label className="checkbox-item">
+                      {trans}
+                      <input
+                        type="checkbox"
+                        checked={carFilters.transmission === trans}
+                        onChange={() =>
+                          handleCarFilter(
+                            "transmission",
+                            carFilters.transmission === trans ? "" : trans
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Fuel Type */}
+            <div className="filter-group">
+              <h5>Fuel Type</h5>
+              <ul>
+                {fuelTypes.map((fuel) => (
+                  <li key={fuel}>
+                    <label className="checkbox-item">
+                      {fuel}
+                      <input
+                        type="checkbox"
+                        checked={carFilters.fuelType === fuel}
+                        onChange={() =>
+                          handleCarFilter(
+                            "fuelType",
+                            carFilters.fuelType === fuel ? "" : fuel
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Condition */}
+            <div className="filter-group">
+              <h5>Condition</h5>
+              <ul>
+                {conditions.map((condition) => (
+                  <li key={condition}>
+                    <label className="checkbox-item">
+                      {condition}
+                      <input
+                        type="checkbox"
+                        checked={carFilters.condition === condition}
+                        onChange={() =>
+                          handleCarFilter(
+                            "condition",
+                            carFilters.condition === condition ? "" : condition
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
-        </div>
-        {/* BREADCRUMB AREA END */}
+        );
 
+      case "HOUSE":
+        return (
+          <div className="dynamic-filters">
+            <h4 className="ltn__widget-title">House Specifications</h4>
+
+            {/* House Type */}
+            <div className="filter-group">
+              <h5>House Type</h5>
+              <ul>
+                {houseTypes.map((type) => (
+                  <li key={type}>
+                    <label className="checkbox-item">
+                      {type}
+                      <input
+                        type="checkbox"
+                        checked={houseFilters.houseType === type}
+                        onChange={() =>
+                          handleHouseFilter(
+                            "houseType",
+                            houseFilters.houseType === type ? "" : type
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Bedrooms */}
+            <div className="filter-group">
+              <h5>Bedrooms</h5>
+              <ul>
+                {bedrooms.map((bed) => (
+                  <li key={bed}>
+                    <label className="checkbox-item">
+                      {bed}{" "}
+                      {bed === "5+"
+                        ? "Bedrooms"
+                        : "Bedroom" + (bed !== "1" ? "s" : "")}
+                      <input
+                        type="checkbox"
+                        checked={houseFilters.bedrooms === bed}
+                        onChange={() =>
+                          handleHouseFilter(
+                            "bedrooms",
+                            houseFilters.bedrooms === bed ? "" : bed
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Bathrooms */}
+            <div className="filter-group">
+              <h5>Bathrooms</h5>
+              <ul>
+                {bathrooms.map((bath) => (
+                  <li key={bath}>
+                    <label className="checkbox-item">
+                      {bath}{" "}
+                      {bath === "4+"
+                        ? "Bathrooms"
+                        : "Bathroom" + (bath !== "1" ? "s" : "")}
+                      <input
+                        type="checkbox"
+                        checked={houseFilters.bathrooms === bath}
+                        onChange={() =>
+                          handleHouseFilter(
+                            "bathrooms",
+                            houseFilters.bathrooms === bath ? "" : bath
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Furnished */}
+            <div className="filter-group">
+              <h5>Furnishing</h5>
+              <ul>
+                {furnishedOptions.map((furnished) => (
+                  <li key={furnished}>
+                    <label className="checkbox-item">
+                      {furnished}
+                      <input
+                        type="checkbox"
+                        checked={houseFilters.furnished === furnished}
+                        onChange={() =>
+                          handleHouseFilter(
+                            "furnished",
+                            houseFilters.furnished === furnished
+                              ? ""
+                              : furnished
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+
+      case "LAND":
+        return (
+          <div className="dynamic-filters">
+            <h4 className="ltn__widget-title">Land Specifications</h4>
+
+            {/* Land Type */}
+            <div className="filter-group">
+              <h5>Land Type</h5>
+              <ul>
+                {landTypes.map((type) => (
+                  <li key={type}>
+                    <label className="checkbox-item">
+                      {type}
+                      <input
+                        type="checkbox"
+                        checked={landFilters.landType === type}
+                        onChange={() =>
+                          handleLandFilter(
+                            "landType",
+                            landFilters.landType === type ? "" : type
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Area */}
+            <div className="filter-group">
+              <h5>Area</h5>
+              <ul>
+                {landAreas.map((area) => (
+                  <li key={area}>
+                    <label className="checkbox-item">
+                      {area}
+                      <input
+                        type="checkbox"
+                        checked={landFilters.area === area}
+                        onChange={() =>
+                          handleLandFilter(
+                            "area",
+                            landFilters.area === area ? "" : area
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Zoning */}
+            <div className="filter-group">
+              <h5>Zoning</h5>
+              <ul>
+                {zoningTypes.map((zoning) => (
+                  <li key={zoning}>
+                    <label className="checkbox-item">
+                      {zoning}
+                      <input
+                        type="checkbox"
+                        checked={landFilters.zoning === zoning}
+                        onChange={() =>
+                          handleLandFilter(
+                            "zoning",
+                            landFilters.zoning === zoning ? "" : zoning
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+
+      case "MACHINE":
+        return (
+          <div className="dynamic-filters">
+            <h4 className="ltn__widget-title">Machine Specifications</h4>
+
+            {/* Machine Type */}
+            <div className="filter-group">
+              <h5>Machine Type</h5>
+              <ul>
+                {machineTypes.map((type) => (
+                  <li key={type}>
+                    <label className="checkbox-item">
+                      {type}
+                      <input
+                        type="checkbox"
+                        checked={machineFilters.machineType === type}
+                        onChange={() =>
+                          handleMachineFilter(
+                            "machineType",
+                            machineFilters.machineType === type ? "" : type
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Condition */}
+            <div className="filter-group">
+              <h5>Condition</h5>
+              <ul>
+                {machineConditions.map((condition) => (
+                  <li key={condition}>
+                    <label className="checkbox-item">
+                      {condition}
+                      <input
+                        type="checkbox"
+                        checked={machineFilters.condition === condition}
+                        onChange={() =>
+                          handleMachineFilter(
+                            "condition",
+                            machineFilters.condition === condition
+                              ? ""
+                              : condition
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Power */}
+            <div className="filter-group">
+              <h5>Power</h5>
+              <ul>
+                {powerOptions.map((power) => (
+                  <li key={power}>
+                    <label className="checkbox-item">
+                      {power}
+                      <input
+                        type="checkbox"
+                        checked={machineFilters.power === power}
+                        onChange={() =>
+                          handleMachineFilter(
+                            "power",
+                            machineFilters.power === power ? "" : power
+                          )
+                        }
+                      />
+                      <span className="checkmark"></span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div>
+      <Slider />
+      <AboutUs />
+      <MainFeatures />
+      <div className="wrapper">
         {/* PRODUCT DETAILS AREA START */}
         <div className="ltn__product-area ltn__product-gutter">
           <div className="container">
@@ -458,8 +908,13 @@ export default function Home() {
                         {/* Loading State */}
                         {isLoading && (
                           <div className="col-12 text-center py-5">
-                            <FaSpinner className="spinner" size={40} />
-                            <p className="mt-3">Loading listings...</p>
+                            <div className="advanced-loading">
+                              <div className="loader-ring"></div>
+                              <div className="loading-text">
+                                <h4>Loading Listings...</h4>
+                                
+                              </div>
+                            </div>
                           </div>
                         )}
 
@@ -490,10 +945,48 @@ export default function Home() {
                           !error &&
                           data?.data &&
                           data.data.length === 0 && (
-                            <div className="col-12 text-center py-5">
-                              <p>
-                                No listings found. Try adjusting your filters.
-                              </p>
+                            <div className="col-12">
+                              <div className="no-listings-simple text-center py-5">
+                                <div className="no-listings-icon mb-3">
+                                  <i className="fas fa-search"></i>
+                                </div>
+                                <h4 className="no-listings-title mb-2">
+                                  No Listings Found
+                                </h4>
+                                <p className="no-listings-text mb-3">
+                                  Try adjusting your filters or search terms.
+                                </p>
+                                <div className="no-listings-actions">
+                                  <button
+                                    className="btn btn-sm theme-btn-1 me-2"
+                                    onClick={() => {
+                                      setSearchQuery("");
+                                      setSelectedCategory("");
+                                      setSelectedProvince("");
+                                      setPriceRange({ min: "", max: "" });
+                                      setFilters({
+                                        page: 1,
+                                        limit: 12,
+                                        status: "ACTIVE",
+                                      });
+                                    }}
+                                  >
+                                    Reset Filters
+                                  </button>
+                                  <button
+                                    className="btn btn-sm theme-btn-2"
+                                    onClick={() =>
+                                      document
+                                        .querySelector(
+                                          ".ltn__search-widget input"
+                                        )
+                                        ?.focus()
+                                    }
+                                  >
+                                    New Search
+                                  </button>
+                                </div>
+                              </div>
                             </div>
                           )}
                       </div>
@@ -603,10 +1096,13 @@ export default function Home() {
                     </ul>
                     <hr />
 
+                    {/* Dynamic Filters based on Category */}
+                    {renderDynamicFilters()}
+
                     {/* Province Filter */}
                     <h4 className="ltn__widget-title">Location</h4>
-                    <ul>
-                      <li>
+                    <div className="dropdown-container">
+                      <div className="dropdown-header">
                         <label className="checkbox-item">
                           All Locations
                           <input
@@ -616,21 +1112,29 @@ export default function Home() {
                           />
                           <span className="checkmark"></span>
                         </label>
-                      </li>
-                      {provinces.map((province) => (
-                        <li key={province}>
-                          <label className="checkbox-item">
-                            {province}
-                            <input
-                              type="checkbox"
-                              checked={selectedProvince === province}
-                              onChange={() => handleProvinceFilter(province)}
-                            />
-                            <span className="checkmark"></span>
-                          </label>
-                        </li>
-                      ))}
-                    </ul>
+                        <span className="dropdown-icon">▼</span>
+                      </div>
+
+                      <div className="dropdown-content">
+                        <ul className="p-4">
+                          {provinces.map((province) => (
+                            <li key={province}>
+                              <label className="checkbox-item">
+                                {province}
+                                <input
+                                  type="checkbox"
+                                  checked={selectedProvince === province}
+                                  onChange={() =>
+                                    handleProvinceFilter(province)
+                                  }
+                                />
+                                <span className="checkmark"></span>
+                              </label>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                     <hr />
 
                     {/* Price Range Filter */}
@@ -721,14 +1225,31 @@ export default function Home() {
             height: 45px;
             line-height: 43px;
           }
+          /* Dynamic filters styling */
+          .dynamic-filters {
+            margin: 20px 0;
+          }
+          .filter-group {
+            margin-bottom: 20px;
+          }
+          .filter-group h5 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+          }
+          .filter-group ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+          }
+          .filter-group li {
+            margin-bottom: 8px;
+          }
         `}</style>
       </div>
       <MainServices />
-      {/* <FeaturedListings/> */}
-      <CoreFeatures/>
-      
+      <CoreFeatures />
     </div>
-
-
   );
 }

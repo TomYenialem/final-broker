@@ -53,7 +53,7 @@ export default function CatagoryDetail({ selectedCategory }: CatagoryDetailProps
   return (
     <>
    
-      <div className="wrapper">
+      <div className="wrapper  details">
         <div className="ltn__utilize-overlay"></div>
 
         <div

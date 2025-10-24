@@ -7,6 +7,7 @@ import ConditionalHeader from "@/components/ConditionalHeader";
 import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
 import ReactQueryProvider from "./providers/ReactQueryProvider";
+import Header from "@/components/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -119,6 +120,7 @@ export default function RootLayout({
 
         <ReactQueryProvider>
           <ConditionalHeader />
+          <Header/>
           <main>{children}</main>
           <Footer />
 

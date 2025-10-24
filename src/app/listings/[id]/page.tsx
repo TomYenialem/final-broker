@@ -123,7 +123,7 @@ export default function ListingDetailPage() {
     );
 
  return (
-   <div>
+   <div className="details">
      <div className="ltn__utilize-overlay"></div>
 
      {/* Breadcrumb */}

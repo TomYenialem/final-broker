@@ -103,12 +103,16 @@ export default function ListingDetailPage() {
   const allFeatures = [...(car.features || []), ...customFeaturesArray];
     if (isLoading)
     return (
-      <div className="body-wrapper text-center py-5">
-        <FaSpinner className="spinner" size={40} />
-        <p className="mt-3">Loading listing details...</p>
-      </div>
+      <div className="col-12 text-center py-5">
+          <div className="advanced-loading">
+            <div className="loader-ring"></div>
+            <div className="loading-text">
+              <h4>Loading Listings...</h4>
+            </div>
+          </div>
+        </div>
     );
-
+   
   if (error || !listing)
     return (
       <div className="body-wrapper text-center py-5">

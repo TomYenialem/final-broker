@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 
+
 export default function MainFeatures() {
   const categories = [
-    { label: "CARS", icon: "flaticon-swimming", value: "CAR" },
-    { label: "LANDS", icon: "flaticon-secure-shield", value: "LAND" },
-    { label: "HOUSES", icon: "flaticon-stethoscope", value: "HOUSE" },
-    { label: "MACHINES", icon: "flaticon-slider", value: "MACHINE" },
+    { label: "CARS", icon: "flaticon-car", value: "CAR" },
+    { label: "LANDS", icon: "flaticon-location", value: "LAND" },
+    { label: "HOUSES", icon: "flaticon-house", value: "HOUSE" },
+    { label: "MACHINES", icon: "fa-solid fa-gears", value: "MACHINE" },
   ];
 
   return (

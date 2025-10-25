@@ -1,3 +1,6 @@
+// 
+
+
 "use client";
 
 import React from "react";
@@ -19,47 +22,31 @@ const ListingCard: React.FC<ListingCardProps> = ({
   ).replace("/api", "");
 
   const getImageUrl = (images: string[]) => {
-    if (images && images.length > 0) {
+    if (images?.length > 0) {
       const imageUrl = images[0];
-      if (imageUrl.startsWith("http")) {
-        return imageUrl;
-      }
-      return `${backendBaseUrl}${imageUrl}`;
+      return imageUrl.startsWith("http")
+        ? imageUrl
+        : `${backendBaseUrl}${imageUrl}`;
     }
     return "/img/product-3/1.jpg";
-  };
-
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case "CAR":
-        return "fas fa-car";
-      case "HOUSE":
-        return "fas fa-home";
-      case "LAND":
-        return "fas fa-tree";
-      case "MACHINE":
-        return "fas fa-cogs";
-      default:
-        return "fas fa-home";
-    }
   };
 
   const getCategoryBadge = (category: string) => {
     switch (category) {
       case "CAR":
-        return "Vehicle";
+        return { label: "Vehicle", icon: "fas fa-car" };
       case "HOUSE":
-        return "House";
+        return { label: "House", icon: "fas fa-home" };
       case "LAND":
-        return "Land";
+        return { label: "Land", icon: "fas fa-tree" };
       case "MACHINE":
-        return "Equipment";
+        return { label: "Equipment", icon: "fas fa-cogs" };
       default:
-        return "Property";
+        return { label: "Property", icon: "fas fa-building" };
     }
   };
 
-  const getStatusBadge = (status: string) => {
+  const getStatusLabel = (status: string) => {
     switch (status) {
       case "ACTIVE":
         return "For Sale";
@@ -67,51 +54,32 @@ const ListingCard: React.FC<ListingCardProps> = ({
         return "Sold";
       case "PENDING":
         return "Pending";
-      case "EXPIRED":
-        return "Expired";
       default:
         return "Available";
     }
   };
 
-  const getStatusClass = (status: string) => {
-    switch (status) {
-      case "ACTIVE":
-        return "";
-      case "SOLD":
-        return "sold-badg";
-      case "PENDING":
-        return "pending-badg";
-      case "EXPIRED":
-        return "expired-badg";
-      default:
-        return "sale-badg";
-    }
-  };
-
-  const formatPrice = (price: number, currency: string) => {
-    return new Intl.NumberFormat("en-US", {
+  const formatPrice = (price: number, currency: string) =>
+    new Intl.NumberFormat("en-US", {
       style: "currency",
       currency: currency === "AOA" ? "USD" : currency,
     }).format(price);
-  };
 
-  const getListingDetails = () => {
-    const details = [];
-    if (listing.category === "CAR" && listing.carDetails) {
-      details.push(
+  const details = (() => {
+    if (listing.category === "CAR" && listing.carDetails)
+      return [
         { label: "Year", value: listing.carDetails.manufactureYear },
         { label: "Mileage", value: `${listing.carDetails.mileage || 0} km` },
-        { label: "Fuel", value: listing.carDetails.fuelType }
-      );
-    } else if (listing.category === "HOUSE" && listing.houseDetails) {
-      details.push(
+        { label: "Fuel", value: listing.carDetails.fuelType },
+      ];
+    if (listing.category === "HOUSE" && listing.houseDetails)
+      return [
         { label: "Bedrooms", value: listing.houseDetails.bedrooms },
         { label: "Bathrooms", value: listing.houseDetails.bathrooms },
-        { label: "Area", value: `${listing.houseDetails.livingArea || 0} m²` }
-      );
-    } else if (listing.category === "LAND" && listing.landDetails) {
-      details.push(
+        { label: "Area", value: `${listing.houseDetails.livingArea || 0} m²` },
+      ];
+    if (listing.category === "LAND" && listing.landDetails)
+      return [
         {
           label: "Area",
           value: `${listing.landDetails.totalArea || 0} ${
@@ -119,141 +87,94 @@ const ListingCard: React.FC<ListingCardProps> = ({
           }`,
         },
         { label: "Purpose", value: listing.landDetails.landPurpose },
-        { label: "Topography", value: listing.landDetails.topography }
-      );
-    } else if (listing.category === "MACHINE" && listing.machineDetails) {
-      details.push(
+      ];
+    if (listing.category === "MACHINE" && listing.machineDetails)
+      return [
         { label: "Type", value: listing.machineDetails.machineType },
         { label: "Model", value: listing.machineDetails.model },
-        { label: "Condition", value: listing.machineDetails.condition }
-      );
-    }
+      ];
+    return [];
+  })();
 
-    return details;
-  };
-
-  const details = getListingDetails();
-
-  // 👇 Layout logic
-  // 👇 Dynamic layout mapping
   const columnClass =
     layout === "single"
       ? "col-12"
       : layout === "two"
-      ? "col-lg-6 col-sm-6 col-12"
-      : layout === "three"
-      ? "col-lg-4 col-sm-6 col-12"
-      : "col-lg-6 col-sm-6 col-12"; // ✅ default fallback (2 per row)
+      ? "col-lg-6 col-md-6 col-sm-12"
+      : "col-lg-4 col-md-6 col-sm-12";
+
+  const category = getCategoryBadge(listing.category);
+  const status = getStatusLabel(listing.status);
 
   return (
-    <div className={columnClass}>
-      <div className="ltn__product-item ltn__product-item-4 ltn__product-item-5 text-center---">
-        {/* ✅ Uniform Aspect Ratio */}
-        <div
-          className="product-img"
-          style={{ aspectRatio: "4 / 3", overflow: "hidden" }}
-        >
+    <div className={`${columnClass} mb-4`}>
+      <div className="listing-card card shadow-sm border-0 h-100">
+        {/* Image */}
+        <div className="position-relative image-wrapper">
           <Link href={`/listings/${listing.id}`}>
             <Image
               src={getImageUrl(listing.images)}
               alt={listing.title}
               fill
               sizes="(max-width: 768px) 100vw, 400px"
-              style={{
-                objectFit: "cover",
-                width: "100%",
-                height: "100%",
-              }}
+              className="card-img-top object-fit-cover"
             />
           </Link>
+
+          {/* Inline small badges */}
+          <div className="position-absolute top-0 start-0 m-2 d-flex gap-2">
+            <span className="badge  p-1" style={{ backgroundColor: "#FF5A3C" }}>
+              {status}
+            </span>
+            <span className="badge bg-dark d-flex align-items-center gap-1">
+              <i className={category.icon}></i> {category.label}
+            </span>
+          </div>
         </div>
 
-        <div className="product-info p-2">
-          <div className="product-badge">
-            <ul>
-              {/* Status Badge */}
-              <li
-                className={`ltn__blog-category m-2 mb-5 ${getStatusClass(
-                  listing.status
-                )}`}
+        {/* Info */}
+        <div className="card-body d-flex flex-column justify-content-between">
+          <div>
+            <h5 className="card-title mb-2 text-truncate">
+              <Link
+                href={`/listings/${listing.id}`}
+                className="text-decoration-none text-dark"
               >
-                <a href="#" className="bg-orange">
-                  {getStatusBadge(listing.status)}
-                </a>
-              </li>
-              <li className={`ltn__blog-category category-badg`}>
-                <a href="#">
-                  <i className={getCategoryIcon(listing.category)}></i>
-                  {getCategoryBadge(listing.category)}
-                </a>
-              </li>
-            </ul>
-          </div>
+                {listing.title}
+              </Link>
+            </h5>
 
-          <h2 className="product-title">
-            <Link href={`/listings/${listing.id}`}>{listing.title}</Link>
-          </h2>
-
-          <div className="product-img-location">
             <ul>
               <li>
                 <Link href={`/listings/${listing.id}`}>
-                  <i className="flaticon-pin"></i>
+                  <i className="flaticon-pin text-danger"></i>
                   {listing.municipality ? `${listing.municipality}, ` : ""}
                   {listing.province}
                 </Link>
               </li>
             </ul>
+
+            {details.length > 0 && (
+              <ul className="list-inline small text-muted mb-3">
+                {details.slice(0, 3).map((d, i) => (
+                  <li key={i} className="list-inline-item me-3">
+                    <strong>{d.value}</strong> {d.label}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
-          {details.length > 0 && (
-            <ul className="ltn__list-item-2--- ltn__list-item-2-before--- ltn__plot-brief">
-              {details.slice(0, 3).map((detail, index) => (
-                <li key={index}>
-                  <span>{detail.value || "N/A"}</span>
-                  {detail.label}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className="product-hover-action">
-            <ul>
-              <li>
-                <a
-                  href="#"
-                  title="Quick View"
-                  data-bs-toggle="modal"
-                  data-bs-target="#quick_view_modal"
-                >
-                  <i className="flaticon-expand"></i>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  title="Wishlist"
-                  data-bs-toggle="modal"
-                  data-bs-target="#liton_wishlist_modal"
-                >
-                  <i className="flaticon-heart-1"></i>
-                </a>
-              </li>
-              <li>
-                <Link href={`/listings/${listing.id}`} title="Product Details">
-                  <i className="flaticon-add"></i>
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="product-info-bottom">
-          <div className="product-price">
-            <span>
+          <div className="mt-auto border-top pt-2 d-flex justify-content-between align-items-center">
+            <span className="fw-bold fs-6 text-dark">
               {formatPrice(listing.price, listing.currency)}
-              {listing.status === "ACTIVE" && <label>/Total</label>}
             </span>
+            <Link
+              href={`/listings/${listing.id}`}
+              className="btn btn-sm btn-outline-danger rounded-pill px-3"
+            >
+              View
+            </Link>
           </div>
         </div>
       </div>

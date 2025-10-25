@@ -2,21 +2,31 @@
 
 import { usePathname } from "next/navigation";
 import Header from "./Header";
+import Footer from "./Footer";
 
-
-export default function ConditionalHeader() {
+export default function ConditionalHeader({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
 
-  // Hide header on dashboard pages
-  const isDashboardPage = pathname?.startsWith("/dashboard");
+  // Define routes where header & footer should be hidden
+  const hideLayout =
+    pathname?.startsWith("/dashboard") ||
+    pathname?.startsWith("/addLisitng");
 
-  if (isDashboardPage) {
-    return null;
+  if (hideLayout) {
+    // Return only the page content, no header/footer
+    return <>{children}</>;
   }
 
-  return <>
-  <Header/>
-
-
-  </>
+  // Default: show both Header & Footer
+  return (
+    <>
+      <Header />
+      {children}
+      <Footer />
+    </>
+  );
 }

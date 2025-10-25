@@ -13,11 +13,12 @@ import CarouselWithGallery from "@/components/Carsoul";
 import Slider from "@/components/Bg";
 import AboutUs from "@/components/pages/About/About";
 import Service from "@/components/pages/MainServices/MainService";
+import ContactPage from "@/components/pages/Contact/Contact";
 
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
     page: 1,
-    limit: 12,
+    limit: 6,
     status: "ACTIVE", // Only show active listings
   });
 
@@ -26,7 +27,19 @@ export default function Home() {
   const [selectedProvince, setSelectedProvince] = useState("");
   const [priceRange, setPriceRange] = useState({ min: "", max: "" });
   const [sortBy, setSortBy] = useState("newest");
+  const [isPageLoading, setIsPageLoading] = useState(false);
 
+  const scrollToListingsTop = () => {
+    const listingsSection = document.querySelector(".ltn__product-area");
+    if (listingsSection) {
+      const offsetTop =
+        listingsSection.getBoundingClientRect().top + window.pageYOffset - 100;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: "smooth",
+      });
+    }
+  };
   // Dynamic filters based on category
   const [carFilters, setCarFilters] = useState({
     carType: "",
@@ -83,6 +96,7 @@ export default function Home() {
       search: searchQuery || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleCategoryFilter = (category: string) => {
@@ -92,6 +106,7 @@ export default function Home() {
       category: category || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleProvinceFilter = (province: string) => {
@@ -102,6 +117,7 @@ export default function Home() {
       province: province || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handlePriceFilter = () => {
@@ -112,6 +128,7 @@ export default function Home() {
       maxPrice: priceRange.max ? parseFloat(priceRange.max) : undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleSortChange = (sort: string) => {
@@ -122,6 +139,7 @@ export default function Home() {
       sort,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleLimitChange = (limit: number) => {
@@ -131,6 +149,7 @@ export default function Home() {
       limit,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handlePageChange = (page: number) => {
@@ -139,6 +158,7 @@ export default function Home() {
       ...prev,
       page,
     }));
+    scrollToListingsTop()
   };
 
   // Dynamic filter handlers
@@ -149,6 +169,7 @@ export default function Home() {
       [`car_${filterType}`]: value || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleHouseFilter = (filterType: string, value: string) => {
@@ -158,6 +179,7 @@ export default function Home() {
       [`house_${filterType}`]: value || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleLandFilter = (filterType: string, value: string) => {
@@ -167,6 +189,7 @@ export default function Home() {
       [`land_${filterType}`]: value || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   const handleMachineFilter = (filterType: string, value: string) => {
@@ -176,6 +199,7 @@ export default function Home() {
       [`machine_${filterType}`]: value || undefined,
       page: 1,
     }));
+    scrollToListingsTop()
   };
 
   // Initialize nice-select dropdowns and attach event listeners
@@ -906,17 +930,18 @@ export default function Home() {
                         </div>
 
                         {/* Loading State */}
-                        {isLoading && (
-                          <div className="col-12 text-center py-5">
-                            <div className="advanced-loading">
-                              <div className="loader-ring"></div>
-                              <div className="loading-text">
-                                <h4>Loading Listings...</h4>
-                                
-                              </div>
-                            </div>
-                          </div>
-                        )}
+                      {/* Update loading state check */}
+{(isLoading || isPageLoading) && (
+  <div className="col-12 text-center py-5">
+    <div className="advanced-loading">
+      <div className="loader-ring"></div>
+      <div className="loading-text">
+        <h4>Loading Listings...</h4>
+       
+      </div>
+    </div>
+  </div>
+)}
 
                         {/* Error State */}
                         {error && (
@@ -928,7 +953,7 @@ export default function Home() {
                         )}
 
                         {/* Listings Grid */}
-                        {!isLoading && !error && data?.data && (
+                        {!isLoading && !isPageLoading && !error && data?.data && (
                           <>
                             {data.data.map((listing) => (
                               <ListingCard
@@ -941,7 +966,7 @@ export default function Home() {
                         )}
 
                         {/* No Results */}
-                        {!isLoading &&
+                        {!isLoading && !isPageLoading &&
                           !error &&
                           data?.data &&
                           data.data.length === 0 && (
@@ -992,7 +1017,7 @@ export default function Home() {
                       </div>
 
                       {/* Pagination */}
-                      {data?.meta && data.meta.totalPages > 1 && (
+                      { !isPageLoading && data?.meta && data.meta.totalPages > 1 && (
                         <div className="row">
                           <div className="col-lg-12">
                             <div className="ltn__pagination-area text-center">
@@ -1250,6 +1275,7 @@ export default function Home() {
       </div>
       <MainServices />
       <CoreFeatures />
+      <ContactPage/>
     </div>
   );
 }

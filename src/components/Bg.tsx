@@ -2,43 +2,51 @@
 
 import SliderSlick from "react-slick";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { FaHome, FaCar, FaTree, FaCog } from "react-icons/fa";
 
 const slides = [
   {
     image: "/img/slider/h1.jpg",
-    subtitle: "Real Estate Agency",
-    title: "Find Your Dream <br /> House By Us",
+    subtitle: "Find Your Dream Home",
+    title: "Discover <br /> Modern Houses & Apartments",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.",
-    link: "/shop",
+      "From luxury villas to affordable homes — explore verified listings with transparent deals and expert support.",
+    category: "HOUSE",
+    icon: <FaHome />,
   },
   {
     image: "/img/slider/t3.jpg",
-    subtitle: "Real Estate Agency",
-    title: "Find Your Dream <br /> House By Us",
+    subtitle: "Cars & Heavy Machines",
+    title: "Buy or Sell <br /> Vehicles and Equipment",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.",
-    link: "/shop",
+      "Access a marketplace for cars, trucks, and construction machines. Verified sellers and reliable transactions.",
+    category: "CAR",
+    icon: <FaCar />,
   },
   {
     image: "/img/slider/h2.jpg",
-    subtitle: "Real Estate Agency",
-    title: "Find Your Dream <br /> House By Us",
+    subtitle: "Land Investment",
+    title: "Secure <br /> Prime Land Opportunities",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.",
-    link: "/shop",
+      "Find residential, commercial, or agricultural lands with full documentation and investment guidance.",
+    category: "LAND",
+    icon: <FaTree />,
   },
   {
     image: "/img/slider/m4.jpg",
-    subtitle: "Real Estate Agency",
-    title: "Find Your Dream <br /> House By Us",
+    subtitle: "Machinery Marketplace",
+    title: "Power Your Projects <br /> With Reliable Machines",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore.",
-    link: "/shop",
+      "From excavators to generators — buy and sell machinery through trusted broker listings.",
+    category: "MACHINE",
+    icon: <FaCog />,
   },
 ];
 
 export default function Slider() {
+  const router = useRouter();
+
   const settings = {
     dots: true,
     arrows: false,
@@ -50,6 +58,10 @@ export default function Slider() {
     slidesToScroll: 1,
     adaptiveHeight: true,
     pauseOnHover: false,
+  };
+
+  const handleEnquiryClick = (category: string) => {
+    router.push(`/catagoryListing?category=${category}`);
   };
 
   return (
@@ -69,33 +81,35 @@ export default function Slider() {
                   <div className="col-lg-12 align-self-center">
                     <div className="slide-item-info">
                       <div className="slide-item-info-inner ltn__slide-animation">
+                        {/* Icon based on category */}
                         <h6 className="slide-sub-title white-color--- animated">
-                          <span>
-                            <i className="fas fa-home"></i>
-                          </span>{" "}
-                          {slide.subtitle}
+                          <span>{slide.icon}</span> {slide.subtitle}
                         </h6>
+
                         <h1
                           className="slide-title animated"
                           dangerouslySetInnerHTML={{ __html: slide.title }}
                         ></h1>
+
                         <div className="slide-brief animated">
                           <p>{slide.description}</p>
                         </div>
+
                         <div className="btn-wrapper animated">
-                          <a
-                            href={slide.link}
+                          <button
+                            onClick={() => handleEnquiryClick(slide.category)}
                             className="theme-btn-1 btn btn-effect-1"
                           >
                             Make An Enquiry
-                          </a>
+                          </button>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
-              {/* Next.js Image with overlay */}
+
+              {/* Background Image with overlay */}
               <div className="slider-background">
                 <Image
                   src={slide.image}

@@ -2,29 +2,42 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function ContactPage() {
   return (
-    <div className="contact-page bg-light">
+    <div className="contact-page bg-light" id="contact">
       {/* ===== HEADER TITLE AREA ===== */}
+
       <section
-        className="contact-hero d-flex align-items-center justify-content-center text-center text-white"
+        className="call-to-action-area text-center text-white py-3 mb-5"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/img/bg/14.jpg')",
+            "linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/img/bg/13.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-          height: "60vh",
-          position: "relative",
         }}
       >
-        <div className="container position-relative">
-          <h1 className="display-4 fw-bold contact-title mb-4">Get In Touch</h1>
-          <p className="lead text-dark opacity-90">
-            We're here to help and answer any questions you might have. Let's
-            start a conversation.
+        <div className="container mb-5">
+          <h1 className="display-4 fw-bold contact-title mb-4 text-danger">Get In Touch</h1>
+          <h2 className="fw-bold mb-3 text-light">
+            We’re Always Ready to Help
+          </h2>
+          <p className="lead mb-4 text-light">
+            Whether you have questions, listings, or deals — our experts are
+            available <strong>24/7</strong> to guide you.
           </p>
+          <Link href={"page/faq"}>
+          
+          <button className="btn btn-light">
+            Visit FAQ
+       
+
+          </button>
+          </Link>
+
+
+       
         </div>
       </section>
 

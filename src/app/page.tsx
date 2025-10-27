@@ -769,8 +769,11 @@ export default function Home() {
   return (
     <div>
       <Slider />
+    
       <AboutUs />
       <MainFeatures />
+      <section id="prodcut">
+
       <div className="wrapper">
         {/* PRODUCT DETAILS AREA START */}
         <div className="ltn__product-area ltn__product-gutter">
@@ -1273,8 +1276,12 @@ export default function Home() {
           }
         `}</style>
       </div>
+      </section>
+
+      
       <MainServices />
       <CoreFeatures />
+  
       <ContactPage/>
     </div>
   );

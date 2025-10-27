@@ -137,7 +137,7 @@ export default function CarListingsPage() {
         <div className="body-wrapper">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image p-0 mb-5"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -269,12 +269,7 @@ export default function CarListingsPage() {
                                               <th scope="col">
                                                 Property Details
                                               </th>
-                                              <th
-                                                scope="col"
-                                                className="d-none d-md-table-cell"
-                                              >
-                                                Category
-                                              </th>
+                                             
                                               <th scope="col">Price</th>
                                               <th scope="col">Status</th>
                                               <th
@@ -287,7 +282,7 @@ export default function CarListingsPage() {
                                               <th scope="col">Delete</th>
                                             </tr>
                                           </thead>
-                                          <tbody>
+                                          <tbody className="tabl table-striped w-100">
                                             {data!.data.map(
                                               (listing: CarListing) => (
                                                 <tr key={listing.id}>
@@ -319,15 +314,7 @@ export default function CarListingsPage() {
                                                       </small>
                                                     </div>
                                                   </td>
-                                                  <td className="d-none d-md-table-cell">
-                                                    <span
-                                                      className={`badge ${getCategoryBadgeColor(
-                                                        listing.category
-                                                      )}`}
-                                                    >
-                                                      {listing.category}
-                                                    </span>
-                                                  </td>
+                                                  
                                                   <td>
                                                     {formatPrice(
                                                       listing.price,

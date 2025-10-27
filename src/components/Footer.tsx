@@ -11,11 +11,21 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import Copyright from "./pages/Copyright";
+import { useRouter } from "next/navigation";
 
 export default function CallToActionAndFooter() {
+    const router = useRouter();
+  const handleEnquiryClick = (category: string) => {
+    router.push(`/catagoryListing?category=${category}`);
+  };
+  const catagoryLists = [
+    { catagory: "HOUSE",name:"Houses" },
+    { catagory: "LAND" ,name:"Lands"},
+    { catagory: "CAR" ,name:"Cars"},
+    { catagory: "MACHINE",name:"Machines" },
+  ];
   return (
     <>
-    
       <div
         className="ltn__call-to-action-area call-to-action-6 before-bg-bottom"
         data-bs-bg="img/1.jpg"
@@ -26,7 +36,7 @@ export default function CallToActionAndFooter() {
               <div className="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center">
                 <div className="coll-to-info text-color-white">
                   <h1>Ready to buy or sell with confidence?</h1>
-                  <small style={{fontSize:"15px"}}>
+                  <small style={{ fontSize: "15px" }}>
                     Discover trusted listings for cars, houses, land, and heavy
                     machineries across Angola.
                   </small>
@@ -152,26 +162,20 @@ export default function CallToActionAndFooter() {
                   <h4 className="footer-title">Company</h4>
                   <div className="footer-menu">
                     <ul>
+                      {catagoryLists.map((list) => (
+                          <li>
+                        <Link href={`/catagoryListing?category=${list.catagory}`}>
+                            {list.name}
+                        </Link>
+                          </li>
+                      ))}
                       <li>
-                        <Link href="/about">About Us</Link>
-                      </li>
-                      <li>
-                        <Link href="/blog">Blog</Link>
-                      </li>
-                      <li>
-                        <Link href="/listings">All Listings</Link>
-                      </li>
-                      <li>
-                        <Link href="/contact">Contact</Link>
-                      </li>
-                      <li>
-                        <Link href="/faq">FAQ</Link>
+                        <Link href="page/faq">FAQ</Link>
                       </li>
                     </ul>
                   </div>
                 </div>
               </div>
-
 
               {/* Customer Care */}
               <div className="col-xl-3 col-md-3 col-sm-6 col-12">
@@ -180,19 +184,19 @@ export default function CallToActionAndFooter() {
                   <div className="footer-menu">
                     <ul>
                       <li>
-                        <Link href="/login">Login</Link>
+                        <Link href="auth/login">Login</Link>
                       </li>
                       <li>
-                        <Link href="/account">My Account</Link>
+                        <Link href="auth/register">My Account</Link>
                       </li>
                       <li>
-                        <Link href="/wishlist">Wish List</Link>
+                        <Link href="page/serviceDetails">Service</Link>
                       </li>
                       <li>
                         <Link href="/support">Help & Support</Link>
                       </li>
                       <li>
-                        <Link href="/contact">Contact Us</Link>
+                        <Link href="page/contact">Contact Us</Link>
                       </li>
                     </ul>
                   </div>
@@ -223,7 +227,7 @@ export default function CallToActionAndFooter() {
                       <Link href="/privacy">Privacy Policy</Link>
                     </li>
                     <li>
-                      <Link href="/contact">Contact</Link>
+                      <Link href="page/contact">Contact</Link>
                     </li>
                   </ul>
                 </div>

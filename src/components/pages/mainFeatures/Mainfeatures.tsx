@@ -12,6 +12,7 @@ export default function MainFeatures() {
   ];
 
   return (
+    
     <div className="ltn__category-area ltn__product-gutter section-bg-1--- pt-115 pb-90 ">
       <div className="container">
         <div className="row">

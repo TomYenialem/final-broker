@@ -71,7 +71,7 @@ export default function ResetPasswordPage() {
     <>
       {/* BREADCRUMB AREA START */}
       <div
-        className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+        className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image details"
         data-bs-bg="img/bg/14.jpg"
       >
         <div className="container">
@@ -220,26 +220,7 @@ export default function ResetPasswordPage() {
       </div>
       {/* RESET PASSWORD AREA END */}
 
-      {/* CALL TO ACTION START */}
-      <div className="ltn__call-to-action-area call-to-action-6 before-bg-bottom">
-        <div className="container">
-          <div className="row">
-            <div className="col-lg-12">
-              <div className="call-to-action-inner call-to-action-inner-6 ltn__secondary-bg position-relative text-center---">
-                <div className="coll-to-info text-color-white">
-                  <h1>Looking for a dream home?</h1>
-                  <p>We can help you realize your dream of a new home</p>
-                </div>
-                <div className="btn-wrapper">
-                  <Link className="btn btn-effect-3 btn-white" href="/contact">
-                    Explore Properties <i className="icon-next"></i>
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+    
       {/* CALL TO ACTION END */}
     </>
   );

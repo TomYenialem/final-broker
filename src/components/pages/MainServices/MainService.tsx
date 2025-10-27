@@ -15,6 +15,8 @@ import {
 export default function Service() {
   return (
     <>
+    <section id="service">
+
       {/* ABOUT US AREA START */}
       <div className="ltn__about-us-area pb-115 ">
         <div className="container">
@@ -66,7 +68,7 @@ export default function Service() {
 
                 <div className="btn-wrapper animated">
                   <Link
-                    href="/about"
+                    href="/page/serviceDetails"
                     className="theme-btn-1 btn btn-effect-1 text-uppercase"
                   >
                     Learn More
@@ -218,6 +220,7 @@ export default function Service() {
         </div>
       </div>
       {/* SERVICE AREA END */}
+    </section>
     </>
   );
 }

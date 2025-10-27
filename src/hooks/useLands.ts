@@ -14,10 +14,31 @@ export const useAddLand = () => {
     mutationFn: async ({ commonFormData, landFormData }: LandPayload) => {
       const formData = new FormData();
 
-      // Append all common fields
-      Object.entries(commonFormData).forEach(([key, value]) => {
-        formData.append(key, value as string);
-      });
+      // Append root-level fields from common data (skip imageFiles array)
+      formData.append("title", commonFormData.title);
+      formData.append("description", commonFormData.description);
+      formData.append("price", String(commonFormData.price));
+      formData.append("currency", commonFormData.currency);
+
+      if (commonFormData.province) {
+        formData.append("province", commonFormData.province);
+      }
+      if (commonFormData.municipality) {
+        formData.append("municipality", commonFormData.municipality);
+      }
+      if (commonFormData.neighborhood) {
+        formData.append("neighborhood", commonFormData.neighborhood);
+      }
+      if (commonFormData.videoUrl) {
+        formData.append("videoUrl", commonFormData.videoUrl);
+      }
+
+      // Append files with key 'files' (backend expects this key)
+      if (commonFormData.imageFiles && commonFormData.imageFiles.length > 0) {
+        commonFormData.imageFiles.forEach((file) => {
+          formData.append("files", file);
+        });
+      }
 
       // Convert land details to JSON
       formData.append("landDetails", JSON.stringify(landFormData));

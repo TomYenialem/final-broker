@@ -71,7 +71,7 @@ export default function DashboardLayout({
         </div>
 
         {/* Page Content */}
-        <div className="dashboard-content p-4">{children}</div>
+        <div className="dashboard-content p-0">{children}</div>
       </div>
 
       <style jsx global>{`

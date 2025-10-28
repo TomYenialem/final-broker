@@ -684,6 +684,11 @@ ul li {
     min-height: auto;
   }
 }
+.listingsss{
+  background-color: #1a1f2b !important;
+  color:white !important
+}
+
 
 .faq{
   box-shadow: 0px 0px 0px rgba(0,0,0,.5) !important;

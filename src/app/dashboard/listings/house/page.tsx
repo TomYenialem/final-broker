@@ -103,10 +103,10 @@ export default function HouseListingsPage() {
 
   const getCategoryBadgeColor = (category: string) => {
     const colors: Record<string, string> = {
-      CAR: "badge-primary",
-      HOUSE: "badge-success",
+      CAR: "badge-warning",
+      HOUSE: "badge-warning",
       LAND: "badge-warning",
-      MACHINE: "badge-info",
+      MACHINE: "badge-warning",
     };
     return colors[category] || "badge-secondary";
   };
@@ -132,10 +132,10 @@ export default function HouseListingsPage() {
           />
         </Head>
 
-        <div className="body-wrapper">
+        <div className="body-wrapper ">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image mb-5 p-0"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -167,7 +167,7 @@ export default function HouseListingsPage() {
           {/* BREADCRUMB AREA END */}
 
           {/* DASHBOARD AREA START */}
-          <div className="liton__wishlist-area pb-70">
+          <div className="liton__wishlist-area pb-70  ">
             <div className="container">
               <div className="row">
                 <div className="col-lg-12">
@@ -259,9 +259,15 @@ export default function HouseListingsPage() {
                                     </div>
                                   ) : data?.data?.length > 0 ? (
                                     <>
-                                      <div className="ltn__my-properties-table table-responsive">
-                                        <table className="table table-striped table-hover table-sm align-middle">
-                                          <thead className="table-dark">
+                                      <div className="ltn__my-properties-table table-responsive bg-light">
+                                        <table className="table  table-hover align-middle shadow-sm rounded overflow-hidden listingsss"
+                                        >
+                                          <thead
+                                            className="text-white"
+                                            style={{
+                                              backgroundColor: "#000", // black header
+                                            }}
+                                          >
                                             <tr>
                                               <th scope="col">Image</th>
                                               <th scope="col">
@@ -285,10 +291,22 @@ export default function HouseListingsPage() {
                                               <th scope="col">Delete</th>
                                             </tr>
                                           </thead>
+
                                           <tbody>
                                             {data!.data.map(
-                                              (listing: HouseListing) => (
-                                                <tr key={listing.id}>
+                                              (
+                                                listing: HouseListing,
+                                                index: number
+                                              ) => (
+                                                <tr
+                                                  key={listing.id}
+                                                  style={{
+                                                    backgroundColor:
+                                                      index % 2 === 0
+                                                        ? "#fff"
+                                                        : "#f8f9fa", // alternating white and gray
+                                                  }}
+                                                >
                                                   <td className="ltn__my-properties-img">
                                                     <img
                                                       src={getImageUrl(
@@ -304,19 +322,21 @@ export default function HouseListingsPage() {
                                                       }}
                                                     />
                                                   </td>
+
                                                   <td>
                                                     <div className="ltn__my-properties-info">
-                                                      <h6 className="mb-10">
+                                                      <h6 className="mb-1 fw-semibold">
                                                         {listing.title}
                                                       </h6>
-                                                      <small>
-                                                        <i className="icon-placeholder loc"></i>{" "}
+                                                      <small className="text-muted">
+                                                        <i className="icon-placeholder loc me-1"></i>
                                                         {listing.province}
                                                         {listing.municipality &&
                                                           `, ${listing.municipality}`}
                                                       </small>
                                                     </div>
                                                   </td>
+
                                                   <td className="d-none d-md-table-cell">
                                                     <span
                                                       className={`badge ${getCategoryBadgeColor(
@@ -326,12 +346,14 @@ export default function HouseListingsPage() {
                                                       {listing.category}
                                                     </span>
                                                   </td>
-                                                  <td>
+
+                                                  <td className="fw-medium">
                                                     {formatPrice(
                                                       listing.price,
                                                       listing.currency
                                                     )}
                                                   </td>
+
                                                   <td>
                                                     <span
                                                       className={`badge ${getStatusBadgeColor(
@@ -341,11 +363,13 @@ export default function HouseListingsPage() {
                                                       {listing.status}
                                                     </span>
                                                   </td>
-                                                  <td className="d-none d-lg-table-cell">
+
+                                                  <td className="d-none d-lg-table-cell text-muted">
                                                     {formatDate(
                                                       listing.createdAt
                                                     )}
                                                   </td>
+
                                                   <td>
                                                     <a
                                                       href="#"
@@ -364,6 +388,7 @@ export default function HouseListingsPage() {
                                                       />
                                                     </a>
                                                   </td>
+
                                                   <td>
                                                     <a
                                                       href="#"

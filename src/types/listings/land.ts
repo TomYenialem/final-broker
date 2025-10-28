@@ -70,32 +70,36 @@ export interface LandDetails {
   waterAccess?: UtilityAccess;
   sanitationAccess?: UtilityAccess;
   securityInfo?: string;
-  features?: string[];
+  // features: string[];
+  additionalInformation?: string;
+  customFeatures?: string[];
 }
 
 export interface LandFormData {
-  totalArea: string; 
+  totalArea: string;
   areaUnit: AreaUnit;
-  topography: Topography | "";
-  distanceFromMainRoad: string; 
+  topography: Topography | null;
+  distanceFromMainRoad: string;
   isDemarcated: boolean;
-  documentType: DocumentType | "";
-  landPurpose: LandPurpose | "";
+  documentType: DocumentType | null;
+  landPurpose: LandPurpose | null;
 
   // Agricultural
   waterSource: string;
   hasIrrigationSystem: boolean;
-  soilType: SoilType | "";
+  soilType: SoilType | null;
   soilTested: boolean;
   previousUse: string;
   agriculturalSupport: string;
   climateInfo: string;
 
   // Residential/Commercial
-  zoningType: ZoningType | "";
-  electricityAccess: UtilityAccess | "";
-  waterAccess: UtilityAccess | "";
-  sanitationAccess: UtilityAccess | "";
+  zoningType: ZoningType | null;
+  electricityAccess: UtilityAccess | null;
+  waterAccess: UtilityAccess | null;
+  sanitationAccess: UtilityAccess | null;
   securityInfo: string;
-  features: string[]
+  additionalInformation?: string;
+  customFeatures?: string[];
+  // features: string[]
 }

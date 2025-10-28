@@ -163,6 +163,10 @@ export default function AdminPage() {
         {cards.map((card, index) => (
           <div key={index} className="col-12 col-md-6 col-lg-4">
             <div className="simple-card bg-dark shadow-sm rounded p-4 h-100 d-flex flex-column justify-content-between hover-up box-admin text-white">
+              <Link
+                href={card.href}
+                className="text-light fw-semibold small mt-auto"
+              >
               <div className="d-flex align-items-center justify-content-between mb-3">
                 <div>
                   <h5 className="fw-semibold text-light mb-1">{card.title}</h5>
@@ -179,10 +183,6 @@ export default function AdminPage() {
                 </div>
                 {card.icon}
               </div>
-              <Link
-                href={card.href}
-                className="text-light fw-semibold small mt-auto"
-              >
                 See more +
               </Link>
             </div>

@@ -30,9 +30,14 @@ export const useAddCar = () => {
       if (data.commonFormData.neighborhood) {
         formData.append("neighborhood", data.commonFormData.neighborhood);
       }
-      if (data.commonFormData.videoUrl) {
-        formData.append("videoUrl", data.commonFormData.videoUrl);
-      }
+        if (
+          data.commonFormData.videoFiles &&
+          data.commonFormData.videoFiles.length > 0
+        ) {
+          data.commonFormData.videoFiles.forEach((files) => {
+            formData.append("files", files);
+          });
+        }
 
       // Append files with key 'files' (backend expects this key)
       if (data.commonFormData.imageFiles && data.commonFormData.imageFiles.length > 0) {
@@ -73,7 +78,7 @@ export const useAddCar = () => {
 
     onSuccess: (data) => {
       console.log("Car added successfully!", data);
-      toast.success("Car added successfully!")
+   
       // You might want to invalidate queries here
       // queryClient.invalidateQueries({ queryKey: ['cars'] });
     },

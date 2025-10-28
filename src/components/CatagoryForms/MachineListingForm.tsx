@@ -610,7 +610,7 @@ export default function MachineListingForm() {
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
                         {machineFormData.features
-                          ?.filter((f) => !allStandardFeatures.includes(f))
+                          ?.filter((f:any) => !allStandardFeatures.includes(f))
                           .map((feature, index) => (
                             <span
                               key={index}

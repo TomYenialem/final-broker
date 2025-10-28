@@ -9,8 +9,8 @@ export default function Land() {
   const commonFormData = useListingsStore((state) => state.commonFormData);
 
   return (
-    <ProtectedRoute>
+    
       <LandListingForm/>
-    </ProtectedRoute>
+
   );
 }

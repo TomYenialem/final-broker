@@ -103,7 +103,7 @@ export default function ListingDetailPage() {
   const allFeatures = [...(car.features || []), ...customFeaturesArray];
     if (isLoading)
     return (
-      <div className="col-12 text-center py-5">
+      <div className="col-12 text-center py-5 details">
           <div className="advanced-loading">
             <div className="loader-ring"></div>
             <div className="loading-text">
@@ -115,7 +115,7 @@ export default function ListingDetailPage() {
    
   if (error || !listing)
     return (
-      <div className="body-wrapper text-center py-5">
+      <div className="body-wrapper text-center py-5 details">
         <h2>Listing Not Found</h2>
         <p className="text-danger">
           {error?.message || "The listing you're looking for doesn't exist."}
@@ -331,11 +331,119 @@ export default function ListingDetailPage() {
                )}
 
                {/* LAND DETAILS */}
+               {/* LAND DETAILS */}
                {listing.category === "LAND" && listing.landDetails && (
                  <>
-                   <h4 className="title-2">Land Details</h4>
-                   <div className="property-detail-info-list section-bg-1 clearfix mb-60">
-                     {/* land info here */}
+                   <h4 className="title-2 mb-3">Land Details</h4>
+                   <div className="property-detail-info-list section-bg-1 clearfix mb-60 p-3 rounded shadow-sm">
+                     <div className="row">
+                       {/* Left Column */}
+                       <div className="col-md-6">
+                         <ul className="list-unstyled mb-0">
+                           {listing.landDetails.totalArea > 0 && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Total Area:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.totalArea}{" "}
+                                 {listing.landDetails.areaUnit || ""}
+                               </span>
+                             </li>
+                           )}
+                           {listing.landDetails.landPurpose && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Land Purpose:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.landPurpose}
+                               </span>
+                             </li>
+                           )}
+                           {listing.landDetails.topography && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Topography:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.topography}
+                               </span>
+                             </li>
+                           )}
+                           {listing.landDetails.previousUse && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Previous Use:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.previousUse}
+                               </span>
+                             </li>
+                           )}
+                           {listing.landDetails.documentType && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Document Type:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.documentType}
+                               </span>
+                             </li>
+                           )}
+                         </ul>
+                       </div>
+
+                       {/* Right Column */}
+                       <div className="col-md-6">
+                         <ul className="list-unstyled mb-0">
+                           {listing.landDetails.isDemarcated && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Demarcated:
+                               </span>
+                               <span className="text-dark">Yes</span>
+                             </li>
+                           )}
+                           {listing.landDetails.hasIrrigationSystem && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Irrigation System:
+                               </span>
+                               <span className="text-dark">Yes</span>
+                             </li>
+                           )}
+                           {listing.landDetails.soilTested && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Soil Tested:
+                               </span>
+                               <span className="text-dark">Yes</span>
+                             </li>
+                           )}
+                           {listing.landDetails.distanceFromMainRoad > 0 && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Distance from Main Road:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.distanceFromMainRoad} m
+                               </span>
+                             </li>
+                           )}
+                           {listing.landDetails.soilType && (
+                             <li className="d-flex justify-content-between mb-2">
+                               <span className="fw-semibold text-secondary">
+                                 Soil Type:
+                               </span>
+                               <span className="text-dark">
+                                 {listing.landDetails.soilType}
+                               </span>
+                             </li>
+                           )}
+                         </ul>
+                       </div>
+                     </div>
                    </div>
                  </>
                )}
@@ -343,9 +451,98 @@ export default function ListingDetailPage() {
                {/* MACHINE DETAILS */}
                {listing.category === "MACHINE" && listing.machineDetails && (
                  <>
-                   <h4 className="title-2">Machine Details</h4>
-                   <div className="property-detail-info-list section-bg-1 clearfix mb-60">
-                     {/* machine info here */}
+                   <h4 className="title-2 mb-3">Machine Details</h4>
+                   <div className="property-detail-info-list section-bg-1 p-3 rounded mb-60">
+                     <div className="row">
+                       {/* Left Column */}
+                       <div className="col-12 col-md-6 mb-3 mb-md-0">
+                         {listing.machineDetails.machineType && (
+                           <p>
+                             <strong>Machine Type:</strong>{" "}
+                             {listing.machineDetails.machineType}
+                           </p>
+                         )}
+                         {listing.machineDetails.modelNumber && (
+                           <p>
+                             <strong>Model Number:</strong>{" "}
+                             {listing.machineDetails.modelNumber}
+                           </p>
+                         )}
+                         {listing.machineDetails.condition && (
+                           <p>
+                             <strong>Condition:</strong>{" "}
+                             {listing.machineDetails.condition}
+                           </p>
+                         )}
+                         {listing.machineDetails.manufactureYear && (
+                           <p>
+                             <strong>Manufacture Year:</strong>{" "}
+                             {listing.machineDetails.manufactureYear}
+                           </p>
+                         )}
+                         {listing.machineDetails.hoursOfUse && (
+                           <p>
+                             <strong>Hours of Use:</strong>{" "}
+                             {listing.machineDetails.hoursOfUse} hrs
+                           </p>
+                         )}
+                         {listing.machineDetails.workingCapacity && (
+                           <p>
+                             <strong>Working Capacity:</strong>{" "}
+                             {listing.machineDetails.workingCapacity}
+                           </p>
+                         )}
+                       </div>
+
+                       {/* Right Column */}
+                       <div className="col-12 col-md-6">
+                         {listing.machineDetails.specifications && (
+                           <p>
+                             <strong>Specifications:</strong>{" "}
+                             {listing.machineDetails.specifications}
+                           </p>
+                         )}
+                         {listing.machineDetails.serviceHistory !==
+                           undefined && (
+                           <p>
+                             <strong>Service History:</strong>{" "}
+                             {listing.machineDetails.serviceHistory
+                               ? "Yes"
+                               : "No"}
+                           </p>
+                         )}
+                         {listing.machineDetails.reasonForSale && (
+                           <p>
+                             <strong>Reason for Sale:</strong>{" "}
+                             {listing.machineDetails.reasonForSale}
+                           </p>
+                         )}
+                         {listing.machineDetails.sparePartsAvailability && (
+                           <p>
+                             <strong>Spare Parts Availability:</strong>{" "}
+                             {listing.machineDetails.sparePartsAvailability}
+                           </p>
+                         )}
+                         {listing.machineDetails.currentLocation && (
+                           <p>
+                             <strong>Current Location:</strong>{" "}
+                             {listing.machineDetails.currentLocation}
+                           </p>
+                         )}
+                         {listing.machineDetails.additionalInformation && (
+                           <p>
+                             <strong>Additional Information:</strong>{" "}
+                             {listing.machineDetails.additionalInformation}
+                           </p>
+                         )}
+                         {listing.machineDetails.customFeatures?.length > 0 && (
+                           <p>
+                             <strong>Custom Features:</strong>{" "}
+                             {listing.machineDetails.customFeatures.join(", ")}
+                           </p>
+                         )}
+                       </div>
+                     </div>
                    </div>
                  </>
                )}
@@ -471,6 +668,52 @@ export default function ListingDetailPage() {
                    )}
                  </div>
                </div>
+               {/* MACHINE FEATURES */}
+               {(listing?.machineDetails?.features?.length > 0 ||
+                 listing?.machineDetails?.customFeatures?.length > 0) && (
+                 <>
+                   <h4 className="title-2 mb-10">Features</h4>
+                   <div className="property-details-amenities mb-60">
+                     <div className="row">
+                       <div className="col-12 mb-3">
+                         <div className="row">
+                           {/* Predefined Features */}
+                           {listing.machineDetails.features?.map(
+                             (feature, idx) => (
+                               <div
+                                 className="col-lg-4 col-md-6 mb-2"
+                                 key={`feature-${idx}`}
+                               >
+                                 <label className="checkbox-item">
+                                   {feature}
+                                   <input type="checkbox" checked readOnly />
+                                   <span className="checkmark"></span>
+                                 </label>
+                               </div>
+                             )
+                           )}
+
+                           {/* Custom Features */}
+                           {listing.machineDetails.customFeatures?.map(
+                             (feature, idx) => (
+                               <div
+                                 className="col-lg-4 col-md-6 mb-2"
+                                 key={`custom-feature-${idx}`}
+                               >
+                                 <label className="checkbox-item">
+                                   {feature}
+                                   <input type="checkbox" checked readOnly />
+                                   <span className="checkmark"></span>
+                                 </label>
+                               </div>
+                             )
+                           )}
+                         </div>
+                       </div>
+                     </div>
+                   </div>
+                 </>
+               )}
 
                {/* CAR FEATURES */}
                {listing?.category === "CAR" && listing.carDetails && (
@@ -511,6 +754,60 @@ export default function ListingDetailPage() {
                          </div>
                        )}
                      </div>
+                   </div>
+                 </>
+               )}
+               {/* LAND FEATURES */}
+               {(listing?.landDetails?.customFeatures?.length > 0 ||
+                 listing?.landDetails?.agriculturalSupport?.length > 0) && (
+                 <>
+                   <h4 className="title-2 mb-10">Features</h4>
+                   <div className="property-details-amenities mb-60">
+                     <div className="row">
+                       <div className="col-12 mb-3">
+                         <div className="row">
+                           {/* Agricultural Support */}
+                           {listing.landDetails.agriculturalSupport?.map(
+                             (feature, idx) => (
+                               <div
+                                 className="col-lg-4 col-md-6 mb-2"
+                                 key={`agri-${idx}`}
+                               >
+                                 <label className="checkbox-item">
+                                   {feature}
+                                   <input type="checkbox" checked readOnly />
+                                   <span className="checkmark"></span>
+                                 </label>
+                               </div>
+                             )
+                           )}
+
+                           {/* Custom Features */}
+                           {listing.landDetails.customFeatures?.map(
+                             (feature, idx) => (
+                               <div
+                                 className="col-lg-4 col-md-6 mb-2"
+                                 key={`custom-${idx}`}
+                               >
+                                 <label className="checkbox-item">
+                                   {feature}
+                                   <input type="checkbox" checked readOnly />
+                                   <span className="checkmark"></span>
+                                 </label>
+                               </div>
+                             )
+                           )}
+                         </div>
+                       </div>
+                     </div>
+
+                     {/* Additional Information */}
+                     {listing.landDetails.additionalInformation && (
+                       <div className="col-12 mt-3">
+                         <h5 className="mb-2">Additional Information</h5>
+                         <p>{listing.landDetails.additionalInformation}</p>
+                       </div>
+                     )}
                    </div>
                  </>
                )}

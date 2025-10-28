@@ -53,6 +53,7 @@ interface ListingsState {
 }
 
 export const useListingsStore = create<ListingsState>((set) => ({
+  // ---------------- COMMON ----------------
   commonFormData: {
     title: "",
     description: "",
@@ -68,6 +69,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     imageFiles: [],
     category: ListingCategory.CAR,
   },
+
+  // ---------------- CAR ----------------
   carFormData: {
     make: "",
     model: "",
@@ -86,6 +89,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     reasonForSelling: "",
     features: [],
   },
+
+  // ---------------- HOUSE ----------------
   houseFormData: {
     houseType: HouseType.APARTMENT,
     plotSize: "",
@@ -93,7 +98,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
     bedrooms: "",
     bathrooms: "",
     constructionQuality: ConstructionQuality.GOOD_CONDITION,
-    waterSource: "",
+    waterSource:  "",
     hasWaterTank: false,
     hasGenerator: false,
     hasInverter: false,
@@ -107,28 +112,33 @@ export const useListingsStore = create<ListingsState>((set) => ({
     reasonForSelling: "",
     features: [],
   },
+
+  // ---------------- LAND ----------------
   landFormData: {
     totalArea: "",
     areaUnit: AreaUnit.SQUARE_METERS,
-    topography: "",
+    topography: null as Topography | null,
     distanceFromMainRoad: "",
     isDemarcated: false,
-    documentType: "",
-    landPurpose: "",
+    documentType: null as DocumentType | null,
+    landPurpose: null as LandPurpose | null,
     waterSource: "",
     hasIrrigationSystem: false,
-    soilType: "",
+    soilType: null as SoilType | null,
     soilTested: false,
     previousUse: "",
     agriculturalSupport: "",
     climateInfo: "",
-    zoningType: "",
-    electricityAccess: "",
-    waterAccess: "",
-    sanitationAccess: "",
+    zoningType: null as ZoningType | null,
+    electricityAccess: null as UtilityAccess | null,
+    waterAccess: null as UtilityAccess | null,
+    sanitationAccess: null as UtilityAccess | null,
     securityInfo: "",
-    features: [],
+     additionalInformation: "",
+  customFeatures: [] ,
   },
+
+  // ---------------- MACHINE ----------------
   machineFormData: {
     machineType: "",
     modelNumber: "",
@@ -139,13 +149,16 @@ export const useListingsStore = create<ListingsState>((set) => ({
     specifications: "",
     serviceHistory: false,
     reasonForSale: "",
-    sparePartsAvailability: "",
+    sparePartsAvailability: null as SparePartsAvailability | null,
     currentLocation: "",
+      additionalInformation: "",
+  customFeatures: [] ,
+    // features: [],
   },
+
+  // ---------------- SETTERS ----------------
   setCommonFormData: (data) =>
-    set((state) => ({
-      commonFormData: { ...state.commonFormData, ...data },
-    })),
+    set((state) => ({ commonFormData: { ...state.commonFormData, ...data } })),
   setCarFormData: (data) =>
     set((state) => ({ carFormData: { ...state.carFormData, ...data } })),
   setHouseFormData: (data) =>
@@ -156,6 +169,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     set((state) => ({
       machineFormData: { ...state.machineFormData, ...data },
     })),
+
+  // ---------------- RESET ----------------
   reset: () =>
     set({
       commonFormData: {
@@ -215,24 +230,25 @@ export const useListingsStore = create<ListingsState>((set) => ({
       landFormData: {
         totalArea: "",
         areaUnit: AreaUnit.SQUARE_METERS,
-        topography: "",
+        topography: null,
         distanceFromMainRoad: "",
         isDemarcated: false,
-        documentType: "",
-        landPurpose: "",
+        documentType: null,
+        landPurpose: null,
         waterSource: "",
         hasIrrigationSystem: false,
-        soilType: "",
+        soilType: null,
         soilTested: false,
         previousUse: "",
         agriculturalSupport: "",
         climateInfo: "",
-        zoningType: "",
-        electricityAccess: "",
-        waterAccess: "",
-        sanitationAccess: "",
+        zoningType: null,
+        electricityAccess: null,
+        waterAccess: null,
+        sanitationAccess: null,
         securityInfo: "",
-        features: [],
+        additionalInformation: "",
+  customFeatures: []
       },
       machineFormData: {
         machineType: "",
@@ -244,8 +260,11 @@ export const useListingsStore = create<ListingsState>((set) => ({
         specifications: "",
         serviceHistory: false,
         reasonForSale: "",
-        sparePartsAvailability: "",
+        sparePartsAvailability: null,
         currentLocation: "",
+          additionalInformation: "",
+  customFeatures: [],
+        // features: [],
       },
     }),
 }));

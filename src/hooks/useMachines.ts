@@ -2,52 +2,88 @@ import { useMutation } from "@tanstack/react-query";
 import authApiClient from "@/lib/authApiClient";
 import toast from "react-hot-toast";
 import { CommonListingFormData } from "@/types/listings/common";
-import { MachineFormData } from "@/types/listings/machine";
+import {
+  MachineFormData,
+  MachineCondition,
+  SparePartsAvailability,
+} from "@/types/listings/machine";
 
 interface MachinePayload {
   commonFormData: CommonListingFormData;
   machineFormData: MachineFormData;
+  files?: File[];
 }
 
-/**
- * useAddMachine - React hook to add a new machine listing.
- * Uses multipart/form-data to support file uploads and nested data.
- */
 export const useAddMachine = () => {
-  return useMutation({
-    mutationFn: async ({ commonFormData, machineFormData }: MachinePayload) => {
+  const mutation = useMutation({
+    mutationFn: async ({
+      commonFormData,
+      machineFormData,
+      files,
+    }: MachinePayload) => {
       const formData = new FormData();
 
-      // ✅ Append root-level fields from common data (skip imageFiles array)
-      formData.append("title", commonFormData.title);
-      formData.append("description", commonFormData.description);
-      formData.append("price", String(commonFormData.price));
-      formData.append("currency", commonFormData.currency);
+      // Append common fields
+      formData.append("title", commonFormData.title || "");
+      formData.append("description", commonFormData.description || "");
+      formData.append("price", String(commonFormData.price ?? 0));
+      formData.append("currency", commonFormData.currency || "ETB");
+      formData.append("province", commonFormData.province || "");
+      formData.append("municipality", commonFormData.municipality || "");
+      formData.append("neighborhood", commonFormData.neighborhood || "");
 
-      if (commonFormData.province) {
-        formData.append("province", commonFormData.province);
-      }
-      if (commonFormData.municipality) {
-        formData.append("municipality", commonFormData.municipality);
-      }
-      if (commonFormData.neighborhood) {
-        formData.append("neighborhood", commonFormData.neighborhood);
-      }
-      if (commonFormData.videoUrl) {
-        formData.append("videoUrl", commonFormData.videoUrl);
+      // Append images
+      if (commonFormData.imageFiles?.length) {
+        commonFormData.imageFiles.forEach((file) =>
+          formData.append("files", file)
+        );
       }
 
-      // ✅ Append files with key 'files' (backend expects this key)
-      if (commonFormData.imageFiles && commonFormData.imageFiles.length > 0) {
-        commonFormData.imageFiles.forEach((file) => {
-          formData.append("files", file);
-        });
+      // Append videos
+      if (commonFormData.videoFiles?.length) {
+        commonFormData.videoFiles.forEach((file) =>
+          formData.append("files", file)
+        );
       }
 
-      // ✅ Append machine details as JSON string
-      formData.append("machineDetails", JSON.stringify(machineFormData));
+      // Build machineDetails
+      const machineDetails = {
+        machineType: machineFormData.machineType || "",
+        condition: machineFormData.condition || MachineCondition.USED,
+        serviceHistory: Boolean(machineFormData.serviceHistory),
+        // features: machineFormData.features || [],
+        ...(machineFormData.modelNumber
+          ? { modelNumber: machineFormData.modelNumber }
+          : {}),
+        ...(machineFormData.manufactureYear != null
+          ? { manufactureYear: Number(machineFormData.manufactureYear) }
+          : {}),
+        ...(machineFormData.hoursOfUse != null
+          ? { hoursOfUse: Number(machineFormData.hoursOfUse) }
+          : {}),
+        ...(machineFormData.workingCapacity
+          ? { workingCapacity: machineFormData.workingCapacity }
+          : {}),
+        ...(machineFormData.specifications
+          ? { specifications: machineFormData.specifications }
+          : {}),
+        ...(machineFormData.reasonForSale
+          ? { reasonForSale: machineFormData.reasonForSale }
+          : {}),
+        ...(machineFormData.sparePartsAvailability
+          ? { sparePartsAvailability: machineFormData.sparePartsAvailability }
+          : {}),
+        ...(machineFormData.currentLocation
+          ? { currentLocation: machineFormData.currentLocation }
+          : {}),
+        additionalInformation: machineFormData.additionalInformation || null,
+        customFeatures: machineFormData.customFeatures?.length
+          ? machineFormData.customFeatures
+          : [],
+      };
 
-      // ✅ Make POST request to backend
+      formData.append("machineDetails", JSON.stringify(machineDetails));
+
       const response = await authApiClient.post("/machine-listings", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
@@ -55,16 +91,19 @@ export const useAddMachine = () => {
       return response.data;
     },
 
-    // ✅ Success handler
-    onSuccess: () => {
-      toast.success("✅ Machine listing added successfully!");
+    onSuccess: (data) => {
+      console.log("Machine added successfully:", data);
+    
     },
 
-    // ❌ Error handler
     onError: (error: any) => {
-      console.error("❌ Error adding machine:", error);
-      toast.error("Failed to add machine listing");
-      console.log(error);
+      console.error("Error adding machine:", error);
+    
     },
   });
+
+  return {
+    ...mutation,
+    isLoading: mutation.isPending,
+  };
 };

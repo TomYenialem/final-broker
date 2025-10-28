@@ -113,7 +113,7 @@ export const useAddHouse = () => {
     onError: (error: any) => {
       console.error("Error adding house:", error);
       console.log(error)
-      toast.error("Failed to add house. Please try again.");
+  
     },
   });
 

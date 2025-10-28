@@ -26,18 +26,26 @@ export interface MachineDetails {
   reasonForSale?: string;
   sparePartsAvailability?: SparePartsAvailability;
   currentLocation?: string;
+  // Prisma-added fields
+  additionalInformation?: string;
+  customFeatures?: string[];
+  // features?: string[];
 }
 
 export interface MachineFormData {
   machineType: string;
   modelNumber: string;
-  condition: MachineCondition;
+  condition: MachineCondition | null;
   manufactureYear: string; // string for form input
   hoursOfUse: string; // string for form input
   workingCapacity: string;
   specifications: string;
   serviceHistory: boolean;
   reasonForSale: string;
-  sparePartsAvailability: SparePartsAvailability | "";
+  sparePartsAvailability: SparePartsAvailability | null;
   currentLocation: string;
+  // Prisma-added fields
+  additionalInformation?: string;
+  customFeatures?: string[];
+  // features?: string[];
 }

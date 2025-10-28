@@ -11,51 +11,91 @@ interface LandPayload {
 
 export const useAddLand = () => {
   const mutation = useMutation({
-    mutationFn: async ({ commonFormData, landFormData }: LandPayload) => {
+    mutationFn: async (data: LandPayload): Promise<any> => {
       const formData = new FormData();
 
-      // Append root-level fields from common data (skip imageFiles array)
-      formData.append("title", commonFormData.title);
-      formData.append("description", commonFormData.description);
-      formData.append("price", String(commonFormData.price));
-      formData.append("currency", commonFormData.currency);
+      // Append shared/common listing fields
+      formData.append("title", data.commonFormData.title || "");
+      formData.append("description", data.commonFormData.description || "");
+      formData.append("price", String(data.commonFormData.price || 0));
+      formData.append("currency", data.commonFormData.currency || "ETB");
 
-      if (commonFormData.province) {
-        formData.append("province", commonFormData.province);
-      }
-      if (commonFormData.municipality) {
-        formData.append("municipality", commonFormData.municipality);
-      }
-      if (commonFormData.neighborhood) {
-        formData.append("neighborhood", commonFormData.neighborhood);
-      }
-      if (commonFormData.videoUrl) {
-        formData.append("videoUrl", commonFormData.videoUrl);
-      }
+      if (data.commonFormData.province)
+        formData.append("province", data.commonFormData.province);
+      if (data.commonFormData.municipality)
+        formData.append("municipality", data.commonFormData.municipality);
+      if (data.commonFormData.neighborhood)
+        formData.append("neighborhood", data.commonFormData.neighborhood);
 
-      // Append files with key 'files' (backend expects this key)
-      if (commonFormData.imageFiles && commonFormData.imageFiles.length > 0) {
-        commonFormData.imageFiles.forEach((file) => {
-          formData.append("files", file);
-        });
+      // Append images
+      if (data.commonFormData.imageFiles?.length) {
+        data.commonFormData.imageFiles.forEach((file) =>
+          formData.append("files", file)
+        );
       }
 
-      // Convert land details to JSON
-      formData.append("landDetails", JSON.stringify(landFormData));
+      // Append videos
+      if (data.commonFormData.videoFiles?.length) {
+        data.commonFormData.videoFiles.forEach((file) =>
+          formData.append("files", file)
+        );
+      }
 
-      const response = await authApiClient.post("/land-listings", formData, {
+      // Build landDetails object according to Prisma schema
+      const landDetails = {
+        landPurpose: data.landFormData.landPurpose || "",
+        totalArea: parseFloat(data.landFormData.totalArea || "0"),
+        areaUnit: data.landFormData.areaUnit || "SQUARE_METERS",
+        soilType: data.landFormData.soilType || null,
+        topography: data.landFormData.topography || null,
+        previousUse: data.landFormData.previousUse || null,
+        documentType: data.landFormData.documentType || null,
+        distanceFromMainRoad: parseFloat(
+          data.landFormData.distanceFromMainRoad || "0"
+        ),
+
+        hasIrrigationSystem: !!data.landFormData.hasIrrigationSystem,
+        isDemarcated: !!data.landFormData.isDemarcated,
+        soilTested: !!data.landFormData.soilTested,
+        climateInfo: data.landFormData.climateInfo || null,
+        waterSource: data.landFormData.waterSource || null,
+        agriculturalSupport: data.landFormData.agriculturalSupport || null,
+
+        // Residential/Commercial optional fields
+        zoningType: data.landFormData.zoningType || null,
+        electricityAccess: data.landFormData.electricityAccess || null,
+        waterAccess: data.landFormData.waterAccess || null,
+        sanitationAccess: data.landFormData.sanitationAccess || null,
+        securityInfo: data.landFormData.securityInfo || null,
+
+      
+        additionalInformation: data.landFormData.additionalInformation || "",
+        customFeatures: data.landFormData.customFeatures || null,
+      };
+
+      formData.append("landDetails", JSON.stringify(landDetails));
+
+      // Send to backend
+      const res = await authApiClient.post("/land-listings", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
-      return response.data;
+      return res.data;
     },
-    onSuccess: () => {
-      toast.success("✅ Land listing added successfully!");
+
+    // Success handler
+    onSuccess: (data) => {
+      console.log("✅ Land added successfully:", data);
+     
     },
+
+    // Error handler
     onError: (error: any) => {
       console.error("❌ Error adding land:", error);
-      toast.error("Failed to add land listing");
-      console.log(error);
+      const backendMessage =
+        error?.response?.data?.message ||
+        "Failed to add land. Please try again.";
+   
     },
   });
 

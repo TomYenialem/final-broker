@@ -19,8 +19,28 @@ import { useAddLand } from "@/hooks/useLands";
 import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
 
+// Standard features for land listings
+const STANDARD_LAND_FEATURES = [
+  "Road Access",
+  "Fenced Perimeter",
+  "Security Gate",
+  "Street Lighting",
+  "Drainage System",
+  "Surveyed Plot",
+  "Clear Title",
+  "No Encumbrances",
+  "Ready for Construction",
+  "Prime Location",
+  "Investment Opportunity",
+  "Development Potential",
+  "Scenic Views",
+  "Peaceful Environment",
+  "Green Surroundings",
+];
+
 export default function LandListingForm() {
   const router = useRouter();
+  const [currentFeature, setCurrentFeature] = useState("");
 
   const landFormData = useListingsStore((state) => state.landFormData);
   const setLandFormData = useListingsStore((state) => state.setLandFormData);
@@ -29,6 +49,37 @@ export default function LandListingForm() {
 
   const handleInputChange = (field: keyof LandFormData, value: any) => {
     setLandFormData({ [field]: value });
+  };
+
+  const handleStandardFeatureToggle = (feature: string) => {
+    const currentFeatures = landFormData.features || [];
+    if (currentFeatures.includes(feature)) {
+      setLandFormData({
+        features: currentFeatures.filter((f) => f !== feature),
+      });
+    } else {
+      setLandFormData({
+        features: [...currentFeatures, feature],
+      });
+    }
+  };
+
+  const handleAddFeature = () => {
+    if (
+      currentFeature.trim() &&
+      !landFormData.features?.includes(currentFeature.trim())
+    ) {
+      setLandFormData({
+        features: [...(landFormData.features || []), currentFeature.trim()],
+      });
+      setCurrentFeature("");
+    }
+  };
+
+  const handleRemoveFeature = (index: number) => {
+    const updatedFeatures =
+      landFormData.features?.filter((_, i) => i !== index) || [];
+    setLandFormData({ features: updatedFeatures });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -68,7 +119,7 @@ export default function LandListingForm() {
         />
       </Head>
 
-      <div className="body-wrapper">
+      <div className="body-wrapper mb-5 p-0">
         {/* BREADCRUMB AREA START */}
         <div
           className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
@@ -259,7 +310,7 @@ export default function LandListingForm() {
                       </div>
                     </div>
 
-                    {/* Agricultural Specific */}
+                    {/* Agricultural Specific - CONDITIONAL */}
                     {isAgricultural && (
                       <div className="ltn__apartments-tab-content-inner mt-40">
                         <h6>Agricultural Information</h6>
@@ -378,7 +429,7 @@ export default function LandListingForm() {
                       </div>
                     )}
 
-                    {/* Residential/Commercial Specific */}
+                    {/* Residential/Commercial Specific - CONDITIONAL */}
                     {isResidentialOrCommercial && (
                       <div className="ltn__apartments-tab-content-inner mt-40">
                         <h6>Utility & Zoning Information</h6>
@@ -517,6 +568,102 @@ export default function LandListingForm() {
                         </div>
                       </div>
                     )}
+                    {/* Standard Land Features - ALWAYS VISIBLE */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Standard Land Features</h6>
+                      <div className="row">
+                        {STANDARD_LAND_FEATURES.map((feature) => (
+                          <div key={feature} className="col-lg-4 col-md-6">
+                            <label className="checkbox-item">
+                              {feature}
+                              <input
+                                type="checkbox"
+                                checked={
+                                  landFormData.features?.includes(feature) ||
+                                  false
+                                }
+                                onChange={() =>
+                                  handleStandardFeatureToggle(feature)
+                                }
+                              />
+                              <span className="checkmark"></span>
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Custom Features - ALWAYS VISIBLE */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Additional Custom Features</h6>
+                      <div className="row">
+                        <div className="col-md-8">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Add custom feature (e.g., Waterfront Access, Mountain Views, etc.)"
+                              value={currentFeature}
+                              onChange={(e) =>
+                                setCurrentFeature(e.target.value)
+                              }
+                              onKeyPress={(e) => {
+                                if (e.key === "Enter") {
+                                  e.preventDefault();
+                                  handleAddFeature();
+                                }
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-4">
+                          <a
+                            href="#"
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase w-100"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleAddFeature();
+                            }}
+                          >
+                            Add Custom Feature
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 d-flex flex-wrap gap-2">
+                        {landFormData.features
+                          ?.filter((f) => !STANDARD_LAND_FEATURES.includes(f))
+                          .map((feature, i) => (
+                            <span
+                              key={i}
+                              className="badge bg-primary d-flex align-items-center"
+                              style={{
+                                background: "#4a6cf7",
+                                padding: "8px 12px",
+                                borderRadius: "4px",
+                                fontSize: "14px",
+                              }}
+                            >
+                              {feature}
+                              <button
+                                type="button"
+                                className="ms-2"
+                                style={{
+                                  background: "none",
+                                  border: "none",
+                                  color: "white",
+                                  cursor: "pointer",
+                                  fontSize: "16px",
+                                  lineHeight: "1",
+                                }}
+                                onClick={() => handleRemoveFeature(i)}
+                                aria-label="Remove"
+                              >
+                                ×
+                              </button>
+                            </span>
+                          ))}
+                      </div>
+                    </div>
 
                     {/* Actions */}
                     <div className="btn-wrapper text-center--- mt-0">

@@ -145,7 +145,7 @@ export default function AddListingPage() {
   return (
     <>
       <Head>
-        <title>Real Estate HTML Template</title>
+        <title>broker</title>
         <meta name="robots" content="noindex, follow" />
         <meta name="description" content="" />
         <meta

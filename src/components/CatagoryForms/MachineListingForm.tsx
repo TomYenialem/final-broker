@@ -14,8 +14,83 @@ import { useAddMachine } from "@/hooks/useMachines";
 import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
 
+// Standard features categorized by machine type
+const STANDARD_MACHINE_FEATURES = {
+  GENERAL: [
+    "Well Maintained",
+    "Low Hours",
+    "Service History Available",
+    "Ready to Work",
+    "No Major Repairs Needed",
+    "Original Manufacturer Parts",
+    "Operator Manual Included",
+    "Safety Features Intact",
+    "Recent Service",
+    "Warranty Available",
+    "Training Provided",
+    "Delivery Available",
+  ],
+  CONSTRUCTION: [
+    "GPS System",
+    "Air Conditioning",
+    "Heated Cabin",
+    "Backup Camera",
+    "Quick Coupler",
+    "Laser Guided",
+    "Track Type",
+    "Wheel Type",
+    "Articulated Steering",
+    "High Flow Hydraulics",
+    "Ripper Attachment",
+    "Hammer Ready",
+  ],
+  AGRICULTURAL: [
+    "4WD Capability",
+    "PTO Shaft",
+    "Three-Point Hitch",
+    "Hydraulic Outlets",
+    "Cab Suspension",
+    "Front Weights",
+    "Differential Lock",
+    "Creep Speed",
+    "Air Seeder Ready",
+    "GPS Ready",
+    "Climate Control",
+    "Front PTO",
+  ],
+  INDUSTRIAL: [
+    "Programmable Logic",
+    "Automated Operation",
+    "Digital Display",
+    "Remote Monitoring",
+    "Energy Efficient",
+    "Safety Guards",
+    "Emergency Stop",
+    "Overload Protection",
+    "Vibration Dampening",
+    "Noise Reduction",
+    "Dust Extraction",
+    "Coolant System",
+  ],
+  TRANSPORT: [
+    "Power Steering",
+    "Air Brakes",
+    "ABS System",
+    "Cruise Control",
+    "Sleeping Cabin",
+    "Refrigerator",
+    "Multiple Gears",
+    "Heavy Duty Suspension",
+    "Fog Lights",
+    "Reverse Alarm",
+    "Tachograph",
+    "Navigation System",
+  ],
+};
+
 export default function MachineListingForm() {
   const router = useRouter();
+  const [currentFeature, setCurrentFeature] = useState("");
 
   const machineFormData = useListingsStore((state) => state.machineFormData);
   const setMachineFormData = useListingsStore(
@@ -26,6 +101,37 @@ export default function MachineListingForm() {
 
   const handleInputChange = (field: keyof MachineFormData, value: any) => {
     setMachineFormData({ [field]: value });
+  };
+
+  const handleStandardFeatureToggle = (feature: string) => {
+    const currentFeatures = machineFormData.features || [];
+    if (currentFeatures.includes(feature)) {
+      setMachineFormData({
+        features: currentFeatures.filter((f) => f !== feature),
+      });
+    } else {
+      setMachineFormData({
+        features: [...currentFeatures, feature],
+      });
+    }
+  };
+
+  const handleAddFeature = () => {
+    if (
+      currentFeature.trim() &&
+      !machineFormData.features?.includes(currentFeature.trim())
+    ) {
+      setMachineFormData({
+        features: [...(machineFormData.features || []), currentFeature.trim()],
+      });
+      setCurrentFeature("");
+    }
+  };
+
+  const handleRemoveFeature = (index: number) => {
+    const updatedFeatures =
+      machineFormData.features?.filter((_, i) => i !== index) || [];
+    setMachineFormData({ features: updatedFeatures });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -48,6 +154,9 @@ export default function MachineListingForm() {
       }
     );
   };
+
+  // Get all standard features for display
+  const allStandardFeatures = Object.values(STANDARD_MACHINE_FEATURES).flat();
 
   return (
     <>
@@ -310,6 +419,247 @@ export default function MachineListingForm() {
                             handleInputChange("reasonForSale", e.target.value)
                           }
                         />
+                      </div>
+                    </div>
+                    {/* Standard Machine Features */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Standard Machine Features</h6>
+
+                      {/* General Features */}
+                      <div className="mb-4">
+                        <h6 className="text-primary mb-3">General Features</h6>
+                        <div className="row">
+                          {STANDARD_MACHINE_FEATURES.GENERAL.map((feature) => (
+                            <div key={feature} className="col-lg-4 col-md-6">
+                              <label className="checkbox-item">
+                                {feature}
+                                <input
+                                  type="checkbox"
+                                  checked={
+                                    machineFormData.features?.includes(
+                                      feature
+                                    ) || false
+                                  }
+                                  onChange={() =>
+                                    handleStandardFeatureToggle(feature)
+                                  }
+                                />
+                                <span className="checkmark"></span>
+                              </label>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Construction Equipment Features */}
+                      <div className="mb-4">
+                        <h6 className="text-primary mb-3">
+                          Construction Equipment Features
+                        </h6>
+                        <div className="row">
+                          {STANDARD_MACHINE_FEATURES.CONSTRUCTION.map(
+                            (feature) => (
+                              <div key={feature} className="col-lg-4 col-md-6">
+                                <label className="checkbox-item">
+                                  {feature}
+                                  <input
+                                    type="checkbox"
+                                    checked={
+                                      machineFormData.features?.includes(
+                                        feature
+                                      ) || false
+                                    }
+                                    onChange={() =>
+                                      handleStandardFeatureToggle(feature)
+                                    }
+                                  />
+                                  <span className="checkmark"></span>
+                                </label>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Agricultural Equipment Features */}
+                      <div className="mb-4">
+                        <h6 className="text-primary mb-3">
+                          Agricultural Equipment Features
+                        </h6>
+                        <div className="row">
+                          {STANDARD_MACHINE_FEATURES.AGRICULTURAL.map(
+                            (feature) => (
+                              <div key={feature} className="col-lg-4 col-md-6">
+                                <label className="checkbox-item">
+                                  {feature}
+                                  <input
+                                    type="checkbox"
+                                    checked={
+                                      machineFormData.features?.includes(
+                                        feature
+                                      ) || false
+                                    }
+                                    onChange={() =>
+                                      handleStandardFeatureToggle(feature)
+                                    }
+                                  />
+                                  <span className="checkmark"></span>
+                                </label>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Industrial Machine Features */}
+                      <div className="mb-4">
+                        <h6 className="text-primary mb-3">
+                          Industrial Machine Features
+                        </h6>
+                        <div className="row">
+                          {STANDARD_MACHINE_FEATURES.INDUSTRIAL.map(
+                            (feature) => (
+                              <div key={feature} className="col-lg-4 col-md-6">
+                                <label className="checkbox-item">
+                                  {feature}
+                                  <input
+                                    type="checkbox"
+                                    checked={
+                                      machineFormData.features?.includes(
+                                        feature
+                                      ) || false
+                                    }
+                                    onChange={() =>
+                                      handleStandardFeatureToggle(feature)
+                                    }
+                                  />
+                                  <span className="checkmark"></span>
+                                </label>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+
+                      {/* Transport Vehicle Features */}
+                      <div className="mb-4">
+                        <h6 className="text-danger mb-3">
+                          Transport Vehicle Features
+                        </h6>
+                        <div className="row">
+                          {STANDARD_MACHINE_FEATURES.TRANSPORT.map(
+                            (feature) => (
+                              <div key={feature} className="col-lg-4 col-md-6">
+                                <label className="checkbox-item">
+                                  {feature}
+                                  <input
+                                    type="checkbox"
+                                    checked={
+                                      machineFormData.features?.includes(
+                                        feature
+                                      ) || false
+                                    }
+                                    onChange={() =>
+                                      handleStandardFeatureToggle(feature)
+                                    }
+                                  />
+                                  <span className="checkmark"></span>
+                                </label>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Custom Features */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Additional Custom Features</h6>
+                      <div className="row">
+                        <div className="col-md-8">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Add custom feature (e.g., Custom Paint Job, Special Attachments, etc.)"
+                              value={currentFeature}
+                              onChange={(e) =>
+                                setCurrentFeature(e.target.value)
+                              }
+                              onKeyPress={(e) => {
+                                if (e.key === "Enter") {
+                                  e.preventDefault();
+                                  handleAddFeature();
+                                }
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-4">
+                          <a
+                            href="#"
+                            className="btn theme-btn-1 btn-effect-1 text-uppercase w-100"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleAddFeature();
+                            }}
+                          >
+                            Add Custom Feature
+                          </a>
+                        </div>
+                      </div>
+
+                      <div className="mt-3 d-flex flex-wrap gap-2">
+                        {machineFormData.features
+                          ?.filter((f) => !allStandardFeatures.includes(f))
+                          .map((feature, index) => (
+                            <span
+                              key={index}
+                              className="badge bg-primary d-flex align-items-center"
+                              style={{
+                                background: "#4a6cf7",
+                                padding: "8px 12px",
+                                borderRadius: "4px",
+                                fontSize: "14px",
+                              }}
+                            >
+                              {feature}
+                              <button
+                                type="button"
+                                className="ms-2"
+                                style={{
+                                  background: "none",
+                                  border: "none",
+                                  color: "white",
+                                  cursor: "pointer",
+                                  fontSize: "16px",
+                                  lineHeight: "1",
+                                }}
+                                onClick={() => {
+                                  // Get all custom features (non-standard)
+                                  const customFeatures =
+                                    machineFormData.features?.filter(
+                                      (f) => !allStandardFeatures.includes(f)
+                                    ) || [];
+
+                                  // Find the actual feature to remove from the custom features array
+                                  const featureToRemove = customFeatures[index];
+
+                                  // Remove from main features array
+                                  const updatedFeatures =
+                                    machineFormData.features?.filter(
+                                      (f) => f !== featureToRemove
+                                    ) || [];
+
+                                  setMachineFormData({
+                                    features: updatedFeatures,
+                                  });
+                                }}
+                                aria-label="Remove"
+                              >
+                                ×
+                              </button>
+                            </span>
+                          ))}
                       </div>
                     </div>
 

@@ -49,15 +49,17 @@ export default function CarListingForm() {
 
   const handleAddFeature = () => {
     const trimmedFeature = currentFeature.trim();
-    if (trimmedFeature && !carFormData.features.includes(trimmedFeature)) {
-      setCarFormData({ features: [...carFormData.features, trimmedFeature] });
+    const customFeatures = carFormData.customFeatures || [];
+    if (trimmedFeature && !customFeatures.includes(trimmedFeature)) {
+      setCarFormData({ customFeatures: [...customFeatures, trimmedFeature] });
       setCurrentFeature("");
     }
   };
 
   const handleRemoveFeature = (index: number) => {
+    const customFeatures = carFormData.customFeatures || [];
     setCarFormData({
-      features: carFormData.features.filter((_, i) => i !== index),
+      customFeatures: customFeatures.filter((_, i) => i !== index),
     });
   };
 
@@ -202,67 +204,66 @@ export default function CarListingForm() {
                     <div className="ltn__apartments-tab-content-inner mt-40">
                       <h6>Technical Specifications</h6>
                       <div className="row">
-                      <div className="col-md-4">
-                        <div className="input-item">
-                        <label>Fuel Type *</label>
-                        <select
-                          value={carFormData.fuelType}
-                          onChange={(e) =>
-                          handleInputChange("fuelType", e.target.value)
-                          }
-                          className="nice-select"
-                          required
-                        >
-                          <option value="">Select Fuel Type</option>
-                          <option value="GASOLINE">Gasoline</option>
-                          <option value="DIESEL">Diesel</option>
-                          <option value="HYBRID">Hybrid</option>
-                          <option value="ELECTRIC">Electric</option>
-                        </select>
+                        <div className="col-md-4">
+                          <div className="input-item">
+                            <label>Fuel Type *</label>
+                            <select
+                              value={carFormData.fuelType}
+                              onChange={(e) =>
+                                handleInputChange("fuelType", e.target.value)
+                              }
+                              className="nice-select"
+                              required
+                            >
+                              <option value="">Select Fuel Type</option>
+                              <option value="GASOLINE">Gasoline</option>
+                              <option value="DIESEL">Diesel</option>
+                              <option value="HYBRID">Hybrid</option>
+                              <option value="ELECTRIC">Electric</option>
+                            </select>
+                          </div>
                         </div>
-                      </div>
-                      <div className="col-md-4">
-                        <div className="input-item">
-                        <label>Transmission *</label>
-                        <select
-                          value={carFormData.transmission}
-                          onChange={(e) =>
-                          handleInputChange(
-                            "transmission",
-                            e.target.value
-                          )
-                          }
-                          className="nice-select"
-                          required
-                        >
-                          <option value="">Select Transmission</option>
-                          <option value="MANUAL">Manual</option>
-                          <option value="AUTOMATIC">Automatic</option>
-                        </select>
+                        <div className="col-md-4">
+                          <div className="input-item">
+                            <label>Transmission *</label>
+                            <select
+                              value={carFormData.transmission}
+                              onChange={(e) =>
+                                handleInputChange(
+                                  "transmission",
+                                  e.target.value
+                                )
+                              }
+                              className="nice-select"
+                              required
+                            >
+                              <option value="">Select Transmission</option>
+                              <option value="MANUAL">Manual</option>
+                              <option value="AUTOMATIC">Automatic</option>
+                            </select>
+                          </div>
                         </div>
-                      </div>
-                      <div className="col-md-4">
-                        <div className="input-item">
-                        <label>Condition *</label>
-                        <select
-                          value={carFormData.condition}
-                          onChange={(e) =>
-                          handleInputChange("condition", e.target.value)
-                          }
-                          className="nice-select"
-                          required
-                        >
-                          <option value="">Select Condition</option>
-                          <option value="NEW">New</option>
-                          <option value="EXCELLENT">Excellent</option>
-                          <option value="GOOD">Good</option>
-                          <option value="NEEDS_REPAIR">Needs Repair</option>
-                        </select>
+                        <div className="col-md-4">
+                          <div className="input-item">
+                            <label>Condition *</label>
+                            <select
+                              value={carFormData.condition}
+                              onChange={(e) =>
+                                handleInputChange("condition", e.target.value)
+                              }
+                              className="nice-select"
+                              required
+                            >
+                              <option value="">Select Condition</option>
+                              <option value="NEW">New</option>
+                              <option value="EXCELLENT">Excellent</option>
+                              <option value="GOOD">Good</option>
+                              <option value="NEEDS_REPAIR">Needs Repair</option>
+                            </select>
+                          </div>
                         </div>
-                      </div>
                       </div>
                     </div>
-               
 
                     {/* Years & Mileage */}
                     <div className="ltn__apartments-tab-content-inner mt-40">
@@ -373,9 +374,8 @@ export default function CarListingForm() {
                       </div>
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
-                        {carFormData.features
-                          .filter((f) => !STANDARD_FEATURES.includes(f))
-                          .map((feature, i) => (
+                        {(carFormData.customFeatures || []).map(
+                          (feature, i) => (
                             <span
                               key={i}
                               className="badge bg-primary d-flex align-items-center"
@@ -404,7 +404,8 @@ export default function CarListingForm() {
                                 ×
                               </button>
                             </span>
-                          ))}
+                          )
+                        )}
                       </div>
                     </div>
 

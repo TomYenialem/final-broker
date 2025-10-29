@@ -41,6 +41,7 @@ export default function EditHouseListingPage() {
   const [status, setStatus] = useState("ACTIVE");
   const [province, setProvince] = useState("");
   const [municipality, setMunicipality] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
   const [images, setImages] = useState<string[]>([]);
 
   // House details
@@ -84,6 +85,7 @@ export default function EditHouseListingPage() {
       setStatus(listing.status || "ACTIVE");
       setProvince(listing.province || "");
       setMunicipality(listing.municipality || "");
+      setNeighborhood(listing.neighborhood || "");
       setImages(listing.images || []);
 
       // Set house details
@@ -136,6 +138,7 @@ export default function EditHouseListingPage() {
         status,
         province,
         municipality,
+        neighborhood,
         houseDetails: {
           houseType,
           plotSize: plotSize ? parseFloat(plotSize) : undefined,
@@ -167,7 +170,7 @@ export default function EditHouseListingPage() {
       });
 
       toast.success("Listing updated successfully!");
-      router.push("/dashboard");
+      router.push(`/listings/${id}`);
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -384,6 +387,16 @@ export default function EditHouseListingPage() {
                               placeholder="Municipality"
                               value={municipality}
                               onChange={(e) => setMunicipality(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-12">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Neighborhood"
+                              value={neighborhood}
+                              onChange={(e) => setNeighborhood(e.target.value)}
                             />
                           </div>
                         </div>
@@ -656,6 +669,3 @@ export default function EditHouseListingPage() {
     </ProtectedRoute>
   );
 }
-
-
-

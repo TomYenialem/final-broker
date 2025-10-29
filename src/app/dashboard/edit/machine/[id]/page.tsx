@@ -30,17 +30,16 @@ export default function EditMachineListingPage() {
 
   // Machine details
   const [machineType, setMachineType] = useState("");
-  const [model, setModel] = useState("");
-  const [manufacturer, setManufacturer] = useState("");
-  const [yearOfManufacture, setYearOfManufacture] = useState("");
+  const [modelNumber, setModelNumber] = useState("");
   const [condition, setCondition] = useState("");
-  const [usageHours, setUsageHours] = useState("");
-  const [lastServiceDate, setLastServiceDate] = useState("");
-  const [nextServiceDue, setNextServiceDue] = useState("");
-  const [hasWarranty, setHasWarranty] = useState(false);
-  const [warrantyExpiry, setWarrantyExpiry] = useState("");
-  const [hasSpareParts, setHasSpareParts] = useState(false);
-  const [sparePartsDescription, setSparePartsDescription] = useState("");
+  const [manufactureYear, setManufactureYear] = useState("");
+  const [hoursOfUse, setHoursOfUse] = useState("");
+  const [workingCapacity, setWorkingCapacity] = useState("");
+  const [specifications, setSpecifications] = useState("");
+  const [serviceHistory, setServiceHistory] = useState(false);
+  const [reasonForSale, setReasonForSale] = useState("");
+  const [sparePartsAvailability, setSparePartsAvailability] = useState("");
+  const [currentLocation, setCurrentLocation] = useState("");
   const [additionalInformation, setAdditionalInformation] = useState("");
 
   const backendBaseUrl = (
@@ -70,19 +69,16 @@ export default function EditMachineListingPage() {
       const machineDetails = listing.machineDetails;
       if (machineDetails) {
         setMachineType(machineDetails.machineType || "");
-        setModel(machineDetails.model || "");
-        setManufacturer(machineDetails.manufacturer || "");
-        setYearOfManufacture(
-          machineDetails.yearOfManufacture?.toString() || ""
-        );
+        setModelNumber(machineDetails.modelNumber || "");
         setCondition(machineDetails.condition || "");
-        setUsageHours(machineDetails.usageHours?.toString() || "");
-        setLastServiceDate(machineDetails.lastServiceDate || "");
-        setNextServiceDue(machineDetails.nextServiceDue || "");
-        setHasWarranty(machineDetails.hasWarranty || false);
-        setWarrantyExpiry(machineDetails.warrantyExpiry || "");
-        setHasSpareParts(machineDetails.hasSpareParts || false);
-        setSparePartsDescription(machineDetails.sparePartsDescription || "");
+        setManufactureYear(machineDetails.manufactureYear?.toString() || "");
+        setHoursOfUse(machineDetails.hoursOfUse?.toString() || "");
+        setWorkingCapacity(machineDetails.workingCapacity || "");
+        setSpecifications(machineDetails.specifications || "");
+        setServiceHistory(machineDetails.serviceHistory || false);
+        setReasonForSale(machineDetails.reasonForSale || "");
+        setSparePartsAvailability(machineDetails.sparePartsAvailability || "");
+        setCurrentLocation(machineDetails.currentLocation || "");
         setAdditionalInformation(machineDetails.additionalInformation || "");
       }
     } catch (error: any) {
@@ -109,25 +105,24 @@ export default function EditMachineListingPage() {
         municipality,
         machineDetails: {
           machineType,
-          model,
-          manufacturer,
-          yearOfManufacture: yearOfManufacture
-            ? parseInt(yearOfManufacture)
-            : undefined,
+          modelNumber: modelNumber || undefined,
           condition,
-          usageHours: usageHours ? parseInt(usageHours) : undefined,
-          lastServiceDate,
-          nextServiceDue,
-          hasWarranty,
-          warrantyExpiry,
-          hasSpareParts,
-          sparePartsDescription,
-          additionalInformation,
+          manufactureYear: manufactureYear
+            ? parseInt(manufactureYear)
+            : undefined,
+          hoursOfUse: hoursOfUse ? parseFloat(hoursOfUse) : undefined,
+          workingCapacity: workingCapacity || undefined,
+          specifications: specifications || undefined,
+          serviceHistory,
+          reasonForSale: reasonForSale || undefined,
+          sparePartsAvailability: sparePartsAvailability || undefined,
+          currentLocation: currentLocation || undefined,
+          additionalInformation: additionalInformation || undefined,
         },
       });
 
       toast.success("Listing updated successfully!");
-      router.push("/dashboard");
+      router.push(`/listings/${id}`);
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -343,19 +338,9 @@ export default function EditMachineListingPage() {
                         <div className="input-item input-item-textarea ltn__custom-icon">
                           <input
                             type="text"
-                            placeholder="Model"
-                            value={model}
-                            onChange={(e) => setModel(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                      <div className="col-md-6">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
-                          <input
-                            type="text"
-                            placeholder="Manufacturer"
-                            value={manufacturer}
-                            onChange={(e) => setManufacturer(e.target.value)}
+                            placeholder="Model Number"
+                            value={modelNumber}
+                            onChange={(e) => setModelNumber(e.target.value)}
                           />
                         </div>
                       </div>
@@ -364,10 +349,8 @@ export default function EditMachineListingPage() {
                           <input
                             type="text"
                             placeholder="Year of Manufacture"
-                            value={yearOfManufacture}
-                            onChange={(e) =>
-                              setYearOfManufacture(e.target.value)
-                            }
+                            value={manufactureYear}
+                            onChange={(e) => setManufactureYear(e.target.value)}
                           />
                         </div>
                       </div>
@@ -393,83 +376,89 @@ export default function EditMachineListingPage() {
                         <div className="input-item input-item-textarea ltn__custom-icon">
                           <input
                             type="text"
-                            placeholder="Usage Hours"
-                            value={usageHours}
-                            onChange={(e) => setUsageHours(e.target.value)}
+                            placeholder="Hours of Use"
+                            value={hoursOfUse}
+                            onChange={(e) => setHoursOfUse(e.target.value)}
                           />
                         </div>
-                      </div>
-                    </div>
-
-                    <h4 className="title-2 mt-4">Service History</h4>
-                    <div className="row">
-                      <div className="col-md-6">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
-                          <input
-                            type="date"
-                            placeholder="Last Service Date"
-                            value={lastServiceDate}
-                            onChange={(e) => setLastServiceDate(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                      <div className="col-md-6">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
-                          <input
-                            type="date"
-                            placeholder="Next Service Due"
-                            value={nextServiceDue}
-                            onChange={(e) => setNextServiceDue(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <h4 className="title-2 mt-4">Warranty & Spare Parts</h4>
-                    <div className="row">
-                      <div className="col-md-6">
-                        <label className="checkbox-item">
-                          Has Warranty
-                          <input
-                            type="checkbox"
-                            checked={hasWarranty}
-                            onChange={(e) => setHasWarranty(e.target.checked)}
-                          />
-                          <span className="checkmark"></span>
-                        </label>
-                      </div>
-                      <div className="col-md-6">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
-                          <input
-                            type="date"
-                            placeholder="Warranty Expiry"
-                            value={warrantyExpiry}
-                            onChange={(e) => setWarrantyExpiry(e.target.value)}
-                            disabled={!hasWarranty}
-                          />
-                        </div>
-                      </div>
-                      <div className="col-md-6">
-                        <label className="checkbox-item">
-                          Has Spare Parts
-                          <input
-                            type="checkbox"
-                            checked={hasSpareParts}
-                            onChange={(e) => setHasSpareParts(e.target.checked)}
-                          />
-                          <span className="checkmark"></span>
-                        </label>
                       </div>
                       <div className="col-md-6">
                         <div className="input-item input-item-textarea ltn__custom-icon">
                           <input
                             type="text"
-                            placeholder="Spare Parts Description"
-                            value={sparePartsDescription}
+                            placeholder="Working Capacity"
+                            value={workingCapacity}
+                            onChange={(e) => setWorkingCapacity(e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <textarea
+                            placeholder="Specifications"
+                            value={specifications}
+                            onChange={(e) => setSpecifications(e.target.value)}
+                            rows={3}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    <h4 className="title-2 mt-4">Additional Information</h4>
+                    <div className="row">
+                      <div className="col-md-6">
+                        <label className="checkbox-item">
+                          Service History Available
+                          <input
+                            type="checkbox"
+                            checked={serviceHistory}
                             onChange={(e) =>
-                              setSparePartsDescription(e.target.value)
+                              setServiceHistory(e.target.checked)
                             }
-                            disabled={!hasSpareParts}
+                          />
+                          <span className="checkmark"></span>
+                        </label>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="input-item">
+                          <select
+                            className="nice-select"
+                            value={sparePartsAvailability}
+                            onChange={(e) =>
+                              setSparePartsAvailability(e.target.value)
+                            }
+                          >
+                            <option value="">Spare Parts Availability</option>
+                            <option value="EASILY_AVAILABLE">
+                              Easily Available
+                            </option>
+                            <option value="AVAILABLE_WITH_DELAY">
+                              Available with Delay
+                            </option>
+                            <option value="LIMITED_AVAILABILITY">
+                              Limited Availability
+                            </option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <input
+                            type="text"
+                            placeholder="Current Location"
+                            value={currentLocation}
+                            onChange={(e) => setCurrentLocation(e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <textarea
+                            placeholder="Reason for Sale"
+                            value={reasonForSale}
+                            onChange={(e) => setReasonForSale(e.target.value)}
+                            rows={2}
                           />
                         </div>
                       </div>
@@ -611,6 +600,3 @@ export default function EditMachineListingPage() {
     </ProtectedRoute>
   );
 }
-
-
-

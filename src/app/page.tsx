@@ -18,8 +18,9 @@ import ContactPage from "@/components/pages/Contact/Contact";
 export default function Home() {
   const [filters, setFilters] = useState<ListingFilters>({
     page: 1,
-    limit: 6,
+    limit: 12,
     status: "ACTIVE", // Only show active listings
+    sort: "newest", // Default sort by newest
   });
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -96,7 +97,7 @@ export default function Home() {
       search: searchQuery || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleCategoryFilter = (category: string) => {
@@ -106,7 +107,7 @@ export default function Home() {
       category: category || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleProvinceFilter = (province: string) => {
@@ -117,7 +118,7 @@ export default function Home() {
       province: province || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handlePriceFilter = () => {
@@ -128,7 +129,7 @@ export default function Home() {
       maxPrice: priceRange.max ? parseFloat(priceRange.max) : undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleSortChange = (sort: string) => {
@@ -139,7 +140,7 @@ export default function Home() {
       sort,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleLimitChange = (limit: number) => {
@@ -149,7 +150,7 @@ export default function Home() {
       limit,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handlePageChange = (page: number) => {
@@ -158,7 +159,7 @@ export default function Home() {
       ...prev,
       page,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   // Dynamic filter handlers
@@ -169,7 +170,7 @@ export default function Home() {
       [`car_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleHouseFilter = (filterType: string, value: string) => {
@@ -179,7 +180,7 @@ export default function Home() {
       [`house_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleLandFilter = (filterType: string, value: string) => {
@@ -189,7 +190,7 @@ export default function Home() {
       [`land_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   const handleMachineFilter = (filterType: string, value: string) => {
@@ -199,7 +200,7 @@ export default function Home() {
       [`machine_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToListingsTop()
+    scrollToListingsTop();
   };
 
   // Initialize nice-select dropdowns and attach event listeners
@@ -773,7 +774,6 @@ export default function Home() {
       <AboutUs />
       <MainFeatures />
       <section id="prodcut">
-
       <div className="wrapper">
         {/* PRODUCT DETAILS AREA START */}
         <div className="ltn__product-area ltn__product-gutter">
@@ -872,7 +872,9 @@ export default function Home() {
                                     setSearchQuery(e.target.value)
                                   }
                                   style={{
-                                    paddingRight: searchQuery ? "80px" : "50px",
+                                      paddingRight: searchQuery
+                                        ? "80px"
+                                        : "50px",
                                   }}
                                 />
                                 {searchQuery && (
@@ -925,8 +927,8 @@ export default function Home() {
                                   display: "block",
                                 }}
                               >
-                                <i className="fas fa-info-circle"></i> Searching
-                                for "{searchQuery}"...
+                                  <i className="fas fa-info-circle"></i>{" "}
+                                  Searching for "{searchQuery}"...
                               </small>
                             )}
                           </div>
@@ -940,7 +942,6 @@ export default function Home() {
       <div className="loader-ring"></div>
       <div className="loading-text">
         <h4>Loading Listings...</h4>
-       
       </div>
     </div>
   </div>
@@ -956,7 +957,10 @@ export default function Home() {
                         )}
 
                         {/* Listings Grid */}
-                        {!isLoading && !isPageLoading && !error && data?.data && (
+                          {!isLoading &&
+                            !isPageLoading &&
+                            !error &&
+                            data?.data && (
                           <>
                             {data.data.map((listing) => (
                               <ListingCard
@@ -969,7 +973,8 @@ export default function Home() {
                         )}
 
                         {/* No Results */}
-                        {!isLoading && !isPageLoading &&
+                          {!isLoading &&
+                            !isPageLoading &&
                           !error &&
                           data?.data &&
                           data.data.length === 0 && (
@@ -992,10 +997,12 @@ export default function Home() {
                                       setSelectedCategory("");
                                       setSelectedProvince("");
                                       setPriceRange({ min: "", max: "" });
+                                        setSortBy("newest");
                                       setFilters({
                                         page: 1,
                                         limit: 12,
                                         status: "ACTIVE",
+                                          sort: "newest",
                                       });
                                     }}
                                   >
@@ -1020,7 +1027,9 @@ export default function Home() {
                       </div>
 
                       {/* Pagination */}
-                      { !isPageLoading && data?.meta && data.meta.totalPages > 1 && (
+                        {!isPageLoading &&
+                          data?.meta &&
+                          data.meta.totalPages > 1 && (
                         <div className="row">
                           <div className="col-lg-12">
                             <div className="ltn__pagination-area text-center">
@@ -1031,8 +1040,13 @@ export default function Home() {
                                       href="#"
                                       onClick={(e) => {
                                         e.preventDefault();
-                                        if (filters.page && filters.page > 1) {
-                                          handlePageChange(filters.page - 1);
+                                            if (
+                                              filters.page &&
+                                              filters.page > 1
+                                            ) {
+                                              handlePageChange(
+                                                filters.page - 1
+                                              );
                                         }
                                       }}
                                       className={
@@ -1054,7 +1068,9 @@ export default function Home() {
                                           handlePageChange(page);
                                         }}
                                         className={
-                                          filters.page === page ? "active" : ""
+                                              filters.page === page
+                                                ? "active"
+                                                : ""
                                         }
                                       >
                                         {page}
@@ -1068,13 +1084,17 @@ export default function Home() {
                                         e.preventDefault();
                                         if (
                                           filters.page &&
-                                          filters.page < data.meta.totalPages
+                                              filters.page <
+                                                data.meta.totalPages
                                         ) {
-                                          handlePageChange(filters.page + 1);
+                                              handlePageChange(
+                                                filters.page + 1
+                                              );
                                         }
                                       }}
                                       className={
-                                        filters.page === data.meta.totalPages
+                                            filters.page ===
+                                            data.meta.totalPages
                                           ? "disabled"
                                           : ""
                                       }
@@ -1118,7 +1138,9 @@ export default function Home() {
                             />
                             <span className="checkmark"></span>
                           </label>
-                          <span className="categorey-no">{category.count}</span>
+                            <span className="categorey-no">
+                              {category.count}
+                            </span>
                         </li>
                       ))}
                     </ul>
@@ -1277,12 +1299,11 @@ export default function Home() {
         `}</style>
       </div>
       </section>
-
       
       <MainServices />
       <CoreFeatures />
   
-      <ContactPage/>
+      <ContactPage />
     </div>
   );
 }

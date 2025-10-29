@@ -15,8 +15,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Generate ETags for better caching
   generateEtags: true,
-  // Enable SWC minification for faster builds
-  swcMinify: true,
+  // SWC minification is enabled by default in Next.js 13+
 };
 
 export default nextConfig;

@@ -88,6 +88,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
     serviceHistory: false,
     reasonForSelling: "",
     features: [],
+    customFeatures: [],
   },
 
   // ---------------- HOUSE ----------------
@@ -98,7 +99,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
     bedrooms: "",
     bathrooms: "",
     constructionQuality: ConstructionQuality.GOOD_CONDITION,
-    waterSource:  "",
+    waterSource: "",
     hasWaterTank: false,
     hasGenerator: false,
     hasInverter: false,
@@ -134,8 +135,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     waterAccess: null as UtilityAccess | null,
     sanitationAccess: null as UtilityAccess | null,
     securityInfo: "",
-     additionalInformation: "",
-  customFeatures: [] ,
+    additionalInformation: "",
+    customFeatures: [],
   },
 
   // ---------------- MACHINE ----------------
@@ -151,8 +152,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
     reasonForSale: "",
     sparePartsAvailability: null as SparePartsAvailability | null,
     currentLocation: "",
-      additionalInformation: "",
-  customFeatures: [] ,
+    additionalInformation: "",
+    customFeatures: [],
     // features: [],
   },
 
@@ -205,6 +206,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
         serviceHistory: false,
         reasonForSelling: "",
         features: [],
+        customFeatures: [],
       },
       houseFormData: {
         houseType: HouseType.APARTMENT,
@@ -248,7 +250,7 @@ export const useListingsStore = create<ListingsState>((set) => ({
         sanitationAccess: null,
         securityInfo: "",
         additionalInformation: "",
-  customFeatures: []
+        customFeatures: [],
       },
       machineFormData: {
         machineType: "",
@@ -262,8 +264,8 @@ export const useListingsStore = create<ListingsState>((set) => ({
         reasonForSale: "",
         sparePartsAvailability: null,
         currentLocation: "",
-          additionalInformation: "",
-  customFeatures: [],
+        additionalInformation: "",
+        customFeatures: [],
         // features: [],
       },
     }),

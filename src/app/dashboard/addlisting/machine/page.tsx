@@ -3,11 +3,11 @@
 import MachineListingForm from "@/components/CatagoryForms/MachineListingForm";
 import ProtectedRoute from "@/components/ProtectedRoute";
 
-export default function AddListing() {
+export default function AddMachineListing() {
   return (
     <ProtectedRoute>
       <div>
-        <MachineListingForm/>
+        <MachineListingForm />
       </div>
     </ProtectedRoute>
   );

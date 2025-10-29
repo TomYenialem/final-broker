@@ -51,7 +51,6 @@ export const useAddMachine = () => {
         machineType: machineFormData.machineType || "",
         condition: machineFormData.condition || MachineCondition.USED,
         serviceHistory: Boolean(machineFormData.serviceHistory),
-        // features: machineFormData.features || [],
         ...(machineFormData.modelNumber
           ? { modelNumber: machineFormData.modelNumber }
           : {}),
@@ -67,19 +66,26 @@ export const useAddMachine = () => {
         ...(machineFormData.specifications
           ? { specifications: machineFormData.specifications }
           : {}),
-        ...(machineFormData.reasonForSale
-          ? { reasonForSale: machineFormData.reasonForSale }
-          : {}),
+        // Additional information (from "Reason for Sale" field)
+        ...(machineFormData.reasonForSale && {
+          additionalInformation: machineFormData.reasonForSale,
+        }),
+        // If reasonForSale is not set but additionalInformation is, use that
+        ...(!machineFormData.reasonForSale &&
+          machineFormData.additionalInformation && {
+            additionalInformation: machineFormData.additionalInformation,
+          }),
         ...(machineFormData.sparePartsAvailability
           ? { sparePartsAvailability: machineFormData.sparePartsAvailability }
           : {}),
         ...(machineFormData.currentLocation
           ? { currentLocation: machineFormData.currentLocation }
           : {}),
-        additionalInformation: machineFormData.additionalInformation || null,
-        customFeatures: machineFormData.customFeatures?.length
-          ? machineFormData.customFeatures
-          : [],
+        // Custom features (from "Additional Custom Features" input)
+        ...(machineFormData.customFeatures &&
+          machineFormData.customFeatures.length > 0 && {
+            customFeatures: machineFormData.customFeatures,
+          }),
       };
 
       formData.append("machineDetails", JSON.stringify(machineDetails));
@@ -93,12 +99,10 @@ export const useAddMachine = () => {
 
     onSuccess: (data) => {
       console.log("Machine added successfully:", data);
-    
     },
 
     onError: (error: any) => {
       console.error("Error adding machine:", error);
-    
     },
   });
 

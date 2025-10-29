@@ -52,14 +52,14 @@ export default function LandListingForm() {
   };
 
   const handleStandardFeatureToggle = (feature: string) => {
-    const currentFeatures = landFormData.features || [];
+    const currentFeatures = landFormData.customFeatures || [];
     if (currentFeatures.includes(feature)) {
       setLandFormData({
-        features: currentFeatures.filter((f) => f !== feature),
+        customFeatures: currentFeatures.filter((f) => f !== feature),
       });
     } else {
       setLandFormData({
-        features: [...currentFeatures, feature],
+        customFeatures: [...currentFeatures, feature],
       });
     }
   };
@@ -67,10 +67,13 @@ export default function LandListingForm() {
   const handleAddFeature = () => {
     if (
       currentFeature.trim() &&
-      !landFormData.features?.includes(currentFeature.trim())
+      !landFormData.customFeatures?.includes(currentFeature.trim())
     ) {
       setLandFormData({
-        features: [...(landFormData.features || []), currentFeature.trim()],
+        customFeatures: [
+          ...(landFormData.customFeatures || []),
+          currentFeature.trim(),
+        ],
       });
       setCurrentFeature("");
     }
@@ -78,8 +81,8 @@ export default function LandListingForm() {
 
   const handleRemoveFeature = (index: number) => {
     const updatedFeatures =
-      landFormData.features?.filter((_, i) => i !== index) || [];
-    setLandFormData({ features: updatedFeatures });
+      landFormData.customFeatures?.filter((_, i) => i !== index) || [];
+    setLandFormData({ customFeatures: updatedFeatures });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -95,7 +98,7 @@ export default function LandListingForm() {
           );
         },
         onError: (error: any) => {
-          console.log(error)
+          console.log(error);
           toast.error(
             error?.response?.data?.message || "Failed to add land listing."
           );
@@ -580,8 +583,9 @@ export default function LandListingForm() {
                               <input
                                 type="checkbox"
                                 checked={
-                                  landFormData.features?.includes(feature) ||
-                                  false
+                                  landFormData.customFeatures?.includes(
+                                    feature
+                                  ) || false
                                 }
                                 onChange={() =>
                                   handleStandardFeatureToggle(feature)
@@ -631,7 +635,7 @@ export default function LandListingForm() {
                       </div>
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
-                        {landFormData.features
+                        {landFormData.customFeatures
                           ?.filter((f) => !STANDARD_LAND_FEATURES.includes(f))
                           .map((feature, i) => (
                             <span

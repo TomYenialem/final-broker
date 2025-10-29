@@ -105,7 +105,7 @@ export default function Header() {
             : "ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-light py-2"
         }`}
       >
-        <div className="container-fluid px-3">
+        <div className="container-fluid px-1">
           <div className="d-flex align-items-center justify-content-between">
             {/* Logo */}
             <Link

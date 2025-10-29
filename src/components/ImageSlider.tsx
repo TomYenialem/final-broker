@@ -2,7 +2,8 @@
 
 import React from "react";
 import Slider from "react-slick";
-import Lightbox from "react-image-lightbox";
+import Lightbox from "yet-another-react-lightbox";
+import "yet-another-react-lightbox/styles.css";
 import Image from "next/image";
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
@@ -98,23 +99,14 @@ export default function ImageSlider({ images, getImageUrl }: ImageSliderProps) {
       </div>
 
       {/* Lightbox */}
-      {isOpen && (
-        <Lightbox
-          mainSrc={getFullImageUrl(images[photoIndex])} // now using full URL
-          nextSrc={getFullImageUrl(images[(photoIndex + 1) % images.length])}
-          prevSrc={getFullImageUrl(
-            images[(photoIndex + images.length - 1) % images.length]
-          )}
-          onCloseRequest={() => setIsOpen(false)}
-          onMovePrevRequest={() =>
-            setPhotoIndex((photoIndex + images.length - 1) % images.length)
-          }
-          onMoveNextRequest={() =>
-            setPhotoIndex((photoIndex + 1) % images.length)
-          }
-          imageTitle={`Image ${photoIndex + 1} of ${images.length}`}
-        />
-      )}
+      <Lightbox
+        open={isOpen}
+        close={() => setIsOpen(false)}
+        index={photoIndex}
+        slides={images.map((url) => ({
+          src: getFullImageUrl(url),
+        }))}
+      />
     </div>
   );
 }

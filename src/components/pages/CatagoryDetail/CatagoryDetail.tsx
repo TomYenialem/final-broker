@@ -194,7 +194,7 @@ export default function CatagoryDetail({
 
   if (isLoading) {
     return (
-      <div className="col-12 text-center py-5">
+      <div className="col-12 text-center py-5 details">
         <div className="advanced-loading">
           <div className="loader-ring"></div>
           <div className="loading-text">
@@ -207,7 +207,7 @@ export default function CatagoryDetail({
 
   if (error) {
     return (
-      <div className="text-center py-10 text-danger">
+      <div className="text-center py-10 text-danger details">
         Failed to load {selectedCategory} listings.
       </div>
     );

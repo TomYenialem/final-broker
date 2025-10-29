@@ -12,7 +12,8 @@ import {
 } from "@/types/listings/machine";
 import { useAddMachine } from "@/hooks/useMachines";
 import toast from "react-hot-toast";
-import { FaSpinner } from "react-icons/fa";
+import { MoonLoader } from "react-spinners";
+
 
 // Standard features categorized by machine type
 const STANDARD_MACHINE_FEATURES = {
@@ -141,7 +142,7 @@ export default function MachineListingForm() {
       { commonFormData, machineFormData },
       {
         onSuccess: (response: any) => {
-          router.push("/listings/my-listings");
+          router.push("/dashboard/listings/machine");
           toast.success(
             response?.message || "Machine listing added successfully!"
           );
@@ -161,20 +162,20 @@ export default function MachineListingForm() {
   return (
     <>
       <Head>
-        <title>Add Machine Details - Quarter</title>
+        <title>Add Machine Details</title>
         <meta
           name="description"
           content="Add specific details for your machine listing"
         />
       </Head>
 
-      <div className="body-wrapper">
+      <div className="body-wrapper ">
         {/* BREADCRUMB AREA START */}
         <div
-          className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+          className="mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
           data-bs-bg="img/bg/14.jpg"
         >
-          <div className="container">
+          <div className="container p-0 m-0">
             <div className="row">
               <div className="col-lg-12">
                 <div className="ltn__breadcrumb-inner">
@@ -412,7 +413,7 @@ export default function MachineListingForm() {
                       <h6>Additional Information</h6>
                       <div className="input-item input-item-textarea ltn__custom-icon">
                         <textarea
-                          placeholder="Reason for Sale"
+                          placeholder="Additional Information"
                           rows={4}
                           value={machineFormData.reasonForSale || ""}
                           onChange={(e) =>
@@ -610,7 +611,7 @@ export default function MachineListingForm() {
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
                         {machineFormData.features
-                          ?.filter((f:any) => !allStandardFeatures.includes(f))
+                          ?.filter((f: any) => !allStandardFeatures.includes(f))
                           .map((feature, index) => (
                             <span
                               key={index}
@@ -664,10 +665,10 @@ export default function MachineListingForm() {
                     </div>
 
                     {/* Actions */}
-                    <div className="btn-wrapper text-center--- mt-0">
+                    <div className="btn-wrapper text-center--- mt-3">
                       <a
                         href="#"
-                        className="btn theme-btn-1 btn-effect-1 text-uppercase"
+                        className="btn theme-btn-1 btn-effect-1 text-uppercase mb-3"
                         onClick={(e) => {
                           e.preventDefault();
                           router.back();
@@ -677,13 +678,21 @@ export default function MachineListingForm() {
                       </a>
                       <button
                         type="submit"
-                        className="btn theme-btn-1 btn-effect-1 text-uppercase"
+                        className="btn theme-btn-1 btn-effect-1 text-uppercase "
                         disabled={isLoading}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px", // space between spinner and text
+
+                        }}
                       >
                         {isLoading ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
-                            Submitting...
+                            <MoonLoader size={20} color="#fff" />{" "}
+                            {/* optional: set color */}
+                            <span>Submitting...</span>
                           </>
                         ) : (
                           "Submit Machine Listing"

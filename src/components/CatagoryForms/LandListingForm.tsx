@@ -18,6 +18,7 @@ import {
 import { useAddLand } from "@/hooks/useLands";
 import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
+import { MoonLoader } from "react-spinners";
 
 // Standard features for land listings
 const STANDARD_LAND_FEATURES = [
@@ -89,7 +90,7 @@ export default function LandListingForm() {
       { commonFormData, landFormData },
       {
         onSuccess: (response: any) => {
-          router.push("/listings/my-listings");
+          router.push("/dashboard/listings/land");
           toast.success(
             response?.message || "Land listing added successfully!"
           );
@@ -123,7 +124,7 @@ export default function LandListingForm() {
       <div className="body-wrapper mb-5 p-0">
         {/* BREADCRUMB AREA START */}
         <div
-          className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+          className="mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
           data-bs-bg="img/bg/14.jpg"
         >
           <div className="container">
@@ -685,7 +686,7 @@ export default function LandListingForm() {
                       >
                         {isLoading ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                            <MoonLoader size={20} />
                             Submitting...
                           </>
                         ) : (

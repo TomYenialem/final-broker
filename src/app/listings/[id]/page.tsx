@@ -7,6 +7,8 @@ import Image from "next/image";
 import { useListing } from "@/hooks/useListing";
 import { FaSpinner, FaHome, FaPlay } from "react-icons/fa";
 import ImageSlider from "@/components/ImageSlider";
+import "yet-another-react-lightbox/styles.css";
+
 import { useTimeAgo } from "@/hooks/useTimeAgo";
 import PropertyVideo from "@/components/CatagoryForms/PropertyVideo";
 
@@ -30,51 +32,7 @@ export default function ListingDetailPage() {
   const images = listing?.images || [];
   const timeAgo = useTimeAgo(listing?.updatedAt);
 
-  // useEffect(() => {
-  //   if (listing && listing.images && listing.images.length > 0) {
-  //     // Wait for next tick to ensure DOM is ready
-  //     const timer = setTimeout(() => {
-  //       // Check if jQuery and slick are available
-  //       if (typeof window !== "undefined" && (window as any).$) {
-  //         const $ = (window as any).$;
-  //         // Initialize the slick carousel
-  //         const $slider = $(".ltn__image-slider-5-active");
-  //         if ($slider.length && typeof $slider.slick === "function") {
-  //           // Destroy existing instance if any
-  //           if ($slider.hasClass("slick-initialized")) {
-  //             $slider.slick("unslick");
-  //           }
-  //           // Initialize slick
-  //           $slider.slick({
-  //             dots: false,
-  //             arrows: true,
-  //             infinite: true,
-  //             speed: 300,
-  //             slidesToShow: 1,
-  //             slidesToScroll: 1,
-  //             prevArrow:
-  //               '<a class="slick-prev"><i class="fas fa-arrow-left" alt="Arrow Icon"></i></a>',
-  //             nextArrow:
-  //               '<a class="slick-next"><i class="fas fa-arrow-right" alt="Arrow Icon"></i></a>',
-  //           });
-  //         }
-  //       }
-  //     }, 100);
-
-  //     return () => {
-  //       clearTimeout(timer);
-  //       // Cleanup slick on unmount
-  //       if (typeof window !== "undefined" && (window as any).$) {
-  //         const $ = (window as any).$;
-  //         const $slider = $(".ltn__image-slider-5-active");
-  //         if ($slider.length && $slider.hasClass("slick-initialized")) {
-  //           $slider.slick("unslick");
-  //         }
-  //       }
-  //     };
-  //   }
-  // }, [listing]);
-
+ 
   const backendBaseUrl = (
     process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api"
   ).replace("/api", "");
@@ -331,7 +289,6 @@ export default function ListingDetailPage() {
                )}
 
                {/* LAND DETAILS */}
-               {/* LAND DETAILS */}
                {listing.category === "LAND" && listing.landDetails && (
                  <>
                    <h4 className="title-2 mb-3">Land Details</h4>
@@ -496,12 +453,6 @@ export default function ListingDetailPage() {
 
                        {/* Right Column */}
                        <div className="col-12 col-md-6">
-                         {listing.machineDetails.specifications && (
-                           <p>
-                             <strong>Specifications:</strong>{" "}
-                             {listing.machineDetails.specifications}
-                           </p>
-                         )}
                          {listing.machineDetails.serviceHistory !==
                            undefined && (
                            <p>
@@ -511,12 +462,7 @@ export default function ListingDetailPage() {
                                : "No"}
                            </p>
                          )}
-                         {listing.machineDetails.reasonForSale && (
-                           <p>
-                             <strong>Reason for Sale:</strong>{" "}
-                             {listing.machineDetails.reasonForSale}
-                           </p>
-                         )}
+                       
                          {listing.machineDetails.sparePartsAvailability && (
                            <p>
                              <strong>Spare Parts Availability:</strong>{" "}
@@ -529,12 +475,6 @@ export default function ListingDetailPage() {
                              {listing.machineDetails.currentLocation}
                            </p>
                          )}
-                         {listing.machineDetails.additionalInformation && (
-                           <p>
-                             <strong>Additional Information:</strong>{" "}
-                             {listing.machineDetails.additionalInformation}
-                           </p>
-                         )}
                          {listing.machineDetails.customFeatures?.length > 0 && (
                            <p>
                              <strong>Custom Features:</strong>{" "}
@@ -543,6 +483,28 @@ export default function ListingDetailPage() {
                          )}
                        </div>
                      </div>
+                   </div>
+                   {/* Standalone long text fields */}
+                   <div className="row">
+                    <div className=" col-md-6"> 
+
+
+                   {listing.machineDetails.specifications && (
+                     <p className="mt-3">
+                       <h4 className="title-2 mb-10">Specifications:</h4>
+                       {listing.machineDetails.specifications}
+                     </p>
+                   )}
+                   {listing.machineDetails.reasonForSale && (
+                     <p className="mt-2">
+                       <h4 className="title-2 mb-10">
+                         Additional Information:
+                       </h4>
+                 
+                       {listing.machineDetails.reasonForSale}
+                     </p>
+                   )}
+                    </div>
                    </div>
                  </>
                )}

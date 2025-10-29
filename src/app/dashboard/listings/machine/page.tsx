@@ -135,7 +135,7 @@ export default function MachineListingsPage() {
         <div className="body-wrapper">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+            className=" mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -534,7 +534,7 @@ export default function MachineListingsPage() {
                       >
                         {deleteMutation.isPending ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                            
                             Deleting...
                           </>
                         ) : (

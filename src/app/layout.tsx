@@ -107,11 +107,11 @@ export default function RootLayout({
         </ReactQueryProvider>
 
         {/* Scripts loaded after hydration for faster routing */}
-        <Script src="/js/jquery.js" strategy="afterInteractive" />
-        <Script src="/js/popper.min.js" strategy="afterInteractive" />
-        <Script src="/js/bootstrap.min.js" strategy="afterInteractive" />
-        <Script src="/js/plugins.js" strategy="afterInteractive" />
-        <Script src="/js/main.js" strategy="afterInteractive" />
+   {/* <Script src="/js/jquery.js" strategy="afterInteractive" /> */}
+        {/* <Script src="/js/popper.min.js" strategy="afterInteractive" /> */}
+         {/* <Script src="/js/bootstrap.min.js" strategy="afterInteractive" />  */}
+        <Script src="/js/plugins.js" strategy="afterInteractive" /> 
+        <Script src="/js/main.js" strategy="afterInteractive" /> 
       </body>
     </html>
   );

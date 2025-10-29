@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { ListingCategory } from "../types/listings/common";
 import { useListingsStore } from "@/store/listingsStore";
 import toast from "react-hot-toast";
-import { FaDeleteLeft } from "react-icons/fa6";
+
 import { FaTrash } from "react-icons/fa";
 
 export default function AddListingPage() {
@@ -161,7 +161,7 @@ export default function AddListingPage() {
 
       <div className="body-wrapper">
         <div
-          className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+          className="mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
           data-bs-bg="img/bg/14.jpg"
         >
           <div className="container">
@@ -425,7 +425,7 @@ export default function AddListingPage() {
                                   cursor: "pointer",
                                 }}
                               >
-                                <FaTrash/>
+                                <FaTrash />
                               </button>
                             </div>
                           ))}
@@ -433,7 +433,7 @@ export default function AddListingPage() {
                         {/* ===================== */}
                         {/* 🎥 Video upload */}
                         {/* ===================== */}
-                    
+
                         <h6>Video Upload</h6>
                         <input
                           type="file"
@@ -491,7 +491,7 @@ export default function AddListingPage() {
                             </div>
                           ))}
                         </div>
-                     
+
                         <div className="btn-wrapper text-center--- mt-0">
                           <a
                             href="#"

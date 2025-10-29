@@ -14,6 +14,7 @@ import {
 import { useAddHouse } from "@/hooks/useHouses";
 import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
+import { MoonLoader } from "react-spinners";
 
 
 
@@ -139,10 +140,9 @@ export default function HouseListingForm() {
       </Head>
 
       <div className="body-wrapper">
-     
         {/* BREADCRUMB AREA START */}
         <div
-          className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+          className="mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
           data-bs-bg="img/bg/14.jpg"
         >
           <div className="container">
@@ -503,42 +503,61 @@ export default function HouseListingForm() {
                       </div>
                     </div>
 
-                   <div className="mt-3">
-    <h6>Custom Features</h6>
-    <div className="row">
-      <div className="col-md-8">
-        <input
-          type="text"
-          value={currentFeature}
-          onChange={(e) => setCurrentFeature(e.target.value)}
-          onKeyPress={(e) => { if (e.key === "Enter") { e.preventDefault(); handleAddCustomFeature(); } }}
-          placeholder="Add custom feature"
-          className="input-item"
-        />
-      </div>
-      <div className="col-md-4">
-        <button type="button" className="btn theme-btn-1 w-100" onClick={handleAddCustomFeature}>
-          Add
-        </button>
-      </div>
-    </div>
+                    <div className="mt-3">
+                      <h6>Custom Features</h6>
+                      <div className="row">
+                        <div className="col-md-8">
+                          <input
+                            type="text"
+                            value={currentFeature}
+                            onChange={(e) => setCurrentFeature(e.target.value)}
+                            onKeyPress={(e) => {
+                              if (e.key === "Enter") {
+                                e.preventDefault();
+                                handleAddCustomFeature();
+                              }
+                            }}
+                            placeholder="Add custom feature"
+                            className="input-item"
+                          />
+                        </div>
+                        <div className="col-md-4">
+                          <button
+                            type="button"
+                            className="btn theme-btn-1 w-100"
+                            onClick={handleAddCustomFeature}
+                          >
+                            Add
+                          </button>
+                        </div>
+                      </div>
 
-    <div className="mt-2 d-flex flex-wrap gap-2">
-      {houseFormData.features?.map((feature, i) => (
-        <span key={i} className="badge bg-primary d-flex align-items-center">
-          {feature}
-          <button
-            type="button"
-            onClick={() => handleFeatureToggle("features", feature)}
-            style={{ background: "none", border: "none", color: "white", cursor: "pointer", marginLeft: "4px" }}
-          >
-            ×
-          </button>
-        </span>
-      ))}
-    </div>
-  </div>
-
+                      <div className="mt-2 d-flex flex-wrap gap-2">
+                        {houseFormData.features?.map((feature, i) => (
+                          <span
+                            key={i}
+                            className="badge bg-primary d-flex align-items-center"
+                          >
+                            {feature}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleFeatureToggle("features", feature)
+                              }
+                              style={{
+                                background: "none",
+                                border: "none",
+                                color: "white",
+                                cursor: "pointer",
+                                marginLeft: "4px",
+                              }}
+                            >
+                              ×
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    </div>
 
                     {/* Additional Information */}
                     <div className="ltn__apartments-tab-content-inner mt-40">
@@ -577,7 +596,7 @@ export default function HouseListingForm() {
                       >
                         {isLoading ? (
                           <>
-                            <FaSpinner className="" />
+                            <MoonLoader size={20} />
                             Submitting...
                           </>
                         ) : (
@@ -589,10 +608,8 @@ export default function HouseListingForm() {
                 </div>
               </div>
             </div>
-            </div>
           </div>
-
-  
+        </div>
 
         {/* APPOINTMENT AREA END */}
       </div>

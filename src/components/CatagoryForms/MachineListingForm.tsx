@@ -105,14 +105,14 @@ export default function MachineListingForm() {
   };
 
   const handleStandardFeatureToggle = (feature: string) => {
-    const currentFeatures = machineFormData.features || [];
+    const currentFeatures = machineFormData.customFeatures || [];
     if (currentFeatures.includes(feature)) {
       setMachineFormData({
-        features: currentFeatures.filter((f) => f !== feature),
+        customFeatures: currentFeatures.filter((f) => f !== feature),
       });
     } else {
       setMachineFormData({
-        features: [...currentFeatures, feature],
+        customFeatures: [...currentFeatures, feature],
       });
     }
   };
@@ -120,10 +120,13 @@ export default function MachineListingForm() {
   const handleAddFeature = () => {
     if (
       currentFeature.trim() &&
-      !machineFormData.features?.includes(currentFeature.trim())
+      !machineFormData.customFeatures?.includes(currentFeature.trim())
     ) {
       setMachineFormData({
-        features: [...(machineFormData.features || []), currentFeature.trim()],
+        customFeatures: [
+          ...(machineFormData.customFeatures || []),
+          currentFeature.trim(),
+        ],
       });
       setCurrentFeature("");
     }
@@ -131,8 +134,8 @@ export default function MachineListingForm() {
 
   const handleRemoveFeature = (index: number) => {
     const updatedFeatures =
-      machineFormData.features?.filter((_, i) => i !== index) || [];
-    setMachineFormData({ features: updatedFeatures });
+      machineFormData.customFeatures?.filter((_, i) => i !== index) || [];
+    setMachineFormData({ customFeatures: updatedFeatures });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -249,7 +252,7 @@ export default function MachineListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={machineFormData.condition}
+                              value={machineFormData.condition || ""}
                               onChange={(e) =>
                                 handleInputChange("condition", e.target.value)
                               }
@@ -343,7 +346,9 @@ export default function MachineListingForm() {
                         <div className="col-md-6">
                           <div className="input-item">
                             <select
-                              value={machineFormData.sparePartsAvailability}
+                              value={
+                                machineFormData.sparePartsAvailability || ""
+                              }
                               onChange={(e) =>
                                 handleInputChange(
                                   "sparePartsAvailability",
@@ -437,7 +442,7 @@ export default function MachineListingForm() {
                                 <input
                                   type="checkbox"
                                   checked={
-                                    machineFormData.features?.includes(
+                                    machineFormData.customFeatures?.includes(
                                       feature
                                     ) || false
                                   }
@@ -466,7 +471,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -496,7 +501,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -526,7 +531,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -556,7 +561,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -610,7 +615,7 @@ export default function MachineListingForm() {
                       </div>
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
-                        {machineFormData.features
+                        {machineFormData.customFeatures
                           ?.filter((f: any) => !allStandardFeatures.includes(f))
                           .map((feature, index) => (
                             <span
@@ -638,21 +643,21 @@ export default function MachineListingForm() {
                                 onClick={() => {
                                   // Get all custom features (non-standard)
                                   const customFeatures =
-                                    machineFormData.features?.filter(
+                                    machineFormData.customFeatures?.filter(
                                       (f) => !allStandardFeatures.includes(f)
                                     ) || [];
 
                                   // Find the actual feature to remove from the custom features array
                                   const featureToRemove = customFeatures[index];
 
-                                  // Remove from main features array
+                                  // Remove from customFeatures array
                                   const updatedFeatures =
-                                    machineFormData.features?.filter(
+                                    machineFormData.customFeatures?.filter(
                                       (f) => f !== featureToRemove
                                     ) || [];
 
                                   setMachineFormData({
-                                    features: updatedFeatures,
+                                    customFeatures: updatedFeatures,
                                   });
                                 }}
                                 aria-label="Remove"

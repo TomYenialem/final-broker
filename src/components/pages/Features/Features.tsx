@@ -4,7 +4,7 @@ import Link from "next/link";
 import Slider from "react-slick";
 import { useDashboardStats } from "@/hooks/useDashboardStats";
 
-// Import slick carousel CSS
+// Import slick carousel CSS - using react-slick's built-in CSS handling
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
@@ -63,7 +63,6 @@ export default function RecentListingsCarousel() {
           {recentListings.map((property) => (
             <div key={property.id} className="px-2">
               <div className="ltn__product-item ltn__product-item-4 text-center--- position-relative">
-                
                 {/* For Sale Badge */}
                 <div className="position-absolute top-0 end-0 m-2">
                   <span className="badge bg-success">For Sale</span>
@@ -72,7 +71,7 @@ export default function RecentListingsCarousel() {
                 <div className="product-img position-relative">
                   <Link href={`/product-details/${property.id}`}>
                     <Image
-                      src={getImageUrl(property.images)}
+                      src={getImageUrl((property as any).images)}
                       alt={property.title}
                       width={400}
                       height={300}

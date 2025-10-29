@@ -26,6 +26,7 @@ export default function EditLandListingPage() {
   const [status, setStatus] = useState("ACTIVE");
   const [province, setProvince] = useState("");
   const [municipality, setMunicipality] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
   const [images, setImages] = useState<string[]>([]);
 
   // Land details
@@ -33,12 +34,26 @@ export default function EditLandListingPage() {
   const [areaUnit, setAreaUnit] = useState("SQUARE_METERS");
   const [topography, setTopography] = useState("");
   const [landPurpose, setLandPurpose] = useState("");
-  const [hasWaterAccess, setHasWaterAccess] = useState(false);
-  const [hasElectricityAccess, setHasElectricityAccess] = useState(false);
-  const [hasRoadAccess, setHasRoadAccess] = useState(false);
+  const [distanceFromMainRoad, setDistanceFromMainRoad] = useState("");
+  const [isDemarcated, setIsDemarcated] = useState(false);
+  const [documentType, setDocumentType] = useState("");
+
+  // Agricultural fields
+  const [waterSource, setWaterSource] = useState("");
+  const [hasIrrigationSystem, setHasIrrigationSystem] = useState(false);
   const [soilType, setSoilType] = useState("");
-  const [vegetation, setVegetation] = useState("");
-  const [nearbyFacilities, setNearbyFacilities] = useState("");
+  const [soilTested, setSoilTested] = useState(false);
+  const [previousUse, setPreviousUse] = useState("");
+  const [agriculturalSupport, setAgriculturalSupport] = useState("");
+  const [climateInfo, setClimateInfo] = useState("");
+
+  // Residential/Commercial fields
+  const [zoningType, setZoningType] = useState("");
+  const [electricityAccess, setElectricityAccess] = useState("");
+  const [waterAccess, setWaterAccess] = useState("");
+  const [sanitationAccess, setSanitationAccess] = useState("");
+  const [securityInfo, setSecurityInfo] = useState("");
+
   const [additionalInformation, setAdditionalInformation] = useState("");
 
   const backendBaseUrl = (
@@ -62,6 +77,7 @@ export default function EditLandListingPage() {
       setStatus(listing.status || "ACTIVE");
       setProvince(listing.province || "");
       setMunicipality(listing.municipality || "");
+      setNeighborhood(listing.neighborhood || "");
       setImages(listing.images || []);
 
       // Set land details
@@ -71,12 +87,28 @@ export default function EditLandListingPage() {
         setAreaUnit(landDetails.areaUnit || "SQUARE_METERS");
         setTopography(landDetails.topography || "");
         setLandPurpose(landDetails.landPurpose || "");
-        setHasWaterAccess(landDetails.hasWaterAccess || false);
-        setHasElectricityAccess(landDetails.hasElectricityAccess || false);
-        setHasRoadAccess(landDetails.hasRoadAccess || false);
+        setDistanceFromMainRoad(
+          landDetails.distanceFromMainRoad?.toString() || ""
+        );
+        setIsDemarcated(landDetails.isDemarcated || false);
+        setDocumentType(landDetails.documentType || "");
+
+        // Agricultural fields
+        setWaterSource(landDetails.waterSource || "");
+        setHasIrrigationSystem(landDetails.hasIrrigationSystem || false);
         setSoilType(landDetails.soilType || "");
-        setVegetation(landDetails.vegetation || "");
-        setNearbyFacilities(landDetails.nearbyFacilities || "");
+        setSoilTested(landDetails.soilTested || false);
+        setPreviousUse(landDetails.previousUse || "");
+        setAgriculturalSupport(landDetails.agriculturalSupport || "");
+        setClimateInfo(landDetails.climateInfo || "");
+
+        // Residential/Commercial fields
+        setZoningType(landDetails.zoningType || "");
+        setElectricityAccess(landDetails.electricityAccess || "");
+        setWaterAccess(landDetails.waterAccess || "");
+        setSanitationAccess(landDetails.sanitationAccess || "");
+        setSecurityInfo(landDetails.securityInfo || "");
+
         setAdditionalInformation(landDetails.additionalInformation || "");
       }
     } catch (error: any) {
@@ -101,23 +133,35 @@ export default function EditLandListingPage() {
         status,
         province,
         municipality,
+        neighborhood,
         landDetails: {
           totalArea: totalArea ? parseFloat(totalArea) : undefined,
           areaUnit,
-          topography,
+          topography: topography || undefined,
           landPurpose,
-          hasWaterAccess,
-          hasElectricityAccess,
-          hasRoadAccess,
-          soilType,
-          vegetation,
-          nearbyFacilities,
-          additionalInformation,
+          distanceFromMainRoad: distanceFromMainRoad
+            ? parseFloat(distanceFromMainRoad)
+            : undefined,
+          isDemarcated,
+          documentType: documentType || undefined,
+          waterSource: waterSource || undefined,
+          hasIrrigationSystem,
+          soilType: soilType || undefined,
+          soilTested,
+          previousUse: previousUse || undefined,
+          agriculturalSupport: agriculturalSupport || undefined,
+          climateInfo: climateInfo || undefined,
+          zoningType: zoningType || undefined,
+          electricityAccess: electricityAccess || undefined,
+          waterAccess: waterAccess || undefined,
+          sanitationAccess: sanitationAccess || undefined,
+          securityInfo: securityInfo || undefined,
+          additionalInformation: additionalInformation || undefined,
         },
       });
 
       toast.success("Listing updated successfully!");
-      router.push("/dashboard");
+      router.push(`/listings/${id}`);
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -312,6 +356,16 @@ export default function EditLandListingPage() {
                             />
                           </div>
                         </div>
+                        <div className="col-md-12">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Neighborhood"
+                              value={neighborhood}
+                              onChange={(e) => setNeighborhood(e.target.value)}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
 
@@ -368,7 +422,7 @@ export default function EditLandListingPage() {
                               value={landPurpose}
                               onChange={(e) => setLandPurpose(e.target.value)}
                             >
-                              <option value="">Land Purpose</option>
+                              <option value="">Land Purpose *</option>
                               <option value="RESIDENTIAL">Residential</option>
                               <option value="COMMERCIAL">Commercial</option>
                               <option value="INDUSTRIAL">Industrial</option>
@@ -377,51 +431,74 @@ export default function EditLandListingPage() {
                             </select>
                           </div>
                         </div>
+                        <div className="col-md-6">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Distance from Main Road (meters)"
+                              value={distanceFromMainRoad}
+                              onChange={(e) =>
+                                setDistanceFromMainRoad(e.target.value)
+                              }
+                            />
+                      </div>
+                    </div>
+                        <div className="col-md-6">
+                        <label className="checkbox-item">
+                            Is Demarcated
+                          <input
+                            type="checkbox"
+                              checked={isDemarcated}
+                            onChange={(e) =>
+                                setIsDemarcated(e.target.checked)
+                            }
+                          />
+                          <span className="checkmark"></span>
+                        </label>
+                      </div>
+                        <div className="col-md-6">
+                          <div className="input-item">
+                            <select
+                              className="nice-select"
+                              value={documentType}
+                              onChange={(e) => setDocumentType(e.target.value)}
+                            >
+                              <option value="">Document Type</option>
+                              <option value="TITLE_DEED">Title Deed</option>
+                              <option value="LEASE">Lease</option>
+                              <option value="PERMIT">Permit</option>
+                              <option value="OTHER">Other</option>
+                            </select>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
-                    <h4 className="title-2 mt-4">Access & Infrastructure</h4>
+                    <h4 className="title-2 mt-4">Agricultural Fields</h4>
                     <div className="row">
-                      <div className="col-md-4">
+                      <div className="col-md-6">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <input
+                            type="text"
+                            placeholder="Water Source"
+                            value={waterSource}
+                            onChange={(e) => setWaterSource(e.target.value)}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-md-6">
                         <label className="checkbox-item">
-                          Water Access
+                          Has Irrigation System
                           <input
                             type="checkbox"
-                            checked={hasWaterAccess}
+                            checked={hasIrrigationSystem}
                             onChange={(e) =>
-                              setHasWaterAccess(e.target.checked)
+                              setHasIrrigationSystem(e.target.checked)
                             }
                           />
                           <span className="checkmark"></span>
                         </label>
                       </div>
-                      <div className="col-md-4">
-                        <label className="checkbox-item">
-                          Electricity Access
-                          <input
-                            type="checkbox"
-                            checked={hasElectricityAccess}
-                            onChange={(e) =>
-                              setHasElectricityAccess(e.target.checked)
-                            }
-                          />
-                          <span className="checkmark"></span>
-                        </label>
-                      </div>
-                      <div className="col-md-4">
-                        <label className="checkbox-item">
-                          Road Access
-                          <input
-                            type="checkbox"
-                            checked={hasRoadAccess}
-                            onChange={(e) => setHasRoadAccess(e.target.checked)}
-                          />
-                          <span className="checkmark"></span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className="row mt-3">
                       <div className="col-md-6">
                         <div className="input-item">
                           <select
@@ -439,30 +516,130 @@ export default function EditLandListingPage() {
                         </div>
                       </div>
                       <div className="col-md-6">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
+                        <label className="checkbox-item">
+                          Soil Tested
                           <input
-                            type="text"
-                            placeholder="Vegetation"
-                            value={vegetation}
-                            onChange={(e) => setVegetation(e.target.value)}
+                            type="checkbox"
+                            checked={soilTested}
+                            onChange={(e) => setSoilTested(e.target.checked)}
+                          />
+                          <span className="checkmark"></span>
+                        </label>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <textarea
+                            placeholder="Previous Use"
+                            value={previousUse}
+                            onChange={(e) => setPreviousUse(e.target.value)}
+                            rows={2}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <textarea
+                            placeholder="Agricultural Support"
+                            value={agriculturalSupport}
+                            onChange={(e) =>
+                              setAgriculturalSupport(e.target.value)
+                            }
+                            rows={2}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-md-12">
+                        <div className="input-item input-item-textarea ltn__custom-icon">
+                          <textarea
+                            placeholder="Climate Info"
+                            value={climateInfo}
+                            onChange={(e) => setClimateInfo(e.target.value)}
+                            rows={2}
                           />
                         </div>
                       </div>
                     </div>
 
+                    <h4 className="title-2 mt-4">
+                      Residential/Commercial Fields
+                    </h4>
                     <div className="row">
+                      <div className="col-md-6">
+                        <div className="input-item">
+                          <select
+                            className="nice-select"
+                            value={zoningType}
+                            onChange={(e) => setZoningType(e.target.value)}
+                          >
+                            <option value="">Zoning Type</option>
+                            <option value="RESIDENTIAL">Residential</option>
+                            <option value="COMMERCIAL">Commercial</option>
+                            <option value="INDUSTRIAL">Industrial</option>
+                            <option value="MIXED">Mixed</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="input-item">
+                          <select
+                            className="nice-select"
+                            value={electricityAccess}
+                            onChange={(e) =>
+                              setElectricityAccess(e.target.value)
+                            }
+                          >
+                            <option value="">Electricity Access</option>
+                            <option value="CONNECTED">Connected</option>
+                            <option value="NEARBY">Nearby</option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="input-item">
+                          <select
+                            className="nice-select"
+                            value={waterAccess}
+                            onChange={(e) => setWaterAccess(e.target.value)}
+                          >
+                            <option value="">Water Access</option>
+                            <option value="CONNECTED">Connected</option>
+                            <option value="NEARBY">Nearby</option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="col-md-6">
+                        <div className="input-item">
+                          <select
+                            className="nice-select"
+                            value={sanitationAccess}
+                            onChange={(e) =>
+                              setSanitationAccess(e.target.value)
+                            }
+                          >
+                            <option value="">Sanitation Access</option>
+                            <option value="CONNECTED">Connected</option>
+                            <option value="NEARBY">Nearby</option>
+                            <option value="NOT_AVAILABLE">Not Available</option>
+                          </select>
+                        </div>
+                      </div>
                       <div className="col-md-12">
                         <div className="input-item input-item-textarea ltn__custom-icon">
                           <textarea
-                            placeholder="Nearby Facilities"
-                            value={nearbyFacilities}
-                            onChange={(e) =>
-                              setNearbyFacilities(e.target.value)
-                            }
-                            rows={3}
+                            placeholder="Security Info"
+                            value={securityInfo}
+                            onChange={(e) => setSecurityInfo(e.target.value)}
+                            rows={2}
                           />
                         </div>
                       </div>
+                    </div>
+
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Additional Information</h6>
+                      <div className="row">
                       <div className="col-md-12">
                         <div className="input-item input-item-textarea ltn__custom-icon">
                           <textarea
@@ -473,6 +650,7 @@ export default function EditLandListingPage() {
                             }
                             rows={3}
                           />
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -598,6 +776,3 @@ export default function EditLandListingPage() {
     </ProtectedRoute>
   );
 }
-
-
-

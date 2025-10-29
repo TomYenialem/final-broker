@@ -67,5 +67,15 @@ export const authApi = {
     });
     return response.data;
   },
-};
 
+  // Verify reset token
+  verifyResetToken: async (data: {
+    token: string;
+  }): Promise<{ valid: boolean }> => {
+    const response = await apiClient.post<{ valid: boolean }>(
+      "/auth/verify-reset-token",
+      data
+    );
+    return response.data;
+  },
+};

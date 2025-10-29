@@ -73,4 +73,5 @@ export interface CarFormData {
   serviceHistory: boolean;
   reasonForSelling: string;
   features: string[];
+  customFeatures?: string[];
 }

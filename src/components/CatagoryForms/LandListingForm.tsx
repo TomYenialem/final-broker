@@ -53,14 +53,14 @@ export default function LandListingForm() {
   };
 
   const handleStandardFeatureToggle = (feature: string) => {
-    const currentFeatures = landFormData.features || [];
+    const currentFeatures = landFormData.customFeatures || [];
     if (currentFeatures.includes(feature)) {
       setLandFormData({
-        features: currentFeatures.filter((f) => f !== feature),
+        customFeatures: currentFeatures.filter((f) => f !== feature),
       });
     } else {
       setLandFormData({
-        features: [...currentFeatures, feature],
+        customFeatures: [...currentFeatures, feature],
       });
     }
   };
@@ -68,10 +68,13 @@ export default function LandListingForm() {
   const handleAddFeature = () => {
     if (
       currentFeature.trim() &&
-      !landFormData.features?.includes(currentFeature.trim())
+      !landFormData.customFeatures?.includes(currentFeature.trim())
     ) {
       setLandFormData({
-        features: [...(landFormData.features || []), currentFeature.trim()],
+        customFeatures: [
+          ...(landFormData.customFeatures || []),
+          currentFeature.trim(),
+        ],
       });
       setCurrentFeature("");
     }
@@ -79,8 +82,8 @@ export default function LandListingForm() {
 
   const handleRemoveFeature = (index: number) => {
     const updatedFeatures =
-      landFormData.features?.filter((_, i) => i !== index) || [];
-    setLandFormData({ features: updatedFeatures });
+      landFormData.customFeatures?.filter((_, i) => i !== index) || [];
+    setLandFormData({ customFeatures: updatedFeatures });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -96,7 +99,7 @@ export default function LandListingForm() {
           );
         },
         onError: (error: any) => {
-          console.log(error)
+          console.log(error);
           toast.error(
             error?.response?.data?.message || "Failed to add land listing."
           );
@@ -202,7 +205,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.landPurpose}
+                              value={landFormData.landPurpose || ""}
                               onChange={(e) =>
                                 handleInputChange("landPurpose", e.target.value)
                               }
@@ -235,7 +238,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.topography}
+                              value={landFormData.topography || ""}
                               onChange={(e) =>
                                 handleInputChange("topography", e.target.value)
                               }
@@ -251,7 +254,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.documentType}
+                              value={landFormData.documentType || ""}
                               onChange={(e) =>
                                 handleInputChange(
                                   "documentType",
@@ -335,7 +338,7 @@ export default function LandListingForm() {
                           <div className="col-md-6">
                             <div className="input-item">
                               <select
-                                value={landFormData.soilType}
+                                value={landFormData.soilType || ""}
                                 onChange={(e) =>
                                   handleInputChange("soilType", e.target.value)
                                 }
@@ -439,7 +442,7 @@ export default function LandListingForm() {
                           <div className="col-md-6">
                             <div className="input-item">
                               <select
-                                value={landFormData.zoningType}
+                                value={landFormData.zoningType || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "zoningType",
@@ -469,7 +472,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.electricityAccess}
+                                value={landFormData.electricityAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "electricityAccess",
@@ -497,7 +500,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.waterAccess}
+                                value={landFormData.waterAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "waterAccess",
@@ -525,7 +528,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.sanitationAccess}
+                                value={landFormData.sanitationAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "sanitationAccess",
@@ -581,8 +584,9 @@ export default function LandListingForm() {
                               <input
                                 type="checkbox"
                                 checked={
-                                  landFormData.features?.includes(feature) ||
-                                  false
+                                  landFormData.customFeatures?.includes(
+                                    feature
+                                  ) || false
                                 }
                                 onChange={() =>
                                   handleStandardFeatureToggle(feature)
@@ -632,7 +636,7 @@ export default function LandListingForm() {
                       </div>
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
-                        {landFormData.features
+                        {landFormData.customFeatures
                           ?.filter((f) => !STANDARD_LAND_FEATURES.includes(f))
                           .map((feature, i) => (
                             <span

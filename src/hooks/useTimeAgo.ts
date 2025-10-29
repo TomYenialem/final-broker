@@ -25,7 +25,8 @@ function formatTimeAgo(dateString: string) {
 
   for (const interval of intervals) {
     const count = Math.floor(seconds / interval.seconds);
-    if (count >= 1) return rtf.format(-count, interval.label);
+    if (count >= 1)
+      return rtf.format(-count, interval.label as Intl.RelativeTimeFormatUnit);
   }
 
   return "just now";

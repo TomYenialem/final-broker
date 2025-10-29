@@ -29,7 +29,7 @@ export const useAddHouse = () => {
       if (data.commonFormData.neighborhood) {
         formData.append("neighborhood", data.commonFormData.neighborhood);
       }
-     
+
       // ✅ Append uploaded images (backend expects "files")
       if (
         data.commonFormData.imageFiles &&
@@ -39,10 +39,13 @@ export const useAddHouse = () => {
           formData.append("files", file);
         });
       }
-      if(data.commonFormData.videoFiles && data.commonFormData.videoFiles.length>0){
-        data.commonFormData.videoFiles.forEach((files)=>{
-          formData.append("files",files)
-        })
+      if (
+        data.commonFormData.videoFiles &&
+        data.commonFormData.videoFiles.length > 0
+      ) {
+        data.commonFormData.videoFiles.forEach((files) => {
+          formData.append("files", files);
+        });
       }
 
       // ✅ Build the houseDetails object
@@ -69,6 +72,17 @@ export const useAddHouse = () => {
         securityFeatures: data.houseFormData.securityFeatures,
         interiorFeatures: data.houseFormData.interiorFeatures,
         exteriorFeatures: data.houseFormData.exteriorFeatures,
+
+        // Custom features (from "Additional Custom Features" input)
+        ...(data.houseFormData.features &&
+          data.houseFormData.features.length > 0 && {
+            customFeatures: data.houseFormData.features,
+          }),
+
+        // Additional information (from "Reason for Selling" field)
+        ...(data.houseFormData.reasonForSelling && {
+          additionalInformation: data.houseFormData.reasonForSelling,
+        }),
 
         // Distances (optional numbers)
         ...(data.houseFormData.distanceToCityCenter && {
@@ -112,8 +126,7 @@ export const useAddHouse = () => {
     // ✅ Handle errors
     onError: (error: any) => {
       console.error("Error adding house:", error);
-      console.log(error)
-  
+      console.log(error);
     },
   });
 

@@ -43,12 +43,15 @@ export default function EditCarListingPage() {
   const [status, setStatus] = useState("ACTIVE");
   const [province, setProvince] = useState("");
   const [municipality, setMunicipality] = useState("");
+  const [neighborhood, setNeighborhood] = useState("");
   const [images, setImages] = useState<string[]>([]);
 
   // Car details
   const [make, setMake] = useState("");
   const [model, setModel] = useState("");
+  const [trimLevel, setTrimLevel] = useState("");
   const [manufactureYear, setManufactureYear] = useState("");
+  const [registrationYear, setRegistrationYear] = useState("");
   const [mileage, setMileage] = useState("");
   const [fuelType, setFuelType] = useState("");
   const [transmission, setTransmission] = useState("");
@@ -83,6 +86,7 @@ export default function EditCarListingPage() {
       setStatus(listing.status || "ACTIVE");
       setProvince(listing.province || "");
       setMunicipality(listing.municipality || "");
+      setNeighborhood(listing.neighborhood || "");
       setImages(listing.images || []);
 
       // Set car details
@@ -90,7 +94,9 @@ export default function EditCarListingPage() {
       if (carDetails) {
         setMake(carDetails.make || "");
         setModel(carDetails.model || "");
+        setTrimLevel(carDetails.trimLevel || "");
         setManufactureYear(carDetails.manufactureYear?.toString() || "");
+        setRegistrationYear(carDetails.registrationYear?.toString() || "");
         setMileage(carDetails.mileage?.toString() || "");
         setFuelType(carDetails.fuelType || "");
         setTransmission(carDetails.transmission || "");
@@ -126,33 +132,38 @@ export default function EditCarListingPage() {
         status,
         province,
         municipality,
-      });
-
-      // Update car details if they exist
-      await authApiClient.patch(`/car-listings/${id}`, {
+        neighborhood,
         carDetails: {
           make,
           model,
+          trimLevel: trimLevel || undefined,
           manufactureYear: manufactureYear
             ? parseInt(manufactureYear)
             : undefined,
-          mileage: mileage ? parseInt(mileage) : undefined,
+          registrationYear: registrationYear
+            ? parseInt(registrationYear)
+            : undefined,
+          mileage: mileage ? parseFloat(mileage) : undefined,
           fuelType,
           transmission,
           condition,
-          color,
-          interiorType,
-          vehicleOrigin,
+          color: color || undefined,
+          interiorType: interiorType || undefined,
+          vehicleOrigin: vehicleOrigin || undefined,
           customsStatus,
-          serviceHistory,
-          reasonForSelling,
+          serviceHistory: serviceHistory
+            ? typeof serviceHistory === "boolean"
+              ? serviceHistory
+              : serviceHistory === "true"
+            : undefined,
+          reasonForSelling: reasonForSelling || undefined,
           features,
-          additionalInformation,
+          additionalInformation: additionalInformation || undefined,
         },
       });
 
       toast.success("Listing updated successfully!");
-      router.push("/dashboard");
+      router.push(`/listings/${id}`);
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -355,6 +366,16 @@ export default function EditCarListingPage() {
                             />
                           </div>
                         </div>
+                        <div className="col-md-12">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Neighborhood"
+                              value={neighborhood}
+                              onChange={(e) => setNeighborhood(e.target.value)}
+                            />
+                          </div>
+                        </div>
                       </div>
                     </div>
 
@@ -387,12 +408,33 @@ export default function EditCarListingPage() {
                           <div className="input-item input-item-textarea ltn__custom-icon">
                             <input
                               type="text"
-                              placeholder="Manufacture Year *"
+                              placeholder="Trim Level"
+                              value={trimLevel}
+                              onChange={(e) => setTrimLevel(e.target.value)}
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Manufacture Year"
                               value={manufactureYear}
                               onChange={(e) =>
                                 setManufactureYear(e.target.value)
                               }
-                              required
+                            />
+                          </div>
+                        </div>
+                        <div className="col-md-6">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <input
+                              type="text"
+                              placeholder="Registration Year"
+                              value={registrationYear}
+                              onChange={(e) =>
+                                setRegistrationYear(e.target.value)
+                              }
                             />
                           </div>
                         </div>
@@ -602,6 +644,3 @@ export default function EditCarListingPage() {
     </ProtectedRoute>
   );
 }
-
-
-

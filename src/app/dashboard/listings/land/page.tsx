@@ -391,73 +391,64 @@ export default function LandListingsPage() {
                                       </div>
 
                                       {/* Pagination */}
+                                      {data?.meta?.pages &&
+                                        data.meta.pages > 0 && (
                                       <div className="ltn__pagination-area text-center">
                                         <div className="ltn__pagination">
                                           <ul>
+                                                {page > 1 && (
                                             <li>
                                               <a
                                                 href="#"
                                                 onClick={(e) => {
                                                   e.preventDefault();
-                                                  if (page > 1)
-                                                    setPage(page - 1);
-                                                }}
-                                                className={
-                                                  page === 1 ? "disabled" : ""
-                                                }
-                                              >
-                                                <FaAngleDoubleLeft />
-                                              </a>
-                                            </li>
-                                            {Array.from(
-                                              {
-                                                length:
-                                                  data?.meta?.totalPages ?? 0,
-                                              },
-                                              (_, i) => i + 1
-                                            ).map((pageNum) => (
-                                              <li key={pageNum}>
-                                                <a
-                                                  href="#"
-                                                  onClick={(e) => {
-                                                    e.preventDefault();
-                                                    setPage(pageNum);
-                                                  }}
-                                                  className={
-                                                    page === pageNum
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  {pageNum}
-                                                </a>
-                                              </li>
-                                            ))}
-                                            <li>
-                                              <a
-                                                href="#"
-                                                onClick={(e) => {
-                                                  e.preventDefault();
-                                                  if (
-                                                    page <
-                                                    (data?.meta?.totalPages ??
-                                                      1)
-                                                  )
-                                                    setPage(page + 1);
-                                                }}
-                                                className={
-                                                  page ===
-                                                  (data?.meta?.totalPages ?? 1)
-                                                    ? "disabled"
-                                                    : ""
-                                                }
-                                              >
-                                                <FaAngleDoubleRight />
-                                              </a>
-                                            </li>
-                                          </ul>
-                                        </div>
-                                      </div>
+                                                        setPage(page - 1);
+                                                      }}
+                                                    >
+                                                      <FaAngleDoubleLeft />
+                                                    </a>
+                                                  </li>
+                                                )}
+                                                {Array.from(
+                                                  {
+                                                    length: data.meta.pages,
+                                                  },
+                                                  (_, i) => i + 1
+                                                ).map((pageNum) => (
+                                                  <li key={pageNum}>
+                                                    <a
+                                                      href="#"
+                                                      onClick={(e) => {
+                                                        e.preventDefault();
+                                                        setPage(pageNum);
+                                                      }}
+                                                      className={
+                                                        page === pageNum
+                                                          ? "active"
+                                                          : ""
+                                                      }
+                                                    >
+                                                      {pageNum}
+                                                    </a>
+                                                  </li>
+                                                ))}
+                                                {page < data.meta.pages && (
+                                                  <li>
+                                                    <a
+                                                      href="#"
+                                                      onClick={(e) => {
+                                                        e.preventDefault();
+                                                        setPage(page + 1);
+                                                      }}
+                                                    >
+                                                      <FaAngleDoubleRight />
+                                                    </a>
+                                                  </li>
+                                                )}
+                                              </ul>
+                                            </div>
+                                          </div>
+                                        )}
                                     </>
                                   ) : (
                                     <div className="text-center py-5">

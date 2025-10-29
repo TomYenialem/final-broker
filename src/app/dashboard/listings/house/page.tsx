@@ -260,8 +260,7 @@ export default function HouseListingsPage() {
                                   ) : data?.data?.length > 0 ? (
                                     <>
                                       <div className="ltn__my-properties-table table-responsive bg-light">
-                                        <table className="table  table-hover align-middle shadow-sm rounded overflow-hidden listingsss"
-                                        >
+                                        <table className="table  table-hover align-middle shadow-sm rounded overflow-hidden listingsss">
                                           <thead
                                             className="text-white"
                                             style={{
@@ -416,28 +415,27 @@ export default function HouseListingsPage() {
                                       </div>
 
                                       {/* Pagination */}
+                                      {data?.meta?.pages &&
+                                        data.meta.pages > 0 && (
                                       <div className="ltn__pagination-area text-center">
                                         <div className="ltn__pagination">
                                           <ul>
+                                                {page > 1 && (
                                             <li>
                                               <a
                                                 href="#"
                                                 onClick={(e) => {
                                                   e.preventDefault();
-                                                  if (page > 1)
                                                     setPage(page - 1);
                                                 }}
-                                                className={
-                                                  page === 1 ? "disabled" : ""
-                                                }
                                               >
                                                 <FaAngleDoubleLeft />
                                               </a>
                                             </li>
+                                                )}
                                             {Array.from(
                                               {
-                                                length:
-                                                  data?.meta?.totalPages ?? 0,
+                                                    length: data.meta.pages,
                                               },
                                               (_, i) => i + 1
                                             ).map((pageNum) => (
@@ -458,31 +456,23 @@ export default function HouseListingsPage() {
                                                 </a>
                                               </li>
                                             ))}
+                                                {page < data.meta.pages && (
                                             <li>
                                               <a
                                                 href="#"
                                                 onClick={(e) => {
                                                   e.preventDefault();
-                                                  if (
-                                                    page <
-                                                    (data?.meta?.totalPages ??
-                                                      1)
-                                                  )
                                                     setPage(page + 1);
                                                 }}
-                                                className={
-                                                  page ===
-                                                  (data?.meta?.totalPages ?? 1)
-                                                    ? "disabled"
-                                                    : ""
-                                                }
                                               >
                                                 <FaAngleDoubleRight />
                                               </a>
                                             </li>
+                                                )}
                                           </ul>
                                         </div>
                                       </div>
+                                        )}
                                     </>
                                   ) : (
                                     <div className="text-center py-5">

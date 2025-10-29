@@ -50,15 +50,17 @@ export default function CarListingForm() {
 
   const handleAddFeature = () => {
     const trimmedFeature = currentFeature.trim();
-    if (trimmedFeature && !carFormData.features.includes(trimmedFeature)) {
-      setCarFormData({ features: [...carFormData.features, trimmedFeature] });
+    const customFeatures = carFormData.customFeatures || [];
+    if (trimmedFeature && !customFeatures.includes(trimmedFeature)) {
+      setCarFormData({ customFeatures: [...customFeatures, trimmedFeature] });
       setCurrentFeature("");
     }
   };
 
   const handleRemoveFeature = (index: number) => {
+    const customFeatures = carFormData.customFeatures || [];
     setCarFormData({
-      features: carFormData.features.filter((_, i) => i !== index),
+      customFeatures: customFeatures.filter((_, i) => i !== index),
     });
   };
 
@@ -373,9 +375,8 @@ export default function CarListingForm() {
                       </div>
 
                       <div className="mt-3 d-flex flex-wrap gap-2">
-                        {carFormData.features
-                          .filter((f) => !STANDARD_FEATURES.includes(f))
-                          .map((feature, i) => (
+                        {(carFormData.customFeatures || []).map(
+                          (feature, i) => (
                             <span
                               key={i}
                               className="badge bg-primary d-flex align-items-center"
@@ -404,7 +405,8 @@ export default function CarListingForm() {
                                 ×
                               </button>
                             </span>
-                          ))}
+                          )
+                        )}
                       </div>
                     </div>
 

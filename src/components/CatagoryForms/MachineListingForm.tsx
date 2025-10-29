@@ -345,7 +345,9 @@ export default function MachineListingForm() {
                         <div className="col-md-6">
                           <div className="input-item">
                             <select
-                              value={machineFormData.sparePartsAvailability || ""}
+                              value={
+                                machineFormData.sparePartsAvailability || ""
+                              }
                               onChange={(e) =>
                                 handleInputChange(
                                   "sparePartsAvailability",

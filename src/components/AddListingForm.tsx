@@ -93,55 +93,51 @@ export default function AddListingPage() {
     });
   };
 
+  const handleVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
 
- const handleVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-   const files = Array.from(e.target.files || []);
+    const previewUrls = files.map((file) => URL.createObjectURL(file));
 
-   const previewUrls = files.map((file) => URL.createObjectURL(file));
+    setCommonFormData({
+      ...commonFormData,
+      videos: [...(commonFormData.videos || []), ...previewUrls],
+      videoFiles: [...(commonFormData.videoFiles || []), ...files],
+    });
+  };
 
-   setCommonFormData({
-     ...commonFormData,
-     videos: [...(commonFormData.videos || []), ...previewUrls],
-     videoFiles: [...(commonFormData.videoFiles || []), ...files],
-   });
- };
+  const handleRemoveVideo = (index: number) => {
+    const updatedPreviews = [...(commonFormData.videos || [])];
+    const updatedFiles = [...(commonFormData.videoFiles || [])];
+    updatedPreviews.splice(index, 1);
+    updatedFiles.splice(index, 1);
 
- const handleRemoveVideo = (index: number) => {
-   const updatedPreviews = [...(commonFormData.videos || [])];
-   const updatedFiles = [...(commonFormData.videoFiles || [])];
-   updatedPreviews.splice(index, 1);
-   updatedFiles.splice(index, 1);
+    setCommonFormData({
+      ...commonFormData,
+      videos: updatedPreviews,
+      videoFiles: updatedFiles,
+    });
+  };
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
 
-   setCommonFormData({
-     ...commonFormData,
-     videos: updatedPreviews,
-     videoFiles: updatedFiles,
-   });
- };
-   const handleSubmit = (e: React.FormEvent) => {
-     e.preventDefault();
+    if (!validateStep("liton_tab_3_3")) return;
 
-     if (!validateStep("liton_tab_3_3")) return;
+    switch (selectedCategory) {
+      case "CAR":
+        router.push("/dashboard/addlisting/car");
+        break;
+      case "LAND":
+        router.push("/dashboard/addlisting/land");
+        break;
+      case "HOUSE":
+        router.push("/dashboard/addlisting/house");
+        break;
+      case "MACHINE":
+        router.push("/dashboard/addlisting/machine");
+        break;
+    }
+  };
 
-     switch (selectedCategory) {
-       case "CAR":
-         router.push("/dashboard/addlisting/car");
-         break;
-       case "LAND":
-         router.push("/dashboard/addlisting/land");
-         break;
-       case "HOUSE":
-         router.push("/dashboard/addlisting/house");
-         break;
-       case "MACHINE":
-         router.push("/dashboard/addlisting/machine");
-         break;
-     }
-   };
-
-
-
-  
   return (
     <>
       <Head>
@@ -425,7 +421,7 @@ export default function AddListingPage() {
                                   cursor: "pointer",
                                 }}
                               >
-                                <FaTrash/>
+                                <FaTrash />
                               </button>
                             </div>
                           ))}
@@ -433,7 +429,7 @@ export default function AddListingPage() {
                         {/* ===================== */}
                         {/* 🎥 Video upload */}
                         {/* ===================== */}
-                    
+
                         <h6>Video Upload</h6>
                         <input
                           type="file"
@@ -491,7 +487,7 @@ export default function AddListingPage() {
                             </div>
                           ))}
                         </div>
-                     
+
                         <div className="btn-wrapper text-center--- mt-0">
                           <a
                             href="#"

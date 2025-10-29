@@ -101,14 +101,14 @@ export default function AddListingPage() {
 
    setCommonFormData({
      ...commonFormData,
-     videos: [...commonFormData.videos, ...previewUrls],
-     videoFiles: [...commonFormData.videoFiles, ...files],
+     videos: [...(commonFormData.videos || []), ...previewUrls],
+     videoFiles: [...(commonFormData.videoFiles || []), ...files],
    });
  };
 
  const handleRemoveVideo = (index: number) => {
-   const updatedPreviews = [...commonFormData.videos];
-   const updatedFiles = [...commonFormData.videoFiles];
+   const updatedPreviews = [...(commonFormData.videos || [])];
+   const updatedFiles = [...(commonFormData.videoFiles || [])];
    updatedPreviews.splice(index, 1);
    updatedFiles.splice(index, 1);
 

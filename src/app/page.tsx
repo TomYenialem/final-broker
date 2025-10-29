@@ -209,7 +209,7 @@ export default function Home() {
       const $ = (window as any).$;
 
       const timer = setTimeout(() => {
-        $("select.nice-select").each(function () {
+        $("select.nice-select").each(function (this: HTMLElement) {
           if ($(this).next(".nice-select").length) {
             $(this).niceSelect("destroy");
           }
@@ -219,19 +219,19 @@ export default function Home() {
 
         $("select[name='sortBy']")
           .off("change")
-          .on("change", function () {
+          .on("change", function (this: HTMLSelectElement) {
             const value = $(this).val() as string;
             handleSortChange(value);
           });
 
         $("select[name='limit']")
           .off("change")
-          .on("change", function () {
+          .on("change", function (this: HTMLSelectElement) {
             const value = parseInt($(this).val() as string);
             handleLimitChange(value);
           });
 
-        $("select.nice-select").each(function () {
+        $("select.nice-select").each(function (this: HTMLElement) {
           $(this).niceSelect("update");
         });
       }, 100);
@@ -1011,11 +1011,10 @@ export default function Home() {
                                   <button
                                     className="btn btn-sm theme-btn-2"
                                     onClick={() =>
-                                      document
+                                      (document
                                         .querySelector(
                                           ".ltn__search-widget input"
-                                        )
-                                        ?.focus()
+                                        ) as HTMLElement)?.focus()
                                     }
                                   >
                                     New Search

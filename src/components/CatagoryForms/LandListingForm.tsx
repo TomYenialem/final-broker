@@ -204,7 +204,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.landPurpose}
+                              value={landFormData.landPurpose || ""}
                               onChange={(e) =>
                                 handleInputChange("landPurpose", e.target.value)
                               }
@@ -237,7 +237,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.topography}
+                              value={landFormData.topography || ""}
                               onChange={(e) =>
                                 handleInputChange("topography", e.target.value)
                               }
@@ -253,7 +253,7 @@ export default function LandListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={landFormData.documentType}
+                              value={landFormData.documentType || ""}
                               onChange={(e) =>
                                 handleInputChange(
                                   "documentType",
@@ -337,7 +337,7 @@ export default function LandListingForm() {
                           <div className="col-md-6">
                             <div className="input-item">
                               <select
-                                value={landFormData.soilType}
+                                 value={landFormData.soilType || ""}
                                 onChange={(e) =>
                                   handleInputChange("soilType", e.target.value)
                                 }
@@ -441,7 +441,7 @@ export default function LandListingForm() {
                           <div className="col-md-6">
                             <div className="input-item">
                               <select
-                                value={landFormData.zoningType}
+                                 value={landFormData.zoningType || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "zoningType",
@@ -471,7 +471,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.electricityAccess}
+                                 value={landFormData.electricityAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "electricityAccess",
@@ -499,7 +499,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.waterAccess}
+                                 value={landFormData.waterAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "waterAccess",
@@ -527,7 +527,7 @@ export default function LandListingForm() {
                           <div className="col-md-4">
                             <div className="input-item">
                               <select
-                                value={landFormData.sanitationAccess}
+                                 value={landFormData.sanitationAccess || ""}
                                 onChange={(e) =>
                                   handleInputChange(
                                     "sanitationAccess",

@@ -71,7 +71,7 @@ export default function RecentListingsCarousel() {
                 <div className="product-img position-relative">
                   <Link href={`/product-details/${property.id}`}>
                     <Image
-                      src={getImageUrl(property.images)}
+                      src={getImageUrl((property as any).images)}
                       alt={property.title}
                       width={400}
                       height={300}

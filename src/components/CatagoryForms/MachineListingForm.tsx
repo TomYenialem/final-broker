@@ -251,7 +251,7 @@ export default function MachineListingForm() {
                         <div className="col-md-4">
                           <div className="input-item">
                             <select
-                              value={machineFormData.condition}
+                              value={machineFormData.condition || ""}
                               onChange={(e) =>
                                 handleInputChange("condition", e.target.value)
                               }
@@ -345,7 +345,7 @@ export default function MachineListingForm() {
                         <div className="col-md-6">
                           <div className="input-item">
                             <select
-                              value={machineFormData.sparePartsAvailability}
+                              value={machineFormData.sparePartsAvailability || ""}
                               onChange={(e) =>
                                 handleInputChange(
                                   "sparePartsAvailability",
@@ -468,7 +468,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -498,7 +498,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -528,7 +528,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }
@@ -558,7 +558,7 @@ export default function MachineListingForm() {
                                   <input
                                     type="checkbox"
                                     checked={
-                                      machineFormData.features?.includes(
+                                      machineFormData.customFeatures?.includes(
                                         feature
                                       ) || false
                                     }

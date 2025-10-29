@@ -557,8 +557,8 @@ export default function ListingDetailPage() {
                      <div className="col-12 mb-3">
                        <h5 className="mb-2">Interior Features</h5>
                        <div className="row">
-                         {listing.houseDetails.interiorFeatures.map(
-                           (feature, idx) => (
+                        {listing.houseDetails.interiorFeatures.map(
+                          (feature: string, idx: number) => (
                              <div
                                className="col-lg-4 col-md-6 mb-2"
                                key={`interior-${idx}`}
@@ -580,8 +580,8 @@ export default function ListingDetailPage() {
                      <div className="col-12 mb-3">
                        <h5 className="mb-2">Exterior Features</h5>
                        <div className="row">
-                         {listing.houseDetails.exteriorFeatures.map(
-                           (feature, idx) => (
+                        {listing.houseDetails.exteriorFeatures.map(
+                          (feature: string, idx: number) => (
                              <div
                                className="col-lg-4 col-md-6 mb-2"
                                key={`exterior-${idx}`}
@@ -603,8 +603,8 @@ export default function ListingDetailPage() {
                      <div className="col-12 mb-3">
                        <h5 className="mb-2">Security Features</h5>
                        <div className="row">
-                         {listing.houseDetails.securityFeatures.map(
-                           (feature, idx) => (
+                        {listing.houseDetails.securityFeatures.map(
+                          (feature: string, idx: number) => (
                              <div
                                className="col-lg-4 col-md-6 mb-2"
                                key={`security-${idx}`}
@@ -678,8 +678,8 @@ export default function ListingDetailPage() {
                        <div className="col-12 mb-3">
                          <div className="row">
                            {/* Predefined Features */}
-                           {listing.machineDetails.features?.map(
-                             (feature, idx) => (
+                          {listing.machineDetails.features?.map(
+                            (feature: string, idx: number) => (
                                <div
                                  className="col-lg-4 col-md-6 mb-2"
                                  key={`feature-${idx}`}
@@ -694,8 +694,8 @@ export default function ListingDetailPage() {
                            )}
 
                            {/* Custom Features */}
-                           {listing.machineDetails.customFeatures?.map(
-                             (feature, idx) => (
+                          {listing.machineDetails.customFeatures?.map(
+                            (feature: string, idx: number) => (
                                <div
                                  className="col-lg-4 col-md-6 mb-2"
                                  key={`custom-feature-${idx}`}
@@ -726,8 +726,8 @@ export default function ListingDetailPage() {
                          <div className="col-12 mb-3">
                            <h5 className="mb-2">Car Features</h5>
                            <div className="row">
-                             {listing.carDetails.features.map(
-                               (feature, idx) => (
+                            {listing.carDetails.features.map(
+                              (feature: string, idx: number) => (
                                  <div
                                    className="col-lg-4 col-md-6 mb-2"
                                    key={`car-feature-${idx}`}
@@ -767,8 +767,8 @@ export default function ListingDetailPage() {
                        <div className="col-12 mb-3">
                          <div className="row">
                            {/* Agricultural Support */}
-                           {listing.landDetails.agriculturalSupport?.map(
-                             (feature, idx) => (
+                          {listing.landDetails.agriculturalSupport?.map(
+                            (feature: string, idx: number) => (
                                <div
                                  className="col-lg-4 col-md-6 mb-2"
                                  key={`agri-${idx}`}
@@ -783,8 +783,8 @@ export default function ListingDetailPage() {
                            )}
 
                            {/* Custom Features */}
-                           {listing.landDetails.customFeatures?.map(
-                             (feature, idx) => (
+                          {listing.landDetails.customFeatures?.map(
+                            (feature: string, idx: number) => (
                                <div
                                  className="col-lg-4 col-md-6 mb-2"
                                  key={`custom-${idx}`}

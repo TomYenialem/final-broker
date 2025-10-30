@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Script from "next/script";
 import ConditionalHeader from "@/components/ConditionalHeader";
-import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
 import ReactQueryProvider from "./providers/ReactQueryProvider";
 
@@ -89,11 +88,8 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <ReactQueryProvider>
-          {/* Header */}
+          {/* Header & Footer (conditionally rendered based on route) */}
           <ConditionalHeader>{children}</ConditionalHeader>
-
-          {/* Footer */}
-          <Footer />
 
           {/* Toasts */}
           <Toaster
@@ -107,11 +103,11 @@ export default function RootLayout({
         </ReactQueryProvider>
 
         {/* Scripts loaded after hydration for faster routing */}
-   {/* <Script src="/js/jquery.js" strategy="afterInteractive" /> */}
+        {/* <Script src="/js/jquery.js" strategy="afterInteractive" /> */}
         {/* <Script src="/js/popper.min.js" strategy="afterInteractive" /> */}
-         {/* <Script src="/js/bootstrap.min.js" strategy="afterInteractive" />  */}
-        <Script src="/js/plugins.js" strategy="afterInteractive" /> 
-        <Script src="/js/main.js" strategy="afterInteractive" /> 
+        {/* <Script src="/js/bootstrap.min.js" strategy="afterInteractive" />  */}
+        <Script src="/js/plugins.js" strategy="afterInteractive" />
+        <Script src="/js/main.js" strategy="afterInteractive" />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import { usePublicListings } from "@/hooks/usePublicListings";
 import { FaSpinner } from "react-icons/fa";
@@ -35,12 +35,11 @@ export default function CatagoryDetail({
 
   const [houseFilters, setHouseFilters] = useState({
     houseType: "",
-    condition: "",
   });
 
   const [landFilters, setLandFilters] = useState({
-    landPurpose: "",
-    soilType: "",
+    landType: "",
+    zoning: "",
   });
 
   const [machineFilters, setMachineFilters] = useState({
@@ -79,46 +78,121 @@ export default function CatagoryDetail({
     scrollToTop();
   };
 
-  // Handle dynamic filters
-  const handleCarFilter = (filterType: string, value: string) => {
+  // Handle dynamic filters - wrapped in useCallback to prevent unnecessary re-renders
+  const handleCarFilter = useCallback((filterType: string, value: string) => {
     setCarFilters((prev) => ({ ...prev, [filterType]: value }));
     setFilters((prev) => ({
       ...prev,
       [`car_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToTop();
-  };
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
-  const handleHouseFilter = (filterType: string, value: string) => {
+  const handleHouseFilter = useCallback((filterType: string, value: string) => {
     setHouseFilters((prev) => ({ ...prev, [filterType]: value }));
     setFilters((prev) => ({
       ...prev,
       [`house_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToTop();
-  };
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
-  const handleLandFilter = (filterType: string, value: string) => {
+  const handleLandFilter = useCallback((filterType: string, value: string) => {
     setLandFilters((prev) => ({ ...prev, [filterType]: value }));
     setFilters((prev) => ({
       ...prev,
       [`land_${filterType}`]: value || undefined,
       page: 1,
     }));
-    scrollToTop();
-  };
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
-  const handleMachineFilter = (filterType: string, value: string) => {
-    setMachineFilters((prev) => ({ ...prev, [filterType]: value }));
-    setFilters((prev) => ({
-      ...prev,
-      [`machine_${filterType}`]: value || undefined,
+  const handleMachineFilter = useCallback(
+    (filterType: string, value: string) => {
+      setMachineFilters((prev) => ({ ...prev, [filterType]: value }));
+      setFilters((prev) => ({
+        ...prev,
+        [`machine_${filterType}`]: value || undefined,
+        page: 1,
+      }));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    },
+    []
+  );
+
+  // Update filters when category changes
+  useEffect(() => {
+    setFilters({
+      category: selectedCategory !== "All" ? selectedCategory : undefined,
+      status: "ACTIVE",
       page: 1,
-    }));
-    scrollToTop();
-  };
+      limit: 9,
+    });
+
+    // Reset all category-specific filters when category changes
+    setCarFilters({ condition: "", fuelType: "", transmission: "" });
+    setHouseFilters({ houseType: "" });
+    setLandFilters({ landType: "", zoning: "" });
+    setMachineFilters({ condition: "" });
+  }, [selectedCategory]);
+
+  // Initialize nice-select dropdowns and attach event handlers
+  useEffect(() => {
+    if (typeof window !== "undefined" && (window as any).$) {
+      const $ = (window as any).$;
+      const timer = setTimeout(() => {
+        // Destroy existing nice-select instances
+        $("select.nice-select").each(function (this: HTMLElement) {
+          if ($(this).next(".nice-select").length) {
+            $(this).niceSelect("destroy");
+          }
+        });
+
+        // Reinitialize nice-select
+        $("select.nice-select").niceSelect();
+
+        // Attach change event handlers to all category filter dropdowns
+        $("select[data-filter-type]")
+          .off("change")
+          .on("change", function (this: HTMLSelectElement) {
+            const filterType = $(this).attr("data-filter-type");
+            const filterCategory = $(this).attr("data-filter-category");
+            const value = $(this).val() as string;
+
+            console.log("Filter changed:", {
+              filterCategory,
+              filterType,
+              value,
+            });
+
+            // Call the appropriate filter handler based on category
+            if (filterCategory === "car") {
+              handleCarFilter(filterType!, value);
+            } else if (filterCategory === "house") {
+              handleHouseFilter(filterType!, value);
+            } else if (filterCategory === "land") {
+              handleLandFilter(filterType!, value);
+            } else if (filterCategory === "machine") {
+              handleMachineFilter(filterType!, value);
+            }
+          });
+      }, 100);
+
+      return () => {
+        clearTimeout(timer);
+        $("select[data-filter-type]").off("change");
+      };
+    }
+  }, [
+    selectedCategory,
+    data,
+    handleCarFilter,
+    handleHouseFilter,
+    handleLandFilter,
+    handleMachineFilter,
+  ]);
 
   // Pagination component
   const renderPagination = () => {
@@ -276,6 +350,8 @@ export default function CatagoryDetail({
                           <div className="short-by text-center">
                             <select
                               className="nice-select"
+                              data-filter-category="car"
+                              data-filter-type="condition"
                               value={carFilters.condition}
                               onChange={(e) =>
                                 handleCarFilter("condition", e.target.value)
@@ -283,10 +359,9 @@ export default function CatagoryDetail({
                             >
                               <option value="">All Conditions</option>
                               <option value="NEW">New</option>
-                              <option value="USED">Used</option>
-                              <option value="RECONDITIONED">
-                                Reconditioned
-                              </option>
+                              <option value="EXCELLENT">Excellent</option>
+                              <option value="GOOD">Good</option>
+                              <option value="NEEDS_REPAIR">Needs Repair</option>
                             </select>
                           </div>
                         </li>
@@ -294,6 +369,8 @@ export default function CatagoryDetail({
                           <div className="short-by text-center">
                             <select
                               className="nice-select"
+                              data-filter-category="car"
+                              data-filter-type="fuelType"
                               value={carFilters.fuelType}
                               onChange={(e) =>
                                 handleCarFilter("fuelType", e.target.value)
@@ -311,6 +388,8 @@ export default function CatagoryDetail({
                           <div className="short-by text-center">
                             <select
                               className="nice-select"
+                              data-filter-category="car"
+                              data-filter-type="transmission"
                               value={carFilters.transmission}
                               onChange={(e) =>
                                 handleCarFilter("transmission", e.target.value)
@@ -327,42 +406,25 @@ export default function CatagoryDetail({
 
                     {/* House Filters */}
                     {selectedCategory === "HOUSE" && (
-                      <>
-                        <li>
-                          <div className="short-by text-center">
-                            <select
-                              className="nice-select"
-                              value={houseFilters.houseType}
-                              onChange={(e) =>
-                                handleHouseFilter("houseType", e.target.value)
-                              }
-                            >
-                              <option value="">All House Types</option>
-                              <option value="DETACHED">Detached</option>
-                              <option value="TOWNHOUSE">Townhouse</option>
-                              <option value="VILLA">Villa</option>
-                              <option value="APARTMENT">Apartment</option>
-                            </select>
-                          </div>
-                        </li>
-                        <li>
-                          <div className="short-by text-center">
-                            <select
-                              className="nice-select"
-                              value={houseFilters.condition}
-                              onChange={(e) =>
-                                handleHouseFilter("condition", e.target.value)
-                              }
-                            >
-                              <option value="">All Conditions</option>
-                              <option value="NEW">New</option>
-                              <option value="EXCELLENT">Excellent</option>
-                              <option value="GOOD">Good</option>
-                              <option value="NEEDS_REPAIR">Needs Repair</option>
-                            </select>
-                          </div>
-                        </li>
-                      </>
+                      <li>
+                        <div className="short-by text-center">
+                          <select
+                            className="nice-select"
+                            data-filter-category="house"
+                            data-filter-type="houseType"
+                            value={houseFilters.houseType}
+                            onChange={(e) =>
+                              handleHouseFilter("houseType", e.target.value)
+                            }
+                          >
+                            <option value="">All House Types</option>
+                            <option value="DETACHED">Detached</option>
+                            <option value="TOWNHOUSE">Townhouse</option>
+                            <option value="VILLA">Villa</option>
+                            <option value="APARTMENT">Apartment</option>
+                          </select>
+                        </div>
+                      </li>
                     )}
 
                     {/* Land Filters */}
@@ -372,9 +434,11 @@ export default function CatagoryDetail({
                           <div className="short-by text-center">
                             <select
                               className="nice-select"
-                              value={landFilters.landPurpose}
+                              data-filter-category="land"
+                              data-filter-type="landType"
+                              value={landFilters.landType}
                               onChange={(e) =>
-                                handleLandFilter("landPurpose", e.target.value)
+                                handleLandFilter("landType", e.target.value)
                               }
                             >
                               <option value="">All Purposes</option>
@@ -389,15 +453,18 @@ export default function CatagoryDetail({
                           <div className="short-by text-center">
                             <select
                               className="nice-select"
-                              value={landFilters.soilType}
+                              data-filter-category="land"
+                              data-filter-type="zoning"
+                              value={landFilters.zoning}
                               onChange={(e) =>
-                                handleLandFilter("soilType", e.target.value)
+                                handleLandFilter("zoning", e.target.value)
                               }
                             >
-                              <option value="">All Soil Types</option>
-                              <option value="SANDY">Sandy</option>
-                              <option value="CLAY">Clay</option>
-                              <option value="LOAMY">Loamy</option>
+                              <option value="">All Zoning Types</option>
+                              <option value="RESIDENTIAL">Residential</option>
+                              <option value="COMMERCIAL">Commercial</option>
+                              <option value="INDUSTRIAL">Industrial</option>
+                              <option value="MIXED_USE">Mixed Use</option>
                             </select>
                           </div>
                         </li>
@@ -410,6 +477,8 @@ export default function CatagoryDetail({
                         <div className="short-by text-center">
                           <select
                             className="nice-select"
+                            data-filter-category="machine"
+                            data-filter-type="condition"
                             value={machineFilters.condition}
                             onChange={(e) =>
                               handleMachineFilter("condition", e.target.value)
@@ -459,6 +528,37 @@ export default function CatagoryDetail({
                                 <i className="fas fa-search"></i>
                               </button>
                             </form>
+
+                            {/* No Results Message under search field */}
+                            {!isLoading &&
+                              !isPageLoading &&
+                              !error &&
+                              data?.data &&
+                              data.data.length === 0 && (
+                                <div
+                                  className="alert alert-info mt-3"
+                                  style={{
+                                    padding: "12px 20px",
+                                    backgroundColor: "#fff3cd",
+                                    border: "1px solid #ffc107",
+                                    borderRadius: "4px",
+                                    color: "#856404",
+                                    fontSize: "14px",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "10px",
+                                  }}
+                                >
+                                  <i
+                                    className="fas fa-info-circle"
+                                    style={{ fontSize: "16px" }}
+                                  ></i>
+                                  <span>
+                                    <strong>No listings found.</strong> Try
+                                    adjusting your filters or search terms.
+                                  </span>
+                                </div>
+                              )}
                           </div>
                         </div>
 
@@ -478,7 +578,8 @@ export default function CatagoryDetail({
                           {!isLoading &&
                             !isPageLoading &&
                             !error &&
-                            data?.data && (
+                            data?.data &&
+                            data.data.length > 0 && (
                               <>
                                 {data.data.map((listing) => (
                                   <ListingCard
@@ -510,6 +611,37 @@ export default function CatagoryDetail({
                                 <i className="fas fa-search"></i>
                               </button>
                             </form>
+
+                            {/* No Results Message under search field */}
+                            {!isLoading &&
+                              !isPageLoading &&
+                              !error &&
+                              data?.data &&
+                              data.data.length === 0 && (
+                                <div
+                                  className="alert alert-info mt-3"
+                                  style={{
+                                    padding: "12px 20px",
+                                    backgroundColor: "#fff3cd",
+                                    border: "1px solid #ffc107",
+                                    borderRadius: "4px",
+                                    color: "#856404",
+                                    fontSize: "14px",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: "10px",
+                                  }}
+                                >
+                                  <i
+                                    className="fas fa-info-circle"
+                                    style={{ fontSize: "16px" }}
+                                  ></i>
+                                  <span>
+                                    <strong>No listings found.</strong> Try
+                                    adjusting your filters or search terms.
+                                  </span>
+                                </div>
+                              )}
                           </div>
                         </div>
 
@@ -529,7 +661,8 @@ export default function CatagoryDetail({
                           {!isLoading &&
                             !isPageLoading &&
                             !error &&
-                            data?.data && (
+                            data?.data &&
+                            data.data.length > 0 && (
                               <>
                                 {data.data.map((listing) => (
                                   <ListingCard

@@ -40,6 +40,7 @@ export default function CarListingForm() {
   const carFormData = useListingsStore((state) => state.carFormData);
   const setCarFormData = useListingsStore((state) => state.setCarFormData);
   const commonFormData = useListingsStore((state) => state.commonFormData);
+  const resetForm = useListingsStore((state) => state.reset);
   const { mutate: addCar, isLoading } = useAddCar();
 
   const [currentFeature, setCurrentFeature] = useState("");
@@ -81,6 +82,7 @@ export default function CarListingForm() {
       { commonFormData, carFormData },
       {
         onSuccess: (response: any) => {
+          resetForm(); // Reset all form data after successful submission
           router.push("/dashboard/listings/car");
           toast.success(response?.message || "Car listing added successfully!");
         },

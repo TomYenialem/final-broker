@@ -16,9 +16,6 @@ import toast from "react-hot-toast";
 import { FaSpinner } from "react-icons/fa";
 import { MoonLoader } from "react-spinners";
 
-
-
-
 const SECURITY_FEATURES = [
   "Gated Community",
   "Security Guards",
@@ -78,6 +75,7 @@ export default function HouseListingForm() {
   const houseFormData = useListingsStore((state) => state.houseFormData);
   const setHouseFormData = useListingsStore((state) => state.setHouseFormData);
   const commonFormData = useListingsStore((state) => state.commonFormData);
+  const resetForm = useListingsStore((state) => state.reset);
   const { mutate: addHouse, isLoading } = useAddHouse();
 
   const handleInputChange = (field: keyof HouseFormData, value: any) => {
@@ -115,6 +113,7 @@ export default function HouseListingForm() {
       { commonFormData, houseFormData },
       {
         onSuccess: (response: any) => {
+          resetForm(); // Reset all form data after successful submission
           router.push("/dashboard/listings/house");
           toast.success(
             response?.message || "House listing added successfully!"

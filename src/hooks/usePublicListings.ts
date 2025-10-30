@@ -168,7 +168,7 @@ export const usePublicListings = (filters: ListingFilters) => {
         // Note: machine_power is skipped as it maps to workingCapacity which needs special handling
 
         const url = `/listings/public?${params.toString()}`;
-        
+
         // Enhanced logging to track API calls
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         console.log("📡 API REQUEST INITIATED");
@@ -177,7 +177,7 @@ export const usePublicListings = (filters: ListingFilters) => {
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
 
         const response = await apiClient.get<ListingsResponse>(url);
-        
+
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
         console.log("✅ API RESPONSE RECEIVED");
         console.log("Total listings:", response.data.meta.total);
@@ -186,7 +186,7 @@ export const usePublicListings = (filters: ListingFilters) => {
         console.log("Total pages:", response.data.meta.totalPages);
         console.log("Listings count:", response.data.data.length);
         console.log("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-        
+
         return response.data;
       } catch (error: any) {
         console.error("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
@@ -198,7 +198,7 @@ export const usePublicListings = (filters: ListingFilters) => {
         throw error;
       }
     },
-    staleTime: 1000 * 60 * 5, 
+    staleTime: 1000 * 60 * 5,
     retry: 1,
   });
 };
@@ -225,9 +225,12 @@ function convertTransmissionToEnum(value: string): string | null {
 function convertVehicleConditionToEnum(value: string): string | null {
   const mapping: Record<string, string> = {
     New: "NEW",
+    Excellent: "EXCELLENT",
+    Good: "GOOD",
+    "Needs Repair": "NEEDS_REPAIR",
+    // Legacy mappings (if any old data exists)
     "Certified Pre-owned": "EXCELLENT",
     Used: "GOOD",
-    "Needs Repair": "NEEDS_REPAIR",
   };
   return mapping[value] || (value.toUpperCase() === value ? value : null);
 }

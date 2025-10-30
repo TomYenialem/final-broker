@@ -14,7 +14,6 @@ import { useAddMachine } from "@/hooks/useMachines";
 import toast from "react-hot-toast";
 import { MoonLoader } from "react-spinners";
 
-
 // Standard features categorized by machine type
 const STANDARD_MACHINE_FEATURES = {
   GENERAL: [
@@ -98,6 +97,7 @@ export default function MachineListingForm() {
     (state) => state.setMachineFormData
   );
   const commonFormData = useListingsStore((state) => state.commonFormData);
+  const resetForm = useListingsStore((state) => state.reset);
   const { mutate: addMachine, isLoading } = useAddMachine();
 
   const handleInputChange = (field: keyof MachineFormData, value: any) => {
@@ -145,6 +145,7 @@ export default function MachineListingForm() {
       { commonFormData, machineFormData },
       {
         onSuccess: (response: any) => {
+          resetForm(); // Reset all form data after successful submission
           router.push("/dashboard/listings/machine");
           toast.success(
             response?.message || "Machine listing added successfully!"
@@ -690,7 +691,6 @@ export default function MachineListingForm() {
                           alignItems: "center",
                           justifyContent: "center",
                           gap: "8px", // space between spinner and text
-
                         }}
                       >
                         {isLoading ? (

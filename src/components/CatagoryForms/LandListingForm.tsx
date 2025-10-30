@@ -46,6 +46,7 @@ export default function LandListingForm() {
   const landFormData = useListingsStore((state) => state.landFormData);
   const setLandFormData = useListingsStore((state) => state.setLandFormData);
   const commonFormData = useListingsStore((state) => state.commonFormData);
+  const resetForm = useListingsStore((state) => state.reset);
   const { mutate: addLand, isLoading } = useAddLand();
 
   const handleInputChange = (field: keyof LandFormData, value: any) => {
@@ -93,6 +94,7 @@ export default function LandListingForm() {
       { commonFormData, landFormData },
       {
         onSuccess: (response: any) => {
+          resetForm(); // Reset all form data after successful submission
           router.push("/dashboard/listings/land");
           toast.success(
             response?.message || "Land listing added successfully!"

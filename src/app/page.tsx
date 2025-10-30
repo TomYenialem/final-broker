@@ -346,7 +346,7 @@ export default function Home() {
   ];
   const transmissions = ["Manual", "Automatic"];
   const fuelTypes = ["Gasoline", "Diesel", "Electric", "Hybrid"];
-  const conditions = ["New", "Used", "Certified Pre-owned"];
+  const conditions = ["New", "Excellent", "Good", "Needs Repair"];
 
   const houseTypes = ["Apartment", "Villa", "Townhouse", "Studio", "Duplex"];
   const bedrooms = ["1", "2", "3", "4", "5+"];

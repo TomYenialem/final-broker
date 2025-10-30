@@ -93,7 +93,7 @@ export default function RootLayout({
           <ConditionalHeader>{children}</ConditionalHeader>
 
           {/* Footer */}
-          <Footer />
+          // <Footer />
 
           {/* Toasts */}
           <Toaster

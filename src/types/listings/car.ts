@@ -52,7 +52,7 @@ export interface CarDetails {
   customsStatus: CustomsStatus;
 
   serviceHistory: boolean;
-  reasonForSelling?: string;
+  additionalInformation?: string;
   features: string[];
 }
 
@@ -71,7 +71,7 @@ export interface CarFormData {
   vehicleOrigin: VehicleOrigin;
   customsStatus: CustomsStatus;
   serviceHistory: boolean;
-  reasonForSelling: string;
+  additionalInformation: string;
   features: string[];
   customFeatures?: string[];
 }

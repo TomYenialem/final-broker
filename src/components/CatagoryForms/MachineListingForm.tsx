@@ -434,7 +434,7 @@ export default function MachineListingForm() {
 
                       {/* General Features */}
                       <div className="mb-4">
-                        <h6 className="text-primary mb-3">General Features</h6>
+                        <h6 className="text-danger mb-3">General Features</h6>
                         <div className="row">
                           {STANDARD_MACHINE_FEATURES.GENERAL.map((feature) => (
                             <div key={feature} className="col-lg-4 col-md-6">
@@ -460,7 +460,7 @@ export default function MachineListingForm() {
 
                       {/* Construction Equipment Features */}
                       <div className="mb-4">
-                        <h6 className="text-primary mb-3">
+                        <h6 className="text-danger mb-3">
                           Construction Equipment Features
                         </h6>
                         <div className="row">
@@ -490,7 +490,7 @@ export default function MachineListingForm() {
 
                       {/* Agricultural Equipment Features */}
                       <div className="mb-4">
-                        <h6 className="text-primary mb-3">
+                        <h6 className="text-danger mb-3">
                           Agricultural Equipment Features
                         </h6>
                         <div className="row">
@@ -520,7 +520,7 @@ export default function MachineListingForm() {
 
                       {/* Industrial Machine Features */}
                       <div className="mb-4">
-                        <h6 className="text-primary mb-3">
+                        <h6 className="text-danger mb-3">
                           Industrial Machine Features
                         </h6>
                         <div className="row">
@@ -621,7 +621,7 @@ export default function MachineListingForm() {
                           .map((feature, index) => (
                             <span
                               key={index}
-                              className="badge bg-primary d-flex align-items-center"
+                              className="badge bg-danger d-flex align-items-center"
                               style={{
                                 background: "#4a6cf7",
                                 padding: "8px 12px",

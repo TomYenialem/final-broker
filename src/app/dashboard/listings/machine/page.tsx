@@ -135,7 +135,7 @@ export default function MachineListingsPage() {
         <div className="body-wrapper">
           {/* BREADCRUMB AREA START */}
           <div
-            className=" mb-70 text-left bg-overlay-white-30 bg-image py-2 px-3"
+            className=" mb-70 text-left bg-overlay-white-30 bg-image p-0 mb-5"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -226,11 +226,11 @@ export default function MachineListingsPage() {
                                   {/* Add New Button */}
                                   <div className="mb-3 text-end">
                                     <Link
-                                      href="/dashboard/addlisting/machine"
+                                      href="/dashboard/addlisting"
                                       className="btn theme-btn-1 btn-effect-1 text-uppercase"
                                     >
                                       <i className="fas fa-plus"></i> Add New
-                                      Land
+                                      Machine
                                     </Link>
                                   </div>
 
@@ -454,7 +454,7 @@ export default function MachineListingsPage() {
                                     <div className="text-center py-5">
                                       <p>No machine listings found.</p>
                                       <Link
-                                        href="/dashboard/addlisting/machine"
+                                        href="/dashboard/addlisting"
                                         className="btn theme-btn-1 btn-effect-1 text-uppercase mt-3"
                                       >
                                         Add Your First Land Listing

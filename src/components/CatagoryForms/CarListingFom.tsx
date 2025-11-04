@@ -327,12 +327,12 @@ export default function CarListingForm() {
                       <h6>Additional Information</h6>
                       <div className="input-item input-item-textarea ltn__custom-icon">
                         <textarea
-                          placeholder="Reason for Selling"
+                          placeholder="Additional Information"
                           rows={3}
-                          value={carFormData.reasonForSelling || ""}
+                          value={carFormData.additionalInformation || ""}
                           onChange={(e) =>
                             handleInputChange(
-                              "reasonForSelling",
+                              "additionalInformation",
                               e.target.value
                             )
                           }
@@ -381,7 +381,7 @@ export default function CarListingForm() {
                           (feature, i) => (
                             <span
                               key={i}
-                              className="badge bg-primary d-flex align-items-center"
+                              className="badge bg-danger d-flex align-items-center mb-3"
                               style={{
                                 background: "#4a6cf7",
                                 padding: "8px 12px",
@@ -431,7 +431,7 @@ export default function CarListingForm() {
                       >
                         {isLoading ? (
                           <>
-                            <MoonLoader size={20} />
+                          
                             Submitting...
                           </>
                         ) : (

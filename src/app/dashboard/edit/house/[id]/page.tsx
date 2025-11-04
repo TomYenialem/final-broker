@@ -170,7 +170,7 @@ export default function EditHouseListingPage() {
       });
 
       toast.success("Listing updated successfully!");
-      router.push(`/listings/${id}`);
+      router.push("/dashboard/listings/house");
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -262,7 +262,7 @@ export default function EditHouseListingPage() {
     <ProtectedRoute>
       <div className="body-wrapper">
         {/* BREADCRUMB */}
-        <div className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image">
+        <div className=" text-left bg-overlay-white-30 bg-image mb-5 p-3">
           <div className="container">
             <div className="row">
               <div className="col-lg-12">
@@ -415,10 +415,10 @@ export default function EditHouseListingPage() {
                             >
                               <option value="">House Type</option>
                               <option value="APARTMENT">Apartment</option>
-                              <option value="HOUSE">House</option>
+
                               <option value="VILLA">Villa</option>
                               <option value="TOWNHOUSE">Townhouse</option>
-                              <option value="PENTHOUSE">Penthouse</option>
+                              <option value="PENTHOUSE"> detached</option>
                             </select>
                           </div>
                         </div>
@@ -635,14 +635,7 @@ export default function EditHouseListingPage() {
                         className="btn theme-btn-1 btn-effect-1 text-uppercase"
                         disabled={isSaving}
                       >
-                        {isSaving ? (
-                          <>
-                            <FaSpinner className="spinner me-2" />
-                            Saving...
-                          </>
-                        ) : (
-                          "Save Changes"
-                        )}
+                        {isSaving ? <>Saving...</> : "Save Changes"}
                       </button>
                     </div>
                   </div>

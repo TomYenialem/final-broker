@@ -18,7 +18,7 @@ export default function CatagoryDetail({
 }: CatagoryDetailProps) {
   const [filters, setFilters] = useState({
     category: selectedCategory !== "All" ? selectedCategory : undefined,
-    status: "ACTIVE",
+    status: undefined,
     page: 1,
     limit: 9,
   });
@@ -126,7 +126,7 @@ export default function CatagoryDetail({
   useEffect(() => {
     setFilters({
       category: selectedCategory !== "All" ? selectedCategory : undefined,
-      status: "ACTIVE",
+      status: undefined,
       page: 1,
       limit: 9,
     });

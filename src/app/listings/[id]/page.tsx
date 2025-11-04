@@ -135,12 +135,18 @@ export default function ListingDetailPage() {
                 <div className="ltn__blog-meta">
                   <ul>
                     <li className="ltn__blog-category">
-                      <Link href="#">Featured</Link>
+                      <p className="px-4 py-1 text-white ft ">Featured</p>
                     </li>
                     <li className="ltn__blog-category">
-                      <a className="bg-orange" href="#">
-                        For Sale
-                      </a>
+                      <p
+                        className={`${
+                          listing?.status === "SOLD"
+                            ? "bg-orange px-4 py-1 "
+                            : "bg-success text-white  px-4 py-1"
+                        }`}
+                      >
+                        {listing?.status}
+                      </p>
                     </li>
                     <li className="ltn__blog-date">
                       <i className="far fa-calendar-alt"></i>
@@ -158,7 +164,7 @@ export default function ListingDetailPage() {
                 </label>
 
                 <h4 className="title-2 mt-20">Description</h4>
-                <div className="col-md-8">
+                <div className="col-md-12">
                   <p>{listing?.description || "No description available."}</p>
                 </div>
 
@@ -219,7 +225,7 @@ export default function ListingDetailPage() {
                 {listing.category === "HOUSE" && listing.houseDetails && (
                   <>
                     <h4 className="title-2">House Details</h4>
-                    <div className="property-detail-info-list section-bg-1 clearfix mb-60">
+                    <div className="property-detail-info-list section-bg-1 clearfix mb-60 p-2">
                       <div className="row">
                         <ul className="col-md-6">
                           {listing.houseDetails.houseType && (
@@ -252,7 +258,18 @@ export default function ListingDetailPage() {
                               <span>{listing.houseDetails.plotSize} m²</span>
                             </li>
                           )}
+                          {/* ✅ NEW DISTANCE FIELDS */}
+                          {listing.houseDetails.distanceToCityCenter !=
+                            null && (
+                            <li>
+                              <label>Distance to City Center:</label>{" "}
+                              <span>
+                                {listing.houseDetails.distanceToCityCenter} km
+                              </span>
+                            </li>
+                          )}
                         </ul>
+
                         <ul className="col-md-6">
                           {listing.houseDetails.waterSource && (
                             <li>
@@ -280,69 +297,115 @@ export default function ListingDetailPage() {
                               </span>
                             </li>
                           )}
+                          {/* ✅ CONTINUED DISTANCE FIELDS */}
+                          {listing.houseDetails.distanceToHospitals != null && (
+                            <li>
+                              <label>Distance to Hospitals:</label>{" "}
+                              <span>
+                                {listing.houseDetails.distanceToHospitals} km
+                              </span>
+                            </li>
+                          )}
+                          {listing.houseDetails.distanceToSupermarkets !=
+                            null && (
+                            <li>
+                              <label>Distance to Supermarkets:</label>{" "}
+                              <span>
+                                {listing.houseDetails.distanceToSupermarkets} km
+                              </span>
+                            </li>
+                          )}
+                          {listing.houseDetails.distanceToSchools != null && (
+                            <li>
+                              <label>Distance to Schools:</label>{" "}
+                              <span>
+                                {listing.houseDetails.distanceToSchools} km
+                              </span>
+                            </li>
+                          )}
                         </ul>
                       </div>
                     </div>
                   </>
                 )}
 
-                 {/* LAND DETAILS */}
+                {/* LAND DETAILS */}
                 {listing.category === "LAND" && listing.landDetails && (
                   <>
-                    <h4 className="title-2 mb-3">Land Details</h4>
+                    <h4 className="title-2 mb-3 text-lowercase">
+                      land details
+                    </h4>
                     <div className="property-detail-info-list section-bg-1 clearfix mb-60 p-3 rounded shadow-sm">
                       <div className="row">
                         {/* Left Column */}
                         <div className="col-md-6">
                           <ul className="list-unstyled mb-0">
                             {listing.landDetails.totalArea > 0 && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Total Area:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  total area:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.totalArea}{" "}
-                                  {listing.landDetails.areaUnit || ""}
+                                <span className="text-dark value">
+                                  {String(
+                                    listing.landDetails.totalArea
+                                  ).toLowerCase()}{" "}
+                                  {listing.landDetails.areaUnit?.toLowerCase() ||
+                                    ""}
                                 </span>
                               </li>
                             )}
                             {listing.landDetails.landPurpose && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Land Purpose:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  land purpose:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.landPurpose}
+                                <span className="text-dark value">
+                                  {listing.landDetails.landPurpose.toLowerCase()}
                                 </span>
                               </li>
                             )}
                             {listing.landDetails.topography && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Topography:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  topography:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.topography}
+                                <span className="text-dark value">
+                                  {listing.landDetails.topography.toLowerCase()}
                                 </span>
                               </li>
                             )}
                             {listing.landDetails.previousUse && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Previous Use:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  previous use:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.previousUse}
+                                <span className="text-dark value">
+                                  {listing.landDetails.previousUse.toLowerCase()}
                                 </span>
                               </li>
                             )}
                             {listing.landDetails.documentType && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Document Type:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  document type:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.documentType}
+                                <span className="text-dark value">
+                                  {listing.landDetails.documentType.toLowerCase()}
                                 </span>
                               </li>
                             )}
@@ -353,46 +416,64 @@ export default function ListingDetailPage() {
                         <div className="col-md-6">
                           <ul className="list-unstyled mb-0">
                             {listing.landDetails.isDemarcated && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Demarcated:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  demarcated:
                                 </span>
-                                <span className="text-dark">Yes</span>
+                                <span className="text-dark value">yes</span>
                               </li>
                             )}
                             {listing.landDetails.hasIrrigationSystem && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Irrigation System:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  irrigation system:
                                 </span>
-                                <span className="text-dark">Yes</span>
+                                <span className="text-dark value">yes</span>
                               </li>
                             )}
                             {listing.landDetails.soilTested && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Soil Tested:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  soil tested:
                                 </span>
-                                <span className="text-dark">Yes</span>
+                                <span className="text-dark value">yes</span>
                               </li>
                             )}
                             {listing.landDetails.distanceFromMainRoad > 0 && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Distance from Main Road:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  distance from main road:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.distanceFromMainRoad} m
+                                <span className="text-dark value">
+                                  {String(
+                                    listing.landDetails.distanceFromMainRoad
+                                  ).toLowerCase()}{" "}
+                                  m
                                 </span>
                               </li>
                             )}
                             {listing.landDetails.soilType && (
-                              <li className="d-flex justify-content-between mb-2">
-                                <span className="fw-semibold text-secondary">
-                                  Soil Type:
+                              <li className="d-flex mb-2">
+                                <span
+                                  className="fw-semibold text-secondary label"
+                                  style={{ width: "160px" }}
+                                >
+                                  soil type:
                                 </span>
-                                <span className="text-dark">
-                                  {listing.landDetails.soilType}
+                                <span className="text-dark value">
+                                  {listing.landDetails.soilType.toLowerCase()}
                                 </span>
                               </li>
                             )}
@@ -484,28 +565,12 @@ export default function ListingDetailPage() {
                               {listing.machineDetails.currentLocation}
                             </p>
                           )}
-                          {listing.machineDetails.additionalInformation && (
-                            <p>
-                              <strong>Additional Information:</strong>{" "}
-                              {listing.machineDetails.additionalInformation}
-                            </p>
-                          )}
-                          {listing.machineDetails.customFeatures?.length >
-                            0 && (
-                            <p>
-                              <strong>Custom Features:</strong>{" "}
-                              {listing.machineDetails.customFeatures.join(", ")}
-                            </p>
-                          )}
                         </div>
                       </div>
                     </div>
                   </>
                 )}
 
-                {/* FEATURES */}
-                {/* House Feaures FEATURES */}
-                <h4 className="title-2 mb-10">Features</h4>
                 <div className="property-details-amenities mb-60">
                   <div className="row">
                     {/* Interior Features */}
@@ -618,7 +683,9 @@ export default function ListingDetailPage() {
                     {/* Additional Information */}
                     {listing?.houseDetails?.additionalInformation && (
                       <div className="col-12">
-                        <h5 className="mb-2">Additional Information</h5>
+                        <h5 className="title-2 mb-10">
+                          Additional Information
+                        </h5>
                         <p>{listing.houseDetails.additionalInformation}</p>
                       </div>
                     )}
@@ -699,16 +766,6 @@ export default function ListingDetailPage() {
                             </div>
                           </div>
                         )}
-
-                        {/* Reason for Selling */}
-                        {listing.carDetails.reasonForSelling && (
-                          <div className="col-md-8 mb-3">
-                            <h5 className="title-2 mb-10">
-                              Additional Information
-                            </h5>
-                            <p>{listing.carDetails.reasonForSelling}</p>
-                          </div>
-                        )}
                       </div>
                     </div>
                   </>
@@ -767,25 +824,207 @@ export default function ListingDetailPage() {
                     </div>
                   </>
                 )}
+                {listing?.machineDetails?.additionalInformation && (
+                  <div className="col-12">
+                    <h5 className="title-2 mb-10">Additional Information</h5>
+                    <p>{listing.machineDetails.additionalInformation}</p>
+                  </div>
+                )}
+                {/* Reason for Selling */}
+                {listing.carDetails?.additionalInformation && (
+                  <div className="col-12">
+                    <h5 className="title-2 mb-10">Additional Information</h5>
+                    <p>{listing.carDetails?.additionalInformation}</p>
+                  </div>
+                )}
 
                 <div>{<PropertyVideo listing={listing} />}</div>
               </div>
             </div>
 
-            {/* RIGHT SIDEBAR */}
             <div className="col-lg-4">
               <aside className="sidebar ltn__shop-sidebar">
                 <div className="widget ltn__form-widget">
                   <h4 className="ltn__widget-title ltn__widget-title-border-2">
-                    Drop Message For Booking
+                    Contact Seller
                   </h4>
-                  <form>
-                    <input type="text" placeholder="Your Name*" />
-                    <input type="email" placeholder="Your Email*" />
-                    <textarea placeholder="Write Message..."></textarea>
-                    <button type="submit" className="btn theme-btn-1">
+
+                  {/* Seller Contact Info */}
+                  <div
+                    className="contact-info"
+                    style={{ marginBottom: "20px" }}
+                  >
+                    <p>
+                      <i
+                        className="fa fa-phone ltn__secondary-color"
+                        aria-hidden="true"
+                      ></i>{" "}
+                      +244 927 383 429
+                    </p>
+                    <p>
+                      <i
+                        className="fa fa-phone ltn__secondary-color"
+                        aria-hidden="true"
+                      ></i>{" "}
+                      +244 943 892 257
+                    </p>
+                    <p>
+                      <i
+                        className="fa fa-envelope ltn__secondary-color"
+                        aria-hidden="true"
+                      ></i>{" "}
+                      tsegayeweb@gmail.com
+                    </p>
+                  </div>
+
+                  {/* Message Form */}
+                  <form onSubmit={(e) => e.preventDefault()}>
+                    <input
+                      type="text"
+                      id="name"
+                      placeholder="Your Name*"
+                      required
+                    />
+                    <input
+                      type="email"
+                      id="email"
+                      placeholder="Your Email*"
+                      required
+                    />
+                    <textarea
+                      id="message"
+                      placeholder="Write Message..."
+                      required
+                    ></textarea>
+
+                    <button
+                      type="submit"
+                      className="btn theme-btn-1 btn-effect-1 text-uppercase mb-5"
+                    >
                       Send Message
                     </button>
+                    {/* Contact Buttons */}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                        marginTop: "10px",
+                      }}
+                    >
+                      {/* WhatsApp */}
+                      <button
+                        type="button"
+                        className="btn theme-btn-1 btn-effect-1 mb-2 "
+                        onClick={() => {
+                          const name = (
+                            document.getElementById("name") as HTMLInputElement
+                          ).value;
+                          const email = (
+                            document.getElementById("email") as HTMLInputElement
+                          ).value;
+                          const msg = (
+                            document.getElementById(
+                              "message"
+                            ) as HTMLTextAreaElement
+                          ).value;
+                          const text = encodeURIComponent(
+                            `Name: ${name}\nEmail: ${email}\nMessage: ${msg}`
+                          );
+                          window.open(
+                            `https://wa.me/244927383429?text=${text}`,
+                            "_blank"
+                          );
+                        }}
+                        style={{
+                          backgroundColor: "#25D366", // WhatsApp green
+
+                          border: "2px solid green",
+                          padding: "10px 16px",
+                          borderRadius: "6px",
+                          fontWeight: "600",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <i className="fab fa-whatsapp"></i>
+                        Contact Seller via WhatsApp
+                      </button>
+
+                      {/* Telegram */}
+                      <button
+                        type="button"
+                        className="btn theme-btn-1 btn-effect-1 mb-2"
+                        onClick={() => {
+                          const name = (
+                            document.getElementById("name") as HTMLInputElement
+                          ).value;
+                          const email = (
+                            document.getElementById("email") as HTMLInputElement
+                          ).value;
+                          const msg = (
+                            document.getElementById(
+                              "message"
+                            ) as HTMLTextAreaElement
+                          ).value;
+                          const text = encodeURIComponent(
+                            `Name: ${name}\nEmail: ${email}\nMessage: ${msg}`
+                          );
+                          window.open(
+                            `https://t.me/244927383429?text=${text}`,
+                            "_blank"
+                          );
+                        }}
+                        style={{
+                          backgroundColor: "#0088cc", // Telegram blue
+
+                          border: "2px solid #0088cc ",
+                          padding: "10px 16px",
+                          borderRadius: "6px",
+                          fontWeight: "600",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <i className="fab fa-telegram"></i>
+                        Contact Seller via Telegram
+                      </button>
+
+                      {/* TikTok */}
+                      <button
+                        type="button"
+                        className="btn theme-btn-1 btn-effect-1"
+                        onClick={() => {
+                          window.open(
+                            "https://www.tiktok.com/@selleraccount",
+                            "_blank"
+                          );
+                        }}
+                        style={{
+                          background:
+                            "linear-gradient(90deg, #010101 0%, #EE1D52 50%, #69C9D0 100%)",
+
+                          border: "2px solid #EE1D52 ",
+                          padding: "10px 16px",
+                          borderRadius: "6px",
+                          fontWeight: "600",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          gap: "8px",
+                          cursor: "pointer",
+                        }}
+                      >
+                        <i className="fab fa-tiktok"></i>
+                        Contact Seller via TikTok
+                      </button>
+                    </div>
                   </form>
                 </div>
               </aside>

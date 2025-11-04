@@ -535,7 +535,7 @@ export default function HouseListingForm() {
                         {houseFormData.features?.map((feature, i) => (
                           <span
                             key={i}
-                            className="badge bg-primary d-flex align-items-center"
+                            className="badge bg-danger p-2 d-flex align-items-center"
                           >
                             {feature}
                             <button
@@ -595,7 +595,7 @@ export default function HouseListingForm() {
                       >
                         {isLoading ? (
                           <>
-                            <MoonLoader size={20} />
+                          
                             Submitting...
                           </>
                         ) : (

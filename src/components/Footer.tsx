@@ -42,7 +42,10 @@ export default function CallToActionAndFooter() {
                   </small>
                 </div>
                 <div className="btn-wrapper">
-                  <Link href="/listings" className="btn btn-effect-3 btn-white">
+                  <Link
+                    href="/catagoryListing?category"
+                    className="btn btn-effect-3 btn-white"
+                  >
                     Explore Listings →
                   </Link>
                 </div>
@@ -58,7 +61,7 @@ export default function CallToActionAndFooter() {
           <div className="container-fluid">
             <div className="row">
               {/* Company Info */}
-              <div className="col-xl-3 col-md-6 col-sm-6 col-12">
+              <div className="col-xl-6 col-md-4 col-sm-12 col-12">
                 <div className="footer-widget footer-about-widget">
                   <div className="footer-logo">
                     <div className="site-logo">
@@ -157,17 +160,19 @@ export default function CallToActionAndFooter() {
               </div>
 
               {/* Company Links */}
-              <div className="col-xl-3 col-md-3 col-sm-6 col-12">
+              <div className="col-xl-3 col-md-4 col-sm-12 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Company</h4>
                   <div className="footer-menu">
                     <ul>
                       {catagoryLists.map((list) => (
-                          <li>
-                        <Link href={`/catagoryListing?category=${list.catagory}`}>
+                        <li key={list.catagory}>
+                          <Link
+                            href={`/catagoryListing?category=${list.catagory}`}
+                          >
                             {list.name}
-                        </Link>
-                          </li>
+                          </Link>
+                        </li>
                       ))}
                       <li>
                         <Link href="page/faq">FAQ</Link>
@@ -178,7 +183,7 @@ export default function CallToActionAndFooter() {
               </div>
 
               {/* Customer Care */}
-              <div className="col-xl-3 col-md-3 col-sm-6 col-12">
+              <div className="col-xl-3 col-md-3 col-sm-12 col-12">
                 <div className="footer-widget footer-menu-widget clearfix">
                   <h4 className="footer-title">Customer Care</h4>
                   <div className="footer-menu">

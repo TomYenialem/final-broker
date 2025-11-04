@@ -5,6 +5,7 @@ import Script from "next/script";
 import ConditionalHeader from "@/components/ConditionalHeader";
 import { Toaster } from "react-hot-toast";
 import ReactQueryProvider from "./providers/ReactQueryProvider";
+import LanguageSelector from "@/components/pages/LanguageSelector";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -89,9 +90,11 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <ReactQueryProvider>
           {/* Header & Footer (conditionally rendered based on route) */}
-          <ConditionalHeader>{children}</ConditionalHeader>
+          <ConditionalHeader>
+            {/* <LanguageSelector/> */}
+            {children}
 
-        
+          </ConditionalHeader>
 
           {/* Toasts */}
           <Toaster

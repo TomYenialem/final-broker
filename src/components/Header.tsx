@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useIsAuthenticated, useLogout } from "@/hooks/useAuth";
 import { usePathname, useRouter } from "next/navigation";
+import LanguageSelector from "./pages/LanguageSelector";
 
 export default function Header() {
   const pathname = usePathname();
@@ -11,6 +12,7 @@ export default function Header() {
   const isHomePage = pathname === "/";
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] =useState(false);
   const { isAuthenticated, user, hasHydrated } = useIsAuthenticated();
   const logoutMutation = useLogout();
 
@@ -24,8 +26,7 @@ export default function Header() {
     { name: "Home", href: "/" },
     { name: "About", href: "#about" },
     { name: "Shop", href: "#product" },
-    { name: "News", href: "/news" },
-    { name: "Pages", href: "/pages" },
+    { name: "Services", href: "/page/serviceDetails" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -43,6 +44,9 @@ export default function Header() {
       router.push(href);
     }
   };
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", isMenuOpen);
+  }, [isMenuOpen]);
 
   return (
     <header className="ltn__header-area ltn__header-5 ltn__header-logo-and-mobile-menu ltn__header-transparent gradient-color-4---">
@@ -55,37 +59,23 @@ export default function Header() {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-md-7">
-              <ul className="ltn__top-bar-menu list-unstyled mb-0 d-flex gap-3">
-                <li>
-                  <a href="mailto:tsegayeweb@gmail.com">
-                    <i className="icon-mail"></i> tsegayeweb@gmail.com
-                  </a>
+              <ul className="ltn__top-bar-menu list-unstyled mb-0 d-flex gap-5">
+                <li className={`${isHomePage ? "text-light" : "text-white"}`}>
+                  <i className="icon-mail text-danger"></i> tsegayeweb@gmail.com
                 </li>
-                <li>
-                  <Link href="/locations">
-                    <i className="icon-placeholder"></i> Angola, Africa
-                  </Link>
+                <li className={` ${isHomePage ? "text-light" : "text-white"}`}>
+                  <i className={`icon-placeholder text-danger`}></i> Angola,
+                  Africa
                 </li>
               </ul>
             </div>
             <div className="col-md-5 text-end">
-              <ul className="ltn__top-bar-menu list-unstyled mb-0 d-flex justify-content-end align-items-center gap-3">
-                <li>
-                  <div className="ltn__social-media d-flex gap-2">
-                    <a href="#">
-                      <i className="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#">
-                      <i className="fab fa-twitter"></i>
-                    </a>
-                    <a href="#">
-                      <i className="fab fa-instagram"></i>
-                    </a>
-                    <a href="#">
-                      <i className="fab fa-dribbble"></i>
-                    </a>
-                  </div>
-                </li>
+              <ul className="ltn__top-bar-menu list-unstyled mb-0 d-flex justify-content-end align-items-center gap-5">
+                <div className="ltn__drop-menu ltn__currency-menu ltn__language-menu ">
+                  <ul>
+                    <LanguageSelector />
+                  </ul>
+                </div>
                 {hasHydrated && isAuthenticated && user && (
                   <li className="text-white">
                     Welcome, {user.firstName || user.role || "User"} 👋
@@ -101,23 +91,19 @@ export default function Header() {
       <div
         className={`${
           isHomePage
-            ? "ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-black py-2"
-            : "ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-light py-2"
+            ? "ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-black py-0"
+            : "ltn__header-middle-area ltn__header-sticky ltn__sticky-bg-light py-0"
         }`}
       >
-        <div className="container-fluid px-1">
-          <div className="d-flex align-items-center justify-content-between">
+        <div className="container-fluid px-4 position-relative">
+          <nav
+            className={`navbar navbar-expand-lg ${
+              isHomePage ? "navbar-dark" : "navbar-light"
+            }`}
+          >
             {/* Logo */}
-            <Link
-              href="/"
-              className="d-flex align-items-center text-decoration-none site-logo"
-            >
-              <img
-                src="/img/lo.png"
-                alt="Logo"
-                width={50}
-                className="me-2 align-middle"
-              />
+            <Link href="/" className="navbar-brand d-flex align-items-center">
+              <img src="/img/lo.png" alt="Logo" width={50} className="me-2" />
               <span
                 className={`fw-bold app-name ${
                   isHomePage ? "text-light" : "text-danger"
@@ -136,131 +122,148 @@ export default function Header() {
               </span>
             </Link>
 
-            {/* Navigation */}
-            <nav
-              className={`d-flex align-items-center ${
-                isHomePage ? "menu-color-white" : "menu-color-dark"
+            {/* Custom Menu Button */}
+            <button
+              className={`menu-btn ${isMenuOpen ? "open" : ""} ${
+                isHomePage ? "white-icon" : "black-icon"
+              }`}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-expanded={isMenuOpen}
+              aria-label="Toggle navigation"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            {/* Backdrop */}
+            <div
+              className={`mobile-backdrop ${isMenuOpen ? "show" : ""}`}
+              onClick={() => setIsMenuOpen(false)}
+            ></div>
+
+            {/* Nav Menu */}
+            <div
+              className={`navbar-collapse offcanvas-collapse justify-content-end ${
+                isMenuOpen ? "open" : ""
               }`}
             >
-              <ul className="d-flex mb-0 align-items-center navs list-unstyled">
+              <ul className="navbar-nav mb-2 mb-lg-0 align-items-lg-center">
                 {navItems.map((item, idx) => (
-                  <li key={idx} className="mx-2 position-relative">
+                  <li
+                    key={idx}
+                    className="nav-item mx-lg-2 fade-in position-relative"
+                    style={{ animationDelay: `${idx * 0.1 + 0.2}s` }}
+                  >
                     {isHomePage && item.href.startsWith("#") ? (
                       <a
                         href={item.href}
-                        onClick={(e) => handleScroll(e, item.href)}
-                        className={`nav-link py-0 small  ${
+                        onClick={(e) => {
+                          handleScroll(e, item.href);
+                          setIsMenuOpen(false);
+                        }}
+                        className={`nav-link nav-underline small ${
                           isHomePage ? "text-light" : "text-dark"
                         }`}
                       >
                         {item.name}
-                        <span className="underline"></span>
                       </a>
                     ) : (
                       <Link
                         href={item.href}
-                        className={`nav-link py-0 small ${
+                        className={`nav-link nav-underline small ${
                           isHomePage ? "text-light" : "text-dark"
-                        } `}
+                        }`}
+                        onClick={() => setIsMenuOpen(false)}
                       >
                         {item.name}
-                        <span className="underline"></span>
                       </Link>
                     )}
                   </li>
                 ))}
 
-                {/* User Menu */}
-                <li className="menu-icon mx-2 position-relative d-flex align-items-center">
-                  <div className="ltn__drop-menu user-menu position-relative">
-                    <ul className="mb-0">
-                      <li className="position-relative d-flex align-items-center">
-                        <a
-                          href="#"
-                          className={`${
-                            isHomePage ? "text-white" : "text-danger"
-                          } fs-5 d-flex align-items-center fw-bold`}
-                        >
-                          <i className="icon-user"></i>
-                          <span className="ms-1 small d-none d-xl-inline">
-                            {hasHydrated && isAuthenticated && user
-                              ? user.firstName || user.role || "User"
-                              : "Account"}
-                          </span>
-                        </a>
-                        <ul className="dropdown-menu p-2 bg-light text-black d-none position-absolute mt-1">
-                          {isAuthenticated ? (
-                            <>
-                              {user?.role === "ADMIN" && (
-                                <>
-                                  <li>
-                                    <Link
-                                      href="/dashboard"
-                                      className="dropdown-item small"
-                                    >
-                                      Admin Panel
-                                    </Link>
-                                  </li>
-                                  <li>
-                                    <Link
-                                      href="/addlisting"
-                                      className="dropdown-item small"
-                                    >
-                                      Add Listing
-                                    </Link>
-                                  </li>
-                                </>
-                              )}
-                              <li>
-                                <Link
-                                  href="/account"
-                                  className="dropdown-item small"
-                                >
-                                  My Account
-                                </Link>
-                              </li>
-                              <li>
-                                <button
-                                  onClick={handleLogoutClick}
-                                  className="dropdown-item small text-black"
-                                  style={{
-                                    background: "none",
-                                    border: "none",
-                                    cursor: "pointer",
-                                  }}
-                                >
-                                  Logout
-                                </button>
-                              </li>
-                            </>
-                          ) : (
-                            <>
-                              <li>
-                                <Link
-                                  href="/auth/login"
-                                  className="dropdown-item small"
-                                >
-                                  Sign in
-                                </Link>
-                              </li>
-                              <li>
-                                <Link
-                                  href="/auth/register"
-                                  className="dropdown-item small"
-                                >
-                                  Register
-                                </Link>
-                              </li>
-                            </>
-                          )}
-                        </ul>
-                      </li>
-                    </ul>
-                  </div>
+                {/* User Dropdown */}
+                <li
+                  className="nav-item dropdown mx-lg-2 fade-in"
+                  style={{ animationDelay: `${navItems.length * 0.1 + 0.3}s` }}
+                >
+                  <a
+                    className={`nav-link dropdown-toggle ${
+                      isHomePage ? "text-light" : "text-danger"
+                    } fs-5 fw-bold`}
+                    href="#"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    <i className="icon-user"></i>
+                    <span className="ms-1 small d-none d-xl-inline">
+                      {hasHydrated && isAuthenticated && user
+                        ? user.firstName || user.role || "User"
+                        : "Account"}
+                    </span>
+                  </a>
+                  <ul className="dropdown-menu dropdown-menu-end p-2">
+                    {isAuthenticated ? (
+                      <>
+                        {user?.role === "ADMIN" && (
+                          <>
+                            <li>
+                              <Link
+                                href="/dashboard"
+                                className="dropdown-item small"
+                              >
+                                Admin Panel
+                              </Link>
+                            </li>
+                            <li>
+                              <Link
+                                href="/dashboard/addlisting"
+                                className="dropdown-item small"
+                              >
+                                Add Listing
+                              </Link>
+                            </li>
+                          </>
+                        )}
+                        <li>
+                          <Link href="/account" className="dropdown-item small">
+                            My Account
+                          </Link>
+                        </li>
+                        <li>
+                          <button
+                            onClick={handleLogoutClick}
+                            className="dropdown-item small  border-0 text-black"
+                          >
+                            Logout
+                          </button>
+                        </li>
+                      </>
+                    ) : (
+                      <>
+                        <li>
+                          <Link
+                            href="/auth/login"
+                            className="dropdown-item small"
+                          >
+                            Sign in
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            href="/auth/register"
+                            className="dropdown-item small"
+                          >
+                            Register
+                          </Link>
+                        </li>
+                      </>
+                    )}
+                  </ul>
                 </li>
               </ul>
-            </nav>
-          </div>
+            </div>
+          </nav>
         </div>
       </div>
 

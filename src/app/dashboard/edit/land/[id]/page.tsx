@@ -161,7 +161,7 @@ export default function EditLandListingPage() {
       });
 
       toast.success("Listing updated successfully!");
-      router.push(`/listings/${id}`);
+      router.push("/dashboard/listings/land")
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -228,7 +228,7 @@ export default function EditLandListingPage() {
     <ProtectedRoute>
       <div className="body-wrapper">
         {/* BREADCRUMB */}
-        <div className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image">
+        <div className=" text-left bg-overlay-white-30 bg-image mb-5 p-3">
           <div className="container">
             <div className="row">
               <div className="col-lg-12">
@@ -407,11 +407,9 @@ export default function EditLandListingPage() {
                             >
                               <option value="">Topography</option>
                               <option value="FLAT">Flat</option>
-                              <option value="SLIGHTLY_HILLY">
-                                Slightly Hilly
-                              </option>
+
                               <option value="HILLY">Hilly</option>
-                              <option value="MOUNTAINOUS">Mountainous</option>
+                              <option value="MOUNTAINOUS">Sloped</option>
                             </select>
                           </div>
                         </div>
@@ -441,21 +439,21 @@ export default function EditLandListingPage() {
                                 setDistanceFromMainRoad(e.target.value)
                               }
                             />
-                      </div>
-                    </div>
+                          </div>
+                        </div>
                         <div className="col-md-6">
-                        <label className="checkbox-item">
+                          <label className="checkbox-item">
                             Is Demarcated
-                          <input
-                            type="checkbox"
+                            <input
+                              type="checkbox"
                               checked={isDemarcated}
-                            onChange={(e) =>
+                              onChange={(e) =>
                                 setIsDemarcated(e.target.checked)
-                            }
-                          />
-                          <span className="checkmark"></span>
-                        </label>
-                      </div>
+                              }
+                            />
+                            <span className="checkmark"></span>
+                          </label>
+                        </div>
                         <div className="col-md-6">
                           <div className="input-item">
                             <select
@@ -640,16 +638,16 @@ export default function EditLandListingPage() {
                     <div className="ltn__apartments-tab-content-inner mt-40">
                       <h6>Additional Information</h6>
                       <div className="row">
-                      <div className="col-md-12">
-                        <div className="input-item input-item-textarea ltn__custom-icon">
-                          <textarea
-                            placeholder="Additional Information"
-                            value={additionalInformation}
-                            onChange={(e) =>
-                              setAdditionalInformation(e.target.value)
-                            }
-                            rows={3}
-                          />
+                        <div className="col-md-12">
+                          <div className="input-item input-item-textarea ltn__custom-icon">
+                            <textarea
+                              placeholder="Additional Information"
+                              value={additionalInformation}
+                              onChange={(e) =>
+                                setAdditionalInformation(e.target.value)
+                              }
+                              rows={3}
+                            />
                           </div>
                         </div>
                       </div>
@@ -742,14 +740,7 @@ export default function EditLandListingPage() {
                         className="btn theme-btn-1 btn-effect-1 text-uppercase"
                         disabled={isSaving}
                       >
-                        {isSaving ? (
-                          <>
-                            <FaSpinner className="spinner me-2" />
-                            Saving...
-                          </>
-                        ) : (
-                          "Save Changes"
-                        )}
+                        {isSaving ? <>Saving...</> : "Save Changes"}
                       </button>
                     </div>
                   </div>

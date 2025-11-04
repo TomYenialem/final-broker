@@ -137,7 +137,7 @@ export default function CarListingsPage() {
         <div className="body-wrapper">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image p-0 mb-5"
+            className=" text-left bg-overlay-white-30 bg-image p-0 mb-5"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -228,7 +228,7 @@ export default function CarListingsPage() {
                                   {/* Add New Button */}
                                   <div className="mb-3 text-end">
                                     <Link
-                                      href="/dashboard/addlisting/car"
+                                      href="/dashboard/addlisting"
                                       className="btn theme-btn-1 btn-effect-1 text-uppercase"
                                     >
                                       <i className="fas fa-plus"></i> Add New
@@ -443,7 +443,7 @@ export default function CarListingsPage() {
                                     <div className="text-center py-5">
                                       <p>No listings found.</p>
                                       <Link
-                                        href="/AddListing"
+                                        href="/dashboard/addlisting"
                                         className="btn theme-btn-1 btn-effect-1 text-uppercase mt-3"
                                       >
                                         Add Your First Listing
@@ -514,7 +514,7 @@ export default function CarListingsPage() {
                       >
                         {deleteMutation.isPending ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                           
                             Deleting...
                           </>
                         ) : (

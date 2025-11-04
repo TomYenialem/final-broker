@@ -735,3 +735,195 @@ ul li {
           html {
             scroll-behavior: smooth;
           }
+          /* ========= Offcanvas Menu ========= */
+@media (max-width: 991px) {
+  .offcanvas-collapse {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: #111;
+    padding: 4rem 1.5rem 2rem;
+    transition: right 0.4s ease-in-out;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .offcanvas-collapse.open {
+    right: 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .offcanvas-collapse {
+    position: static;
+    width: auto;
+    height: auto;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: row;
+    padding: 0;
+    right: 0;
+  }
+}
+
+/* ========= Backdrop ========= */
+.mobile-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1040;
+}
+.mobile-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========= Custom Menu Button ========= */
+.menu-btn {
+  width: 35px;
+  height: 25px;
+  position: relative;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.menu-btn span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  border-radius: 2px;
+  transition: all 0.4s ease;
+}
+
+/* Color based on page */
+.menu-btn.white-icon span {
+  background: #fff;
+}
+.menu-btn.black-icon span {
+  background: #000;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ========= Navbar Link Underline Animation ========= */
+.nav-underline {
+  position: relative;
+  display: inline-block;
+  transition: color 0.3s ease;
+}
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: #dc3545; /* Bootstrap red */
+  transition: width 0.3s ease;
+}
+.nav-underline:hover::after,
+.nav-underline.active::after {
+  width: 100%;
+}
+
+/* ========= Smooth Link Fade ========= */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.fade-in {
+  opacity: 0;
+  animation: fadeSlideIn 0.5s ease forwards;
+}
+
+/* ========= Scroll Lock ========= */
+body.menu-open {
+  overflow: hidden;
+}
+/* Hide the menu button on large screens */
+@media (min-width: 992px) {
+  .menu-btn {
+    display: none !important;
+  }
+}
+/* Grid layout (two/three columns) */
+.listing-card-grid {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Single / List layout */
+.listing-card-single {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.listing-card-single .image-wrapper {
+  flex-shrink: 0;
+  width: 300px;
+  height: 200px;
+  position: relative;
+}
+
+.listing-card-single .card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Responsive for mobile */
+@media (max-width: 991px) {
+  .listing-card-single {
+    flex-direction: column;
+  }
+
+  .listing-card-single .image-wrapper {
+    width: 100%;
+    height: 200px;
+  }
+}
+
+/* Optional: Badges and list spacing */
+.listing-card-single .badge {
+  font-size: 0.8rem;
+}
+
+.listing-card-single .card-body ul,
+.listing-card-single .card-body .list-inline {
+  margin-bottom: 0.5rem;
+}
+.ft{
+  background-color:#FF5A3C !important;
+} 

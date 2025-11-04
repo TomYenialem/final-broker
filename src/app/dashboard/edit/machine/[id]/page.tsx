@@ -122,7 +122,7 @@ export default function EditMachineListingPage() {
       });
 
       toast.success("Listing updated successfully!");
-      router.push(`/listings/${id}`);
+      router.push("/dashboard/listings/machine");
     } catch (error: any) {
       console.error("Error updating listing:", error);
       toast.error(error?.response?.data?.message || "Failed to update listing");
@@ -189,7 +189,7 @@ export default function EditMachineListingPage() {
     <ProtectedRoute>
       <div className="body-wrapper">
         {/* BREADCRUMB */}
-        <div className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image">
+        <div className="text-left bg-overlay-white-30 bg-image mb-5 p-3">
           <div className="container">
             <div className="row">
               <div className="col-lg-12">
@@ -568,7 +568,7 @@ export default function EditMachineListingPage() {
                       >
                         {isSaving ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                            
                             Saving...
                           </>
                         ) : (

@@ -47,34 +47,3 @@ export default function MainFeatures() {
     </div>
   );
 }
-//  <div className="ltn__pagination-area text-center">
-//                     <div className="ltn__pagination">
-//                       <ul>
-//                         <li>
-//                           <a href="#">
-//                             <BsChevronDoubleLeft className="w-5 h-5" />
-//                           </a>
-//                         </li>
-//                         <li>
-//                           <a href="#">1</a>
-//                         </li>
-//                         <li className="active">
-//                           <a href="#">2</a>
-//                         </li>
-//                         <li>
-//                           <a href="#">3</a>
-//                         </li>
-//                         <li>
-//                           <a href="#">...</a>
-//                         </li>
-//                         <li>
-//                           <a href="#">10</a>
-//                         </li>
-//                         <li>
-//                           <a href="#">
-//                             <BsChevronDoubleRight className="w-5 h-5" />
-//                           </a>
-//                         </li>
-//                       </ul>
-//                     </div>
-//                   </div>

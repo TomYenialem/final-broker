@@ -135,7 +135,7 @@ export default function HouseListingsPage() {
         <div className="body-wrapper ">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image mb-5 p-0"
+            className=" text-left bg-overlay-white-30 bg-image mb-5 p-0"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -226,11 +226,11 @@ export default function HouseListingsPage() {
                                   {/* Add New Button */}
                                   <div className="mb-3 text-end">
                                     <Link
-                                      href="/dashboard/addlisting/house"
+                                      href="/dashboard/addlisting"
                                       className="btn theme-btn-1 btn-effect-1 text-uppercase"
                                     >
                                       <i className="fas fa-plus"></i> Add New
-                                      Land
+                                      House
                                     </Link>
                                   </div>
 
@@ -478,7 +478,7 @@ export default function HouseListingsPage() {
                                     <div className="text-center py-5">
                                       <p>No house listings found.</p>
                                       <Link
-                                        href="/dashboard/addlisting/house"
+                                        href="/dashboard/addlisting"
                                         className="btn theme-btn-1 btn-effect-1 text-uppercase mt-3"
                                       >
                                         Add Your First Land Listing
@@ -549,7 +549,7 @@ export default function HouseListingsPage() {
                       >
                         {deleteMutation.isPending ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                          
                             Deleting...
                           </>
                         ) : (

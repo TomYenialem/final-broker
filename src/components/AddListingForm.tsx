@@ -300,7 +300,6 @@ export default function AddListingPage() {
                               >
                                 <option value="AOA">AOA</option>
                                 <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
                               </select>
                             </div>
                           </div>

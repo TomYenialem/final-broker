@@ -187,7 +187,7 @@ export default function Service() {
                 </div>
                 <div className="ltn__feature-info">
                   <h3>
-                    <a href="#">Contract & Escrow Services</a>
+                    <a href="#">Contract & Escrow </a>
                   </h3>
                   <p>
                     We ensure all transactions are secure with verified

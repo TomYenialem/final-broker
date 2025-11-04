@@ -135,7 +135,7 @@ export default function LandListingsPage() {
         <div className="body-wrapper">
           {/* BREADCRUMB AREA START */}
           <div
-            className="ltn__breadcrumb-area text-left bg-overlay-white-30 bg-image"
+            className="text-left bg-overlay-white-30 bg-image p-0 mb-5"
             data-bs-bg="img/bg/14.jpg"
           >
             <div className="container">
@@ -226,7 +226,7 @@ export default function LandListingsPage() {
                                   {/* Add New Button */}
                                   <div className="mb-3 text-end">
                                     <Link
-                                      href="/dashboard/addlisting/land"
+                                      href="/dashboard/addlisting"
                                       className="btn theme-btn-1 btn-effect-1 text-uppercase"
                                     >
                                       <i className="fas fa-plus"></i> Add New
@@ -454,7 +454,7 @@ export default function LandListingsPage() {
                                     <div className="text-center py-5">
                                       <p>No land listings found.</p>
                                       <Link
-                                        href="/dashboard/addlisting/land"
+                                        href="/dashboard/addlisting"
                                         className="btn theme-btn-1 btn-effect-1 text-uppercase mt-3"
                                       >
                                         Add Your First Land Listing
@@ -525,7 +525,7 @@ export default function LandListingsPage() {
                       >
                         {deleteMutation.isPending ? (
                           <>
-                            <FaSpinner className="spinner me-2" />
+                          
                             Deleting...
                           </>
                         ) : (

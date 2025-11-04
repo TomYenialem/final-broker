@@ -6,7 +6,7 @@ import { FaCar, FaHome, FaTree, FaIndustry } from "react-icons/fa";
 
 const AboutUs: React.FC = () => {
   return (
-    <section style={{ marginTop: "50px" }} id="about">
+    <div style={{ marginTop: "50px" }} id="about">
       {/* ABOUT US AREA */}
       <div className="ltn__about-us-area pt-120--- pb-90 mt--30">
         <div className="container">
@@ -117,7 +117,7 @@ const AboutUs: React.FC = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 

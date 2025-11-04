@@ -600,6 +600,23 @@ export default function LandListingForm() {
                         ))}
                       </div>
                     </div>
+                    {/* Additional Information */}
+                    <div className="ltn__apartments-tab-content-inner mt-40">
+                      <h6>Additional Information</h6>
+                      <div className="input-item input-item-textarea ltn__custom-icon">
+                        <textarea
+                          placeholder="Additional Information"
+                          rows={3}
+                          value={landFormData.additionalInformation || ""}
+                          onChange={(e) =>
+                            handleInputChange(
+                              "additionalInformation",
+                              e.target.value
+                            )
+                          }
+                        />
+                      </div>
+                    </div>
 
                     {/* Custom Features - ALWAYS VISIBLE */}
                     <div className="ltn__apartments-tab-content-inner mt-40">
@@ -643,7 +660,7 @@ export default function LandListingForm() {
                           .map((feature, i) => (
                             <span
                               key={i}
-                              className="badge bg-primary d-flex align-items-center"
+                              className="badge bg-danger mb-3 d-flex align-items-center"
                               style={{
                                 background: "#4a6cf7",
                                 padding: "8px 12px",
@@ -674,10 +691,10 @@ export default function LandListingForm() {
                     </div>
 
                     {/* Actions */}
-                    <div className="btn-wrapper text-center--- mt-0">
+                    <div className="btn-wrapper text-center--- mt-3">
                       <a
                         href="#"
-                        className="btn theme-btn-1 btn-effect-1 text-uppercase"
+                        className="btn theme-btn-1 btn-effect-1 text-uppercase "
                         onClick={(e) => {
                           e.preventDefault();
                           router.back();
@@ -690,14 +707,7 @@ export default function LandListingForm() {
                         className="btn theme-btn-1 btn-effect-1 text-uppercase"
                         disabled={isLoading}
                       >
-                        {isLoading ? (
-                          <>
-                            <MoonLoader size={20} />
-                            Submitting...
-                          </>
-                        ) : (
-                          "Submit Land Listing"
-                        )}
+                        {isLoading ? <>Submitting...</> : "Submit Land Listing"}
                       </button>
                     </div>
                   </form>

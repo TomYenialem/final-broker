@@ -24,6 +24,7 @@ interface AdminMenuProps {
 export default function AdminMenu({ isOpen, onToggle }: AdminMenuProps) {
   const logoutMutation = useLogout();
 
+  
   const handleLogout = () => {
     logoutMutation.mutate();
   };

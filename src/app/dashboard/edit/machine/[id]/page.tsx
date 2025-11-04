@@ -318,20 +318,13 @@ export default function EditMachineListingPage() {
                     <div className="row">
                       <div className="col-md-6">
                         <div className="input-item">
-                          <select
-                            className="nice-select"
+                          <input
+                            type="text"
+                      
                             value={machineType}
                             onChange={(e) => setMachineType(e.target.value)}
-                          >
-                            <option value="">Machine Type</option>
-                            <option value="CONSTRUCTION">Construction</option>
-                            <option value="AGRICULTURAL">Agricultural</option>
-                            <option value="INDUSTRIAL">Industrial</option>
-                            <option value="MINING">Mining</option>
-                            <option value="TRANSPORT">Transport</option>
-                            <option value="GENERATOR">Generator</option>
-                            <option value="OTHER">Other</option>
-                          </select>
+                            placeholder="Machine type/name"
+                          />
                         </div>
                       </div>
                       <div className="col-md-6">
@@ -362,13 +355,10 @@ export default function EditMachineListingPage() {
                             onChange={(e) => setCondition(e.target.value)}
                           >
                             <option value="">Condition</option>
-                            <option value="EXCELLENT">Excellent</option>
-                            <option value="GOOD">Good</option>
-                            <option value="FAIR">Fair</option>
-                            <option value="POOR">Poor</option>
-                            <option value="NON_FUNCTIONAL">
-                              Non-Functional
-                            </option>
+
+                            <option value="Used">Used</option>
+                            <option value="New">New</option>
+                            <option value="Reconditioned">Reconditioned</option>
                           </select>
                         </div>
                       </div>
@@ -566,14 +556,7 @@ export default function EditMachineListingPage() {
                         className="btn theme-btn-1 btn-effect-1 text-uppercase"
                         disabled={isSaving}
                       >
-                        {isSaving ? (
-                          <>
-                            
-                            Saving...
-                          </>
-                        ) : (
-                          "Save Changes"
-                        )}
+                        {isSaving ? <>Saving...</> : "Save Changes"}
                       </button>
                     </div>
                   </div>

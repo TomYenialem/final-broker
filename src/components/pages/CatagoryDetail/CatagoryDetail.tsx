@@ -111,12 +111,12 @@ export default function CatagoryDetail({
 
   const handleMachineFilter = useCallback(
     (filterType: string, value: string) => {
-      setMachineFilters((prev) => ({ ...prev, [filterType]: value }));
-      setFilters((prev) => ({
-        ...prev,
-        [`machine_${filterType}`]: value || undefined,
-        page: 1,
-      }));
+    setMachineFilters((prev) => ({ ...prev, [filterType]: value }));
+    setFilters((prev) => ({
+      ...prev,
+      [`machine_${filterType}`]: value || undefined,
+      page: 1,
+    }));
       window.scrollTo({ top: 0, behavior: "smooth" });
     },
     []
@@ -406,25 +406,25 @@ export default function CatagoryDetail({
 
                     {/* House Filters */}
                     {selectedCategory === "HOUSE" && (
-                      <li>
-                        <div className="short-by text-center">
-                          <select
-                            className="nice-select"
+                        <li>
+                          <div className="short-by text-center">
+                            <select
+                              className="nice-select"
                             data-filter-category="house"
                             data-filter-type="houseType"
-                            value={houseFilters.houseType}
-                            onChange={(e) =>
-                              handleHouseFilter("houseType", e.target.value)
-                            }
-                          >
-                            <option value="">All House Types</option>
-                            <option value="DETACHED">Detached</option>
-                            <option value="TOWNHOUSE">Townhouse</option>
-                            <option value="VILLA">Villa</option>
-                            <option value="APARTMENT">Apartment</option>
-                          </select>
-                        </div>
-                      </li>
+                              value={houseFilters.houseType}
+                              onChange={(e) =>
+                                handleHouseFilter("houseType", e.target.value)
+                              }
+                            >
+                              <option value="">All House Types</option>
+                              <option value="DETACHED">Detached</option>
+                              <option value="TOWNHOUSE">Townhouse</option>
+                              <option value="VILLA">Villa</option>
+                              <option value="APARTMENT">Apartment</option>
+                            </select>
+                          </div>
+                        </li>
                     )}
 
                     {/* Land Filters */}

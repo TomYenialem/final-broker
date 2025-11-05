@@ -141,9 +141,9 @@ export default function ForgotPasswordPage() {
                     </div>
                     {forgotPasswordMutation.isError && (
                       <div className="alert alert-danger mt-3" role="alert">
-                        {forgotPasswordMutation.error instanceof Error
-                          ? forgotPasswordMutation.error.message
-                          : "Failed to send reset email. Please try again."}
+                        {(forgotPasswordMutation.error as any)?.response?.data
+                          ?.message ||
+                          "Failed to send reset email. Please try again."}
                       </div>
                     )}
                     <div className="go-to-btn mt-20 text-center">

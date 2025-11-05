@@ -110,9 +110,8 @@ export default function LoginPage() {
                   </div>
                   {loginMutation.isError && (
                     <div className="alert alert-danger mt-3" role="alert">
-                      {loginMutation.error instanceof Error
-                        ? loginMutation.error.message
-                        : "Invalid credentials. Please try again."}
+                      {(loginMutation.error as any)?.response?.data?.message ||
+                        "Invalid credentials. Please try again."}
                     </div>
                   )}
                   <div className="go-to-btn mt-20">
@@ -155,7 +154,6 @@ export default function LoginPage() {
       </div>
       {/* LOGIN AREA END */}
 
-   
       {/* CALL TO ACTION END */}
 
       {/* MODAL AREA START (Forgot Password Modal) */}
@@ -226,10 +224,3 @@ export default function LoginPage() {
     </>
   );
 }
-
-
-
-
-
-
-

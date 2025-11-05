@@ -174,9 +174,8 @@ export default function RegisterPage() {
                   )}
                   {registerMutation.isError && (
                     <div className="alert alert-danger mt-3" role="alert">
-                      {registerMutation.error instanceof Error
-                        ? registerMutation.error.message
-                        : "Registration failed. Please try again."}
+                      {(registerMutation.error as any)?.response?.data
+                        ?.message || "Registration failed. Please try again."}
                     </div>
                   )}
                   <div className="btn-wrapper">
@@ -210,15 +209,7 @@ export default function RegisterPage() {
       </div>
       {/* REGISTER AREA END */}
 
-    
       {/* CALL TO ACTION END */}
     </>
   );
 }
-
-
-
-
-
-
-

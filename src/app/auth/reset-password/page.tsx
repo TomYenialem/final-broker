@@ -190,9 +190,9 @@ export default function ResetPasswordPage() {
                     )}
                     {resetPasswordMutation.isError && (
                       <div className="alert alert-danger mt-3" role="alert">
-                        {resetPasswordMutation.error instanceof Error
-                          ? resetPasswordMutation.error.message
-                          : "Failed to reset password. Please try again."}
+                        {(resetPasswordMutation.error as any)?.response?.data
+                          ?.message ||
+                          "Failed to reset password. Please try again."}
                       </div>
                     )}
                     <div className="btn-wrapper mt-0">
@@ -220,15 +220,7 @@ export default function ResetPasswordPage() {
       </div>
       {/* RESET PASSWORD AREA END */}
 
-    
       {/* CALL TO ACTION END */}
     </>
   );
 }
-
-
-
-
-
-
-

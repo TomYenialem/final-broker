@@ -5,8 +5,6 @@ import { usePublicListings, ListingFilters } from "@/hooks/usePublicListings";
 import ListingCard from "@/components/ListingCard";
 import { apiClient } from "@/lib/authApiClient";
 
-
-
 export default function SideListings() {
   const [filters, setFilters] = useState<ListingFilters>({
     page: 1,
@@ -94,11 +92,44 @@ export default function SideListings() {
 
   const handleCategoryFilter = (category: string) => {
     setSelectedCategory(category);
-    setFilters((prev) => ({
-      ...prev,
-      category: category || undefined,
-      page: 1,
-    }));
+
+    // Reset all category-specific filter states
+    setCarFilters({
+      carType: "",
+      transmission: "",
+      fuelType: "",
+      condition: "",
+    });
+    setHouseFilters({
+      houseType: "",
+      bedrooms: "",
+      bathrooms: "",
+      furnished: "",
+    });
+    setLandFilters({ landType: "", area: "", zoning: "" });
+    setMachineFilters({ machineType: "", condition: "", power: "" });
+
+    // Create new filters object without category-specific keys
+    setFilters((prev) => {
+      const newFilters: any = {
+        page: 1,
+        limit: prev.limit,
+        status: prev.status,
+        sort: prev.sort,
+        search: prev.search,
+        province: prev.province,
+        minPrice: prev.minPrice,
+        maxPrice: prev.maxPrice,
+      };
+
+      // Add category if not "All Categories"
+      if (category) {
+        newFilters.category = category;
+      }
+
+      return newFilters;
+    });
+
     scrollToListingsTop();
   };
 
@@ -260,7 +291,7 @@ export default function SideListings() {
         const categories = ["CAR", "HOUSE", "LAND", "MACHINE"];
         const promises = categories.map(async (cat) => {
           const response = await apiClient.get(
-            `/listings/public?category=${cat}&status=ACTIVE&limit=1`
+            `/listings/public?category=${cat}&limit=1`
           );
           return { category: cat, count: response.data.meta.total };
         });
@@ -769,8 +800,7 @@ export default function SideListings() {
               <div className="col-lg-8 order-lg-2 mb-100">
                 <div className="ltn__shop-options">
                   <ul className="justify-content-start">
-                    <li>
-                    </li>
+                    <li></li>
                     <li className="d-none">
                       <div className="showing-product-number text-right">
                         <span>
